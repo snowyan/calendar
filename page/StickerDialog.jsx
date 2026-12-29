@@ -1,5 +1,5 @@
 // page/StickerDialog.jsx: one sticker in a box of its own: the sticker itself to write on, all of it in its
-// colour: the title, the note as wide as the box, its kind, its time and its day, and with a time two alarms.
+// colour: the title, the note as wide as the box, its kind, its time and its day, and with a time an alarm, then a second.
 import { ALARM_CHOICES } from "../format/alarms.js"
 import { withCardChanged, withoutCard } from "../format/cards.js"
 import { INK, inkOn } from "../format/colours.js"
@@ -51,6 +51,11 @@ export function StickerDialog({ calendar, card, change, isFresh, onMoved, onClos
 		write(time === "" ? { time, alarm: "", secondAlarm: "" } : { time })
 	}
 
+	// without a first alarm the second one takes its place
+	function onFirstAlarm(alarm) {
+		onAlarm(alarm === "" ? { alarm: card.secondAlarm, secondAlarm: "" } : { alarm })
+	}
+
 	function onAlarm(changes) {
 		native.askForAlarms()
 		write(changes)
@@ -97,8 +102,10 @@ export function StickerDialog({ calendar, card, change, isFresh, onMoved, onClos
 			/>
 			{card.time !== "" ? (
 				<div className="alarms">
-					<AlarmChoice label="1st Alarm" value={card.alarm} onAlarm={(alarm) => onAlarm({ alarm })} />
-					<AlarmChoice label="2nd Alarm" value={card.secondAlarm} onAlarm={(secondAlarm) => onAlarm({ secondAlarm })} />
+					<AlarmChoice label="1st Alarm" value={card.alarm} onAlarm={onFirstAlarm} />
+					{card.alarm !== "" || card.secondAlarm !== "" ? (
+						<AlarmChoice label="2nd Alarm" value={card.secondAlarm} onAlarm={(secondAlarm) => onAlarm({ secondAlarm })} />
+					) : null}
 				</div>
 			) : null}
 			<div className="kind_and_day">

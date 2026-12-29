@@ -6,27 +6,64 @@
 }
 
 .time_box .button {
-	align-self: flex-end;
-}
-
-.time_box [aria-pressed="true"] {
-	border: 1px solid var(--accent);
-	color: var(--accent);
+	align-self: center;
 }
 
 .time_box button:disabled {
 	opacity: 0.35;
 }
 
-.time_cells {
-	display: grid;
-	gap: 2px;
-	grid-template-columns: repeat(6, 34px);
+/* the two wheels and one band across them, under the chosen values */
+.wheels {
+	display: flex;
+	justify-content: center;
+	position: relative;
 }
 
-.time_cells + .time_cells {
-	border-top: 1px solid var(--line);
-	padding-top: 8px;
+.wheels::before {
+	background: color-mix(in srgb, var(--accent) 16%, transparent);
+	border-radius: 6px;
+	content: "";
+	height: 32px;
+	left: 0;
+	position: absolute;
+	right: 0;
+	top: 64px;
+}
+
+/* five values high, the chosen one the third; the engine scrolls it and brings it to rest on a value */
+.wheel {
+	border-radius: 6px;
+	cursor: pointer;
+	height: 160px;
+	overflow-y: scroll;
+	overscroll-behavior: contain;
+	padding: 64px 0;
+	perspective: 300px;
+	position: relative;
+	scroll-snap-type: y mandatory;
+	scrollbar-width: none;
+	width: 64px;
+}
+
+.wheel::-webkit-scrollbar {
+	display: none;
+}
+
+/* the engine rests the wheel on this box, so it stays flat: what leans is the figure in it */
+.wheel_value {
+	font-size: 18px;
+	font-variant-numeric: tabular-nums;
+	height: 32px;
+	line-height: 32px;
+	scroll-snap-align: center;
+	text-align: center;
+}
+
+.wheel_value span {
+	display: block;
+	opacity: calc(1 - var(--far, 0) * 0.3);
+	transform: rotateX(calc(var(--away, 0) * -24deg));
 }
 
 .time_choice {
