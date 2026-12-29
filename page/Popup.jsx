@@ -56,7 +56,7 @@ function Box({ $button, label, onClose, children }) {
 	)
 }
 
-// box: what stands in the box, a function of close()
+// box: what stands in the box, a function of close() and of focusButton()
 export function PopupButton({ className, label, box, children }) {
 	const [isOpen, setIsOpen] = useState(false)
 	const $button = useRef(null)
@@ -75,7 +75,7 @@ export function PopupButton({ className, label, box, children }) {
 			</button>
 			{isOpen ? (
 				<Box $button={$button} label={label} onClose={close}>
-					{box(close)}
+					{box(close, () => $button.current.focus())}
 				</Box>
 			) : null}
 		</>

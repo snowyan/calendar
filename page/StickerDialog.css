@@ -94,13 +94,6 @@
 	margin-right: auto;
 }
 
-.kind_and_day input[type="text"] {
-	-webkit-user-select: text;
-	text-align: right;
-	user-select: text;
-	width: 4em;
-}
-
 .alarms label {
 	align-items: center;
 	display: flex;

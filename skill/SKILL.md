@@ -130,8 +130,8 @@ pages:
 - A card's `sticker` is a name from `stickers`. `done` is `yes` or empty. One card a day: a trip of five days is five cards, or one
   on the first day that says so in `description`.
 - A card may have a time and, with it, up to two alarms: further columns `time`, `alarm` and `second alarm` at the table's end.
-  `time` is `14:30`, on the 24-hour clock. An alarm is how long before it: `at time`, `5 minutes`, `10 minutes`, `30 minutes`,
-  `1 hour`, `1 day` (also any other number of `minutes`, `hours` or `days`). All three may be empty; leave the columns out when no
+  `time` is `14:30`, on the 24-hour clock. An alarm is how long before it: `at time`, `5 minutes`, `10 minutes`, `15 minutes`,
+  `30 minutes`, `1 hour`, `2 hours`, `4 hours`, `12 hours`, `1 day` (also any other number of `minutes`, `hours` or `days`). All three may be empty; leave the columns out when no
   card has a time.
 
   ```

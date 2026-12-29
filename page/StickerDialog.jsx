@@ -1,6 +1,6 @@
 // page/StickerDialog.jsx: one sticker in a box of its own: the sticker itself to write on, all of it in its
 // colour: the title, the note as wide as the box, its kind, its time and its day, and with a time two alarms.
-import { ALARM_CHOICES, timeOf } from "../format/alarms.js"
+import { ALARM_CHOICES } from "../format/alarms.js"
 import { withCardChanged, withoutCard } from "../format/cards.js"
 import { INK, inkOn } from "../format/colours.js"
 import { isDay } from "../format/days.js"
@@ -9,14 +9,8 @@ import { EditedText } from "./EditedText.jsx"
 import { Icon } from "./Icon.jsx"
 import { stickerOf } from "./look.js"
 import { native } from "./native.js"
+import { TimeChoice } from "./TimeChoice.jsx"
 import "./StickerDialog.css"
-
-// "14:30", also typed as "1430" or "9.05" → "14:30"; "" takes the time away; undefined for a time not yet whole
-function timeTyped(words) {
-	const found = /^(\d{1,2})[:.](\d{2})$|^(\d{2})(\d{2})$/.exec(words.trim())
-	const time = found ? timeOf(`${found[1] ?? found[3]}:${found[2] ?? found[4]}`) : ""
-	return time !== "" || words.trim() === "" ? time : undefined
-}
 
 // the alarm's own words, also ones written into the file by hand
 function AlarmChoice({ label, value, onAlarm }) {
@@ -53,13 +47,8 @@ export function StickerDialog({ calendar, card, change, isFresh, onMoved, onClos
 	}
 
 	// without a time there is nothing to ring before
-	function onTime(words) {
-		const time = timeTyped(words)
-		if (time !== undefined) {
-			write(time === "" ? { time, alarm: "", secondAlarm: "" } : { time })
-		} else {
-			// half typed
-		}
+	function onTime(time) {
+		write(time === "" ? { time, alarm: "", secondAlarm: "" } : { time })
 	}
 
 	function onAlarm(changes) {
@@ -118,7 +107,7 @@ export function StickerDialog({ calendar, card, change, isFresh, onMoved, onClos
 						<option key={name}>{name}</option>
 					))}
 				</select>
-				<EditedText value={card.time} label="Time" onText={onTime} onEnter={onClose} />
+				<TimeChoice time={card.time} onTime={onTime} />
 				<input
 					type="date"
 					aria-label="Day"

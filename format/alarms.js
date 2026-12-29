@@ -10,8 +10,12 @@ export const ALARM_CHOICES = [
 	["at time", "At the Time"],
 	["5 minutes", "5 Minutes Before"],
 	["10 minutes", "10 Minutes Before"],
+	["15 minutes", "15 Minutes Before"],
 	["30 minutes", "30 Minutes Before"],
 	["1 hour", "1 Hour Before"],
+	["2 hours", "2 Hours Before"],
+	["4 hours", "4 Hours Before"],
+	["12 hours", "12 Hours Before"],
 	["1 day", "1 Day Before"],
 ]
 
