@@ -1,0 +1,35 @@
+/* page/WeekView.css: seven high days side by side */
+.whole_week {
+	display: grid;
+	flex: 1 1 0;
+	gap: 0 6px;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	grid-template-rows: auto minmax(0, 1fr);
+	min-height: 0;
+}
+
+.whole_week .day {
+	gap: 6px;
+	overflow-y: auto;
+}
+
+.whole_week .day_head {
+	flex-direction: column;
+	gap: 0;
+	white-space: normal;
+}
+
+.whole_week .number {
+	font-size: 26px;
+}
+
+.whole_week .today .number {
+	border-radius: 18px;
+	padding: 0 8px;
+}
+
+.whole_week .note {
+	flex: none;
+	padding: 6px 8px;
+	white-space: normal;
+}

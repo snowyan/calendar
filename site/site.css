@@ -1,0 +1,167 @@
+/* site/site.css: the landing page */
+:root {
+	--accent: #a34a68;
+	--heading: ui-serif, "New York", "Iowan Old Style", "Sitka Display", Georgia, serif;
+	--ink: #3a2c34;
+	--line: #e6d9d4;
+	--paper: #fffaf6;
+	--quiet: #7a6670;
+	--soft: #f8ece8;
+	color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--accent: #eda7bd;
+		--ink: #f6ecee;
+		--line: #4c3e45;
+		--paper: #211a1e;
+		--quiet: #b8a5ad;
+		--soft: #30252b;
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	background: var(--paper);
+	color: var(--ink);
+	font:
+		17px/1.55 -apple-system,
+		"Segoe UI Variable Text",
+		"Segoe UI",
+		system-ui,
+		sans-serif;
+	margin: 0 auto;
+	max-width: 1080px;
+	padding: 56px 24px 96px;
+}
+
+header {
+	margin: 0 auto;
+	max-width: 720px;
+	text-align: center;
+}
+
+h1,
+h2 {
+	font-family: var(--heading);
+	font-variant-numeric: lining-nums;
+	font-weight: 500;
+}
+
+h1 {
+	font-size: clamp(34px, 6vw, 54px);
+	letter-spacing: -0.015em;
+	line-height: 1.1;
+	margin: 14px 0;
+}
+
+h2 {
+	font-size: 30px;
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	margin: 0 0 10px;
+}
+
+a {
+	color: var(--accent);
+}
+
+nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	justify-content: center;
+	margin: 24px 0 12px;
+}
+
+.button {
+	background: var(--paper);
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	color: var(--ink);
+	font: inherit;
+	padding: 8px 18px;
+	text-decoration: none;
+}
+
+.button:hover {
+	border-color: var(--quiet);
+}
+
+.button.main {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+.quiet {
+	color: var(--quiet);
+	font-size: 15px;
+}
+
+img {
+	height: auto;
+	max-width: 100%;
+	object-fit: contain;
+}
+
+.shot,
+.pair img {
+	border: 1px solid var(--line);
+	border-radius: 10px;
+}
+
+.shot {
+	margin-top: 36px;
+}
+
+section {
+	margin-top: 80px;
+}
+
+.pair {
+	align-items: center;
+	display: grid;
+	gap: 40px;
+	grid-template-columns: 1fr 1.4fr;
+}
+
+.pair img {
+	justify-self: center;
+}
+
+.countries {
+	columns: 3 260px;
+	font-size: 15px;
+	list-style: none;
+	padding: 0;
+}
+
+.countries a {
+	margin-left: 6px;
+}
+
+pre {
+	background: var(--soft);
+	border-radius: 10px;
+	font:
+		13px/1.55 ui-monospace,
+		Menlo,
+		Consolas,
+		monospace;
+	overflow-x: auto;
+	padding: 14px 18px;
+}
+
+details {
+	margin-top: 14px;
+}
+
+@media (max-width: 760px) {
+	.pair {
+		grid-template-columns: 1fr;
+	}
+}

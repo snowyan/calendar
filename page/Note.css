@@ -1,0 +1,26 @@
+/* page/Note.css: a sticker, dark words on its paper in light and in dark */
+.note {
+	border-radius: 4px;
+	box-shadow: 0 1px 2px #0002;
+	color: #3a2c34;
+	display: block;
+	font-size: 12.5px;
+	line-height: 1.35;
+	max-width: 100%;
+	overflow: hidden;
+	padding: 2px 7px;
+	text-align: left;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.note.done {
+	opacity: 0.55;
+	text-decoration: line-through;
+}
+
+.note_words {
+	display: block;
+	margin-top: 2px;
+	white-space: pre-wrap;
+}

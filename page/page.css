@@ -1,0 +1,167 @@
+/* page/page.css: the colours of the page in light and in dark, and what every part shares: buttons, fields, icons */
+:root {
+	--accent: #a34a68;
+	--desk: #f3ebe6;
+	--field: #fffdfb;
+	--heading: ui-serif, "New York", "Iowan Old Style", "Sitka Display", Georgia, serif;
+	--ink: #3a2c34;
+	--line: #e6d9d4;
+	--paper: #fffaf6;
+	--quiet: #7a6670;
+	--holiday-share: 88%;
+	color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--accent: #eda7bd;
+		--desk: #1e171b;
+		--field: #382d33;
+		--ink: #f6ecee;
+		--line: #4c3e45;
+		--paper: #281f24;
+		--quiet: #b8a5ad;
+		--holiday-share: 62%;
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	-webkit-user-select: none;
+	color: var(--ink);
+	cursor: default;
+	font:
+		14px/1.4 -apple-system,
+		"Segoe UI Variable Text",
+		"Segoe UI",
+		system-ui,
+		sans-serif;
+	margin: 0;
+	overflow: hidden;
+	user-select: none;
+}
+
+html,
+body,
+#page {
+	height: 100%;
+}
+
+button,
+input,
+textarea {
+	color: inherit;
+	font: inherit;
+}
+
+button {
+	background: none;
+	border: 0;
+	margin: 0;
+	padding: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+h1,
+h2 {
+	font-family: var(--heading);
+	font-variant-numeric: lining-nums;
+	font-weight: 500;
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
+.icon {
+	fill: none;
+	flex: none;
+	height: 1.15em;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.6;
+	vertical-align: -0.2em;
+	width: 1.15em;
+}
+
+.sticker_picture {
+	height: 1.3em;
+	object-fit: contain;
+	vertical-align: -0.3em;
+	width: 1.3em;
+}
+
+.button {
+	background: var(--field);
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	min-height: 28px;
+	padding: 3px 11px;
+	white-space: nowrap;
+}
+
+.button:hover {
+	border-color: var(--quiet);
+}
+
+.button:disabled {
+	opacity: 0.5;
+}
+
+.button[aria-pressed="true"],
+.button[aria-checked="true"],
+.button.main {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+.plain {
+	border-radius: 6px;
+	height: 28px;
+	min-width: 28px;
+}
+
+.plain:hover {
+	background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.quiet {
+	color: var(--quiet);
+}
+
+.problem {
+	-webkit-user-select: text;
+	background: #c9405b22;
+	border: 1px solid #c9405b;
+	border-radius: 6px;
+	padding: 6px 10px;
+	user-select: text;
+}
+
+/* the colour of the country whose holiday it is, kept readable on white and on black */
+.holiday,
+.number,
+.weekday,
+.small_day,
+.small_weekday,
+.day_holiday b,
+.country_count h3 {
+	color: color-mix(in oklab, var(--holiday, var(--ink)) var(--holiday-share), var(--ink));
+}

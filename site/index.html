@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light dark">
+		<meta name="description" content="A calm calendar with your own photo behind it: birthdays, trips, holidays of any country, and a widget for your desktop.">
+		<title>Calendar: your year, beautifully in view</title>
+		<link rel="icon" href="icon.png">
+		<link rel="stylesheet" href="site.css">
+	</head>
+	<body>
+		<header>
+			<img src="icon.png" alt="" width="88" height="88">
+			<h1>Your year, beautifully in view</h1>
+			<p>A calm calendar for Mac and Windows with your own photo behind it. Birthdays, trips and the holidays of every country you
+				call home, in one place that is only yours: no account, nothing leaves your computer.</p>
+			<nav>
+				<a class="button main" data-system="mac" href="{{DOWNLOAD}}/Calendar-mac.dmg">Download for Mac</a>
+				<a class="button main" data-system="windows" href="{{DOWNLOAD}}/Calendar-windows-x64.exe">Download for Windows</a>
+				<a class="button" href="app/">Try It in the Browser</a>
+			</nav>
+			<p class="quiet">Version {{VERSION}}, under 2 MB. <a href="{{DOWNLOAD}}/Calendar-windows-arm64.exe">Windows on ARM</a>,
+				<a href="{{REPOSITORY}}">source code</a>.</p>
+		</header>
+		<main>
+			<img class="shot" src="pictures/month.jpg" alt="June 2027 on a photo, Swedish holidays in red, Chinese ones in blue" width="1680" height="1170">
+			<section class="pair">
+				<div>
+					<h2>Always there on your desktop</h2>
+					<p>The widget shows today, the month and what comes next, in three sizes. Click it and the whole calendar opens.</p>
+				</div>
+				<img src="pictures/widget.png" alt="The widget: 29, Tuesday, December, and the next three days" width="390" height="390">
+			</section>
+			<section class="pair">
+				<div>
+					<h2>Home in more than one country</h2>
+					<p>Select each country you or your family belong to, and its holidays get a colour of their own. The Year view counts the working days of each and finds the best days for leave.</p>
+				</div>
+				<img src="pictures/year.jpg" alt="The year 2027 with the working days of Sweden and China" width="1680" height="1170">
+			</section>
+			<section class="pair">
+				<div>
+					<h2>Yours to change, yours to keep</h2>
+					<p>You decide which days are holidays. Everything is saved in one simple text file that you can edit in the app or in any editor, copy, and share with your family.</p>
+				</div>
+				<img src="pictures/text.jpg" alt="The calendar's text beside the month drawn from it" width="1680" height="1170">
+			</section>
+			<section>
+				<h2>Let your AI assistant write it</h2>
+				<p>Copy the skill, paste it into any AI assistant (ChatGPT, Claude, Gemini and others), describe your year, and import the answer into the app.</p>
+				<button class="button" id="copy">Copy AI Skill</button>
+				<details>
+					<summary>Show the skill</summary>
+					<pre id="skill">{{SKILL}}</pre>
+				</details>
+			</section>
+			<section>
+				<h2>{{COUNTRY_COUNT}} countries, ready to use</h2>
+				<p>They come with the app. Each is also a file: copy its link into Calendars, or save it into the folder Calendar.</p>
+				<ul class="countries">
+				{{COUNTRIES}}
+				</ul>
+			</section>
+			<section>
+				<h2>Build it yourself</h2>
+				<pre>git clone {{REPOSITORY}}
+cd calendar
+npm install
+npm run build</pre>
+			</section>
+		</main>
+		<script src="site.js"></script>
+	</body>
+</html>

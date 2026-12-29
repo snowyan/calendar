@@ -1,0 +1,24 @@
+{
+	"name": "calendar",
+	"version": "0.1.0",
+	"description": "A local calendar kept in one Markdown file a year, with holidays, a photo and a widget",
+	"license": "MIT",
+	"private": true,
+	"type": "module",
+	"repository": "https://github.com/knockdata/calendar",
+	"scripts": {
+		"dev": "vite --config vite.config.js",
+		"build": "node scripts/build.js",
+		"pack": "node scripts/pack.js"
+	},
+	"dependencies": {
+		"js-yaml": "^5.6.2",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
+	},
+	"devDependencies": {
+		"country-flag-icons": "^1.6.20",
+		"lucide-static": "^1.96.0",
+		"vite": "^8.4.6"
+	}
+}

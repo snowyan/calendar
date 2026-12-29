@@ -1,0 +1,170 @@
+[
+	{
+		"name": "Australia",
+		"file": "australia",
+		"region": "AU",
+		"flag": "AU"
+	},
+	{
+		"name": "Austria",
+		"file": "austria",
+		"region": "AT",
+		"flag": "AT"
+	},
+	{
+		"name": "Belgium",
+		"file": "belgium",
+		"region": "BE",
+		"flag": "BE"
+	},
+	{
+		"name": "Brazil",
+		"file": "brazil",
+		"region": "BR",
+		"flag": "BR"
+	},
+	{
+		"name": "Canada",
+		"file": "canada",
+		"region": "CA",
+		"flag": "CA"
+	},
+	{
+		"name": "China",
+		"file": "china",
+		"region": "CN",
+		"flag": "CN"
+	},
+	{
+		"name": "Czechia",
+		"file": "czechia",
+		"region": "CZ",
+		"flag": "CZ"
+	},
+	{
+		"name": "Denmark",
+		"file": "denmark",
+		"region": "DK",
+		"flag": "DK"
+	},
+	{
+		"name": "England",
+		"file": "england",
+		"region": "GB",
+		"flag": "GB-ENG"
+	},
+	{
+		"name": "Finland",
+		"file": "finland",
+		"region": "FI",
+		"flag": "FI"
+	},
+	{
+		"name": "France",
+		"file": "france",
+		"region": "FR",
+		"flag": "FR"
+	},
+	{
+		"name": "Germany",
+		"file": "germany",
+		"region": "DE",
+		"flag": "DE"
+	},
+	{
+		"name": "India",
+		"file": "india",
+		"region": "IN",
+		"flag": "IN"
+	},
+	{
+		"name": "Ireland",
+		"file": "ireland",
+		"region": "IE",
+		"flag": "IE"
+	},
+	{
+		"name": "Italy",
+		"file": "italy",
+		"region": "IT",
+		"flag": "IT"
+	},
+	{
+		"name": "Japan",
+		"file": "japan",
+		"region": "JP",
+		"flag": "JP"
+	},
+	{
+		"name": "Mexico",
+		"file": "mexico",
+		"region": "MX",
+		"flag": "MX"
+	},
+	{
+		"name": "Netherlands",
+		"file": "netherlands",
+		"region": "NL",
+		"flag": "NL"
+	},
+	{
+		"name": "Norway",
+		"file": "norway",
+		"region": "NO",
+		"flag": "NO"
+	},
+	{
+		"name": "Poland",
+		"file": "poland",
+		"region": "PL",
+		"flag": "PL"
+	},
+	{
+		"name": "Portugal",
+		"file": "portugal",
+		"region": "PT",
+		"flag": "PT"
+	},
+	{
+		"name": "Singapore",
+		"file": "singapore",
+		"region": "SG",
+		"flag": "SG"
+	},
+	{
+		"name": "South Korea",
+		"file": "south_korea",
+		"region": "KR",
+		"flag": "KR"
+	},
+	{
+		"name": "Spain",
+		"file": "spain",
+		"region": "ES",
+		"flag": "ES"
+	},
+	{
+		"name": "Sweden",
+		"file": "sweden",
+		"region": "SE",
+		"flag": "SE"
+	},
+	{
+		"name": "Switzerland",
+		"file": "switzerland",
+		"region": "CH",
+		"flag": "CH"
+	},
+	{
+		"name": "Turkey",
+		"file": "turkey",
+		"region": "TR",
+		"flag": "TR"
+	},
+	{
+		"name": "USA",
+		"file": "usa",
+		"region": "US",
+		"flag": "US"
+	}
+]

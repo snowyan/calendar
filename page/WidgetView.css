@@ -1,0 +1,135 @@
+/* page/WidgetView.css: the widget's three sizes */
+.widget {
+	background: var(--desk) var(--picture) center / cover;
+	color: #fff;
+	height: 100%;
+	overflow: hidden;
+	position: relative;
+}
+
+.shade {
+	background: linear-gradient(#0000 20%, #3f2433c9 85%);
+	display: flex;
+	flex-direction: column;
+	inset: 0;
+	justify-content: flex-end;
+	padding: 14px 18px;
+	position: absolute;
+}
+
+/* a month's own picture: near enough to see her, from her hair to her cup */
+.widget.of_month {
+	background-position: 6% 12%;
+	background-size: auto 190%;
+}
+
+.widget:not(.small) .shade {
+	right: 210px;
+}
+
+.large .shade {
+	bottom: 50%;
+}
+
+.widget strong {
+	font-family: var(--heading);
+	font-size: 56px;
+	font-variant-numeric: lining-nums;
+	font-weight: 500;
+	letter-spacing: -0.03em;
+	line-height: 1;
+}
+
+.widget small {
+	font-size: 12.5px;
+	margin-top: 3px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.beside {
+	-webkit-backdrop-filter: blur(5px);
+	backdrop-filter: blur(5px);
+	background: color-mix(in srgb, var(--paper) var(--paper-share), transparent);
+	bottom: 0;
+	color: var(--ink);
+	padding: 10px 14px;
+	position: absolute;
+	right: 0;
+	top: 0;
+	width: 210px;
+}
+
+.large .beside {
+	bottom: 50%;
+}
+
+.beside .small_month {
+	font-size: 11.5px;
+	row-gap: 0;
+}
+
+.beside .small_day {
+	line-height: 1.65;
+}
+
+.medium .shade {
+	padding-bottom: 32px;
+}
+
+.next {
+	bottom: 12px;
+	left: 18px;
+	max-width: 155px;
+	position: absolute;
+}
+
+.below {
+	-webkit-backdrop-filter: blur(5px);
+	backdrop-filter: blur(5px);
+	background: color-mix(in srgb, var(--paper) var(--paper-share), transparent);
+	color: var(--ink);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	inset: 50% 0 0;
+	padding: 14px 16px;
+	position: absolute;
+}
+
+.coming {
+	align-items: center;
+	border-radius: 6px;
+	display: flex;
+	gap: 8px;
+	min-height: 32px;
+	overflow: hidden;
+	padding: 0 10px;
+	white-space: nowrap;
+}
+
+.coming[style*="background"] {
+	color: #3a2c34;
+}
+
+.coming i {
+	border-radius: 50%;
+	height: 9px;
+	margin: 0 3px;
+	width: 9px;
+}
+
+.sizes {
+	background: var(--paper);
+	border-radius: 10px;
+	box-shadow: 0 6px 24px #0007;
+	color: var(--ink);
+	display: grid;
+	gap: 4px;
+	left: 10px;
+	padding: 8px;
+	position: absolute;
+	top: 10px;
+	width: 130px;
+}

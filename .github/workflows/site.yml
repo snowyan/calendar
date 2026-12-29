@@ -1,0 +1,35 @@
+name: Site
+
+# The landing page on github.io, built from main. Once, in the repository: Settings, Pages, Source: GitHub Actions.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build -- page site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/site
+      - uses: actions/deploy-pages@v4
+        id: deployment

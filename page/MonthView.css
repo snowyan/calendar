@@ -1,0 +1,96 @@
+/* page/MonthView.css: the weeks of a month and a day in them */
+.month {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	min-height: 0;
+	min-width: 0;
+}
+
+.weekdays,
+.week {
+	display: grid;
+	grid-template-columns: 26px repeat(7, minmax(0, 1fr));
+}
+
+.weekday {
+	font-size: 12px;
+	font-weight: 500;
+	padding: 0 8px 4px;
+}
+
+.weeks {
+	display: grid;
+	flex: 1 1 0;
+	min-height: 0;
+}
+
+.week_number {
+	color: var(--quiet);
+	font-size: 11px;
+	padding-top: 7px;
+}
+
+.day {
+	border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	min-height: 0;
+	min-width: 0;
+	overflow: hidden;
+	padding: 4px 6px;
+}
+
+.day:hover,
+.day.open {
+	background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+.day.under {
+	background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.day:focus-visible {
+	outline-offset: -2px;
+}
+
+.day.outside > * {
+	opacity: 0.35;
+}
+
+.day_head {
+	align-items: baseline;
+	display: flex;
+	flex: none;
+	gap: 6px;
+	min-width: 0;
+	white-space: nowrap;
+}
+
+.number {
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.today .number {
+	background: var(--accent);
+	border-radius: 11px;
+	color: var(--paper);
+	min-width: 22px;
+	padding: 0 4px;
+	text-align: center;
+}
+
+.holiday {
+	font-size: 11.5px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.more {
+	color: var(--quiet);
+	font-size: 11.5px;
+	padding-left: 7px;
+}

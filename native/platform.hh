@@ -1,0 +1,44 @@
+// native/platform.hh: what the Mac and Windows each do in their own way (mac.mm, windows.cc); main.cc is the same on
+// both.
+#pragma once
+#include <string>
+#include <vector>
+
+struct Place {
+	int x;
+	int y;
+};
+
+// the folder the calendars lie in, and the one for what the app remembers
+std::string calendarFolder();
+std::string settingsFolder();
+// the country the system is set to: "SE"
+std::string systemRegion();
+
+// a window of the ordinary kind: its menus, its least size
+void shapeWindow(void *window);
+// how much of the page's top the window's own title lies over
+int titleHeight();
+// a widget: no frame, round corners, under the other windows, not in the Dock or the taskbar
+void shapeWidget(void *window, int width, int height);
+Place placeOf(void *window);
+// at that place, or where a new widget goes when there is none; always wholly on a screen
+void placeAt(void *window, bool known, Place place);
+// a widget held by the pointer: from startMove on, each follow puts it where the pointer went
+void startMove(void *window);
+void followPointer(void *window);
+
+// this app started once more, with arguments; the ordinary window brought to the front instead when it runs already
+void startApp(const std::vector<std::string> &arguments);
+bool showRunningWindow();
+// one widget at a time: whether another one runs already
+bool isWidgetRunning();
+void holdWidgetPlace();
+
+bool startsWithSystem();
+void setStartsWithSystem(bool on);
+
+// a calendar's file the person picks, "" for none
+std::string chooseCalendar(void *window);
+void openInSystem(const std::string &address);
+void copyText(const std::string &text);

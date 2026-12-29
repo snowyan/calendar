@@ -1,0 +1,27 @@
+/* page/SmallMonth.css: a month as small numbers */
+.small_month {
+	display: grid;
+	font-size: 11px;
+	grid-template-columns: repeat(7, 1fr);
+	row-gap: 1px;
+	text-align: center;
+}
+
+.small_weekday {
+	opacity: 0.7;
+}
+
+.small_day {
+	border-radius: 4px;
+	line-height: 1.75;
+}
+
+.small_day.has_note {
+	color: color-mix(in oklab, var(--holiday, #3a2c34) 80%, #3a2c34);
+}
+
+.small_day.today {
+	background: var(--accent);
+	color: var(--paper);
+	font-weight: 700;
+}
