@@ -54,6 +54,7 @@ pages:
 | 2027-07-15 | Demokrasi ve Millî Birlik Günü                          | Turkey  |
 | 2027-08-30 | Zafer Bayramı                                           | Turkey  |
 | 2027-10-29 | Cumhuriyet Bayramı                                      | Turkey  |
+| 2028-01-01 | Yılbaşı                                                 | Turkey  |
 
 ## stickers
 

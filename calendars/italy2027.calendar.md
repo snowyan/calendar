@@ -55,6 +55,7 @@ pages:
 | 2027-12-08 | Immacolata Concezione                                       | Italy   |
 | 2027-12-25 | Natale                                                      | Italy   |
 | 2027-12-26 | Santo Stefano                                               | Italy   |
+| 2028-01-01 | Capodanno                                                   | Italy   |
 
 ## stickers
 

@@ -1,0 +1,119 @@
+/* page/CountsDialog.css: what is counted from the year, a row each */
+.country_count,
+.break {
+	align-items: center;
+	border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+	display: flex;
+	gap: 0.6em;
+	padding: 0.35em 0.1em;
+	text-align: left;
+	width: 100%;
+}
+
+.country_count span {
+	color: color-mix(in oklab, var(--holiday, var(--ink)) var(--holiday-share), var(--ink));
+	flex: 1;
+	font-weight: 500;
+}
+
+.break {
+	flex-wrap: wrap;
+	gap: 0 0.6em;
+	justify-content: space-between;
+}
+
+.country_count:hover,
+.break:hover {
+	color: var(--accent);
+}
+
+.break b {
+	color: color-mix(in oklab, var(--holiday, var(--ink)) var(--holiday-share), var(--ink));
+}
+
+/* as large under every tab */
+.dialog.counts {
+	container-type: inline-size;
+	height: min(640px, 100%);
+}
+
+.counts .dialog_content {
+	flex: 1;
+	overflow-x: hidden;
+}
+
+/* as wide with a scrollbar as without: the bar stands in the free edge beside them */
+.counts .dialog_content > * {
+	flex-shrink: 0;
+	width: calc(100cqw - 36px);
+}
+
+.counts_time,
+.counts_time .group {
+	align-items: center;
+	display: flex;
+}
+
+.counts_time {
+	justify-content: space-between;
+	min-height: 28px;
+}
+
+.counts_time .group {
+	flex-wrap: nowrap;
+}
+
+.dialog .counts_time .button {
+	width: 96px;
+}
+
+/* the arrows stay where they are, whatever stands between them */
+.counts_time b {
+	text-align: center;
+	white-space: nowrap;
+	width: 120px;
+}
+
+.counts_time .plain:disabled {
+	opacity: 0.4;
+}
+
+/* a line a kind, all lines of the same columns */
+.activity_row {
+	align-items: center;
+	border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+	column-gap: 3px;
+	display: grid;
+	height: 32px;
+}
+
+.activity_name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.activity_row b {
+	text-align: right;
+}
+
+.activity_row i {
+	border-radius: 4px;
+	font-size: 11px;
+	font-style: normal;
+	font-weight: 600;
+	height: 18px;
+	line-height: 18px;
+	text-align: center;
+}
+
+.activity_times {
+	height: 22px;
+}
+
+.activity_times small {
+	display: flex;
+	font-size: 11px;
+	justify-content: center;
+	white-space: nowrap;
+}

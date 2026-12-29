@@ -1,6 +1,7 @@
 // native/windows.cc: Windows' part of native/platform.hh; what comes with the sign-in is in startup.cc.
 #include "native/platform.hh"
 #include <windows.h>
+#include <commctrl.h>
 #include <commdlg.h>
 #include <dwmapi.h>
 #include <shellapi.h>
@@ -79,6 +80,41 @@ int titleHeight() {
 	return 0;
 }
 
+bool hasOwnFrame() {
+	return true;
+}
+
+void windowCommand(void *window, const std::string &command) {
+	HWND handle = handleOf(window);
+	if (command == "maximize") {
+		ShowWindow(handle, IsZoomed(handle) ? SW_RESTORE : SW_MAXIMIZE);
+	} else {
+		// the system goes on with the held pointer as if it had pressed the title, or the upper edge
+		POINT at;
+		GetCursorPos(&at);
+		ReleaseCapture();
+		PostMessageW(handle, WM_NCLBUTTONDOWN, command == "top" ? HTTOP : HTCAPTION, MAKELPARAM(at.x, at.y));
+	}
+}
+
+// the page takes the title's place; the other three edges stay the system's, and with them its shadow, its corners and
+// the snapping to a side of the screen
+static LRESULT CALLBACK withoutTitle(HWND window, UINT message, WPARAM word, LPARAM data, UINT_PTR, DWORD_PTR) {
+	LRESULT answer;
+	if (message == WM_NCCALCSIZE && word) {
+		RECT &frame = ((NCCALCSIZE_PARAMS *)data)->rgrc[0];
+		LONG top = frame.top;
+		answer = DefSubclassProc(window, message, word, data);
+		UINT dpi = GetDpiForWindow(window);
+		// a maximized window reaches past the screen by its edge
+		int past = GetSystemMetricsForDpi(SM_CYSIZEFRAME, dpi) + GetSystemMetricsForDpi(SM_CXPADDEDBORDER, dpi);
+		frame.top = top + (IsZoomed(window) ? past : 0);
+	} else {
+		answer = DefSubclassProc(window, message, word, data);
+	}
+	return answer;
+}
+
 static RECT workAreaOf(HMONITOR screen) {
 	MONITORINFO facts = {sizeof(facts)};
 	GetMonitorInfoW(screen, &facts);
@@ -103,7 +139,17 @@ void shapeWindow(void *window) {
 	HICON icon = LoadIconW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(1));
 	SendMessageW(handleOf(window), WM_SETICON, ICON_BIG, (LPARAM)icon);
 	SendMessageW(handleOf(window), WM_SETICON, ICON_SMALL, (LPARAM)icon);
+	SetWindowSubclass(handleOf(window), withoutTitle, 1, 0);
+	SetWindowPos(handleOf(window), nullptr, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER);
 	fitToScreen(handleOf(window));
+}
+
+// on the desktop, or on top of the windows while it is being shown
+static HWND widgetLayer = HWND_BOTTOM;
+
+void putWidgetInFront(void *window, bool isInFront) {
+	widgetLayer = isInFront ? HWND_TOPMOST : HWND_BOTTOM;
+	SetWindowPos(handleOf(window), widgetLayer, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
 }
 
 void shapeWidget(void *window, int width, int height) {
@@ -111,7 +157,7 @@ void shapeWidget(void *window, int width, int height) {
 	SetWindowLongPtrW(widget, GWL_STYLE, WS_POPUP | WS_VISIBLE | WS_CLIPCHILDREN);
 	SetWindowLongPtrW(widget, GWL_EXSTYLE, WS_EX_TOOLWINDOW);
 	DwmSetWindowAttribute(widget, ROUND_CORNERS, &ROUND, sizeof(ROUND));
-	SetWindowPos(widget, HWND_BOTTOM, 0, 0, pixels(widget, width), pixels(widget, height),
+	SetWindowPos(widget, widgetLayer, 0, 0, pixels(widget, width), pixels(widget, height),
 		SWP_NOMOVE | SWP_NOACTIVATE | SWP_FRAMECHANGED | SWP_SHOWWINDOW);
 }
 
@@ -137,7 +183,7 @@ void placeAt(void *window, bool known, Place place) {
 	int y = known ? place.y : (int)room.top + edge;
 	x = std::max((int)room.left, std::min((int)room.right - width, x));
 	y = std::max((int)room.top, std::min((int)room.bottom - height, y));
-	SetWindowPos(widget, HWND_BOTTOM, x, y, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE);
+	SetWindowPos(widget, widgetLayer, x, y, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE);
 }
 
 void startMove(void *window) {
@@ -148,7 +194,7 @@ void startMove(void *window) {
 void followPointer(void *window) {
 	POINT now;
 	GetCursorPos(&now);
-	SetWindowPos(handleOf(window), HWND_BOTTOM, windowAt.left + now.x - heldAt.x, windowAt.top + now.y - heldAt.y, 0, 0,
+	SetWindowPos(handleOf(window), widgetLayer, windowAt.left + now.x - heldAt.x, windowAt.top + now.y - heldAt.y, 0, 0,
 		SWP_NOSIZE | SWP_NOACTIVATE);
 }
 

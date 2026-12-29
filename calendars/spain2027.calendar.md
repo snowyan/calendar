@@ -50,6 +50,7 @@ pages:
 | 2027-12-06 | Día de la Constitución Española | Spain   |
 | 2027-12-08 | Inmaculada Concepción           | Spain   |
 | 2027-12-25 | Natividad del Señor             | Spain   |
+| 2028-01-01 | Año Nuevo                       | Spain   |
 
 ## stickers
 

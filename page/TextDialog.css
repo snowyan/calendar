@@ -1,7 +1,7 @@
-/* page/TextDialog.css: the file's text, nearly as large as the window */
+/* page/TextDialog.css: the file's text, as large as the settings it stands in for */
 .dialog.text_dialog {
-	height: 100%;
-	width: min(1200px, 100%);
+	height: min(600px, 100%);
+	width: min(850px, 100%);
 }
 
 .text_dialog .dialog_content {

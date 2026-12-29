@@ -1,14 +1,26 @@
-/* page/StickerDialog.css: the box is the sticker, in its colour; under it one line, its kind and its day */
+/* page/StickerDialog.css: the box is the sticker, all of it in its colour: the title, the note, its kind and its day */
 .dialog.sticker_dialog {
+	background: var(--given-paper);
 	border: 0;
+	color: var(--given-ink);
+	color-scheme: light;
 	overflow: hidden;
 	width: min(360px, 100%);
 }
 
+/* a dark sticker: the system's own marks in it are light */
+.dialog.dark_sticker {
+	color-scheme: dark;
+}
+
 .sticker_dialog header {
 	align-items: flex-start;
-	color-scheme: light;
-	padding: 10px;
+	padding: 10px 10px 4px;
+}
+
+/* at the box's edge already */
+.dialog.sticker_dialog header > .plain:last-child {
+	margin-right: 0;
 }
 
 .written {
@@ -20,7 +32,7 @@
 }
 
 .written input,
-.written textarea {
+.sticker_dialog textarea {
 	-webkit-user-select: text;
 	background: transparent;
 	border: 0;
@@ -30,7 +42,8 @@
 	user-select: text;
 }
 
-.written ::placeholder {
+.written ::placeholder,
+.sticker_dialog ::placeholder {
 	color: inherit;
 	opacity: 0.65;
 }
@@ -40,12 +53,13 @@
 	font-weight: 600;
 }
 
-.written textarea {
+/* from the box's one edge to the other, under the ✕ too; it grows with its lines */
+.sticker_dialog textarea {
 	field-sizing: content;
-	grid-column: 2;
-	max-height: 200px;
-	min-height: 48px;
+	max-height: 280px;
+	min-height: 88px;
 	resize: none;
+	width: 100%;
 }
 
 .written.done input {
@@ -58,35 +72,26 @@
 }
 
 .sticker_dialog .dialog_content {
-	flex-direction: row;
-	justify-content: space-between;
-	padding: 6px 12px;
+	gap: 6px;
+	padding: 0 10px 8px;
 }
 
-.sticker_dialog .dialog_content > * {
+.kind_and_day {
+	display: flex;
+	flex: none;
+	justify-content: space-between;
+}
+
+.kind_and_day > * {
 	background: transparent;
 	border: 0;
-	color: var(--ink);
+	color: inherit;
 	font: inherit;
 	height: 30px;
 }
 
-.question {
-	align-items: center;
-	display: flex;
-	flex-wrap: wrap;
-	font-size: 12.5px;
-	gap: 6px;
-	grid-column: 2 / 4;
-	justify-content: flex-end;
-}
-
-.question span {
-	flex: 1;
-}
-
-.question .button {
-	background: #fff;
-	border-color: #0004;
+/* the list the system opens has a ground of its own */
+.kind_and_day option {
+	background: #fffaf6;
 	color: #3a2c34;
 }

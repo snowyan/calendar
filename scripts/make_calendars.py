@@ -5,6 +5,7 @@ each with its name in the country's own language.
 A file is written anew each time: these are the bundled ones, nobody's own."""
 import json
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 import holidays
 
@@ -72,10 +73,18 @@ def table(names, rows):
 	return "\n".join([line(names), "|" + "|".join("-" * (width + 2) for width in widths) + "|", *map(line, rows)])
 
 
+def edges(year):
+	"""the first and the last day seen in the year's January and December, a week starting on Sunday or on Monday"""
+	first, last = date(year, 1, 1), date(year, 12, 31)
+	return (min(first - timedelta(first.isoweekday() % 7), first - timedelta(first.weekday())),
+		max(last + timedelta(6 - last.isoweekday() % 7), last + timedelta(6 - last.weekday())))
+
+
 def calendar_of(country, year):
 	title, region, language, part = COUNTRIES[country]
-	days = holidays.country_holidays(region, years=year, language=language, subdiv=part)
-	rows = [("Sunday", "", title), *((str(day), plain(words), title) for day, words in sorted(days.items()))]
+	first, last = edges(year)
+	days = holidays.country_holidays(region, years=[year - 1, year, year + 1], language=language, subdiv=part)
+	rows = [("Sunday", "", title), *((str(day), plain(words), title) for day, words in sorted(days.items()) if first <= day <= last)]
 	return "\n".join([
 		FRONT.format(name=f"{country}{year}", title=f"{title} {year}", year=year, photos=PHOTOS), f"# {title} {year}", "",
 		"## countries", "", table(["country", "colour"], [(title, "red")]), "",

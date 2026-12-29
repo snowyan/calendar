@@ -51,6 +51,7 @@ pages:
 | 2027-11-15 | Proclamação da República                     | Brazil  |
 | 2027-11-20 | Dia Nacional de Zumbi e da Consciência Negra | Brazil  |
 | 2027-12-25 | Natal                                        | Brazil  |
+| 2028-01-01 | Confraternização Universal                   | Brazil  |
 
 ## stickers
 

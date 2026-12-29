@@ -51,6 +51,7 @@ pages:
 | 2027-05-17 | Tweede pinksterdag | Netherlands |
 | 2027-12-25 | Eerste kerstdag    | Netherlands |
 | 2027-12-26 | Tweede kerstdag    | Netherlands |
+| 2028-01-01 | Nieuwjaarsdag      | Netherlands |
 
 ## stickers
 

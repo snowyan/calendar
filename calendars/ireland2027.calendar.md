@@ -51,6 +51,7 @@ pages:
 | 2027-10-25 | October Bank Holiday | Ireland |
 | 2027-12-25 | Christmas Day        | Ireland |
 | 2027-12-26 | Saint Stephen's Day  | Ireland |
+| 2028-01-01 | New Year's Day       | Ireland |
 
 ## stickers
 

@@ -72,15 +72,50 @@ static void makeMenus() {
 }
 
 int titleHeight() {
-	return 28;
+	return 40;
+}
+
+bool hasOwnFrame() {
+	return false;
+}
+
+void windowCommand(void *window, const std::string &command) {
+	NSWindow *held = windowOf(window);
+	if (command == "maximize") {
+		[held performZoom:nil];
+	} else if (NSEvent.pressedMouseButtons & 1) {
+		// the system goes on with the held pointer as if it had pressed the title
+		NSEvent *now = NSApp.currentEvent;
+		bool isPress = now.type == NSEventTypeLeftMouseDown || now.type == NSEventTypeLeftMouseDragged;
+		[held performWindowDragWithEvent:isPress ? now : [NSEvent mouseEventWithType:NSEventTypeLeftMouseDown
+			location:held.mouseLocationOutsideOfEventStream modifierFlags:0 timestamp:NSProcessInfo.processInfo.systemUptime
+			windowNumber:held.windowNumber context:nil eventNumber:0 clickCount:1 pressure:1]];
+	} else {
+		// let go already
+	}
+}
+
+// an empty toolbar makes the title 52 points high, with the three buttons in its middle: one row with the page's bar. In full screen it
+// would lie over the page, so it goes for as long
+static void makeRow(NSWindow *window) {
+	NSToolbar *row = [[NSToolbar alloc] initWithIdentifier:@"row"];
+	window.toolbar = row;
+	window.toolbarStyle = NSWindowToolbarStyleUnified;
+	window.titlebarSeparatorStyle = NSTitlebarSeparatorStyleNone;
+	NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
+	[center addObserverForName:NSWindowWillEnterFullScreenNotification object:window queue:nil
+		usingBlock:^(NSNotification *) { window.toolbar = nil; }];
+	[center addObserverForName:NSWindowDidExitFullScreenNotification object:window queue:nil
+		usingBlock:^(NSNotification *) { window.toolbar = row; }];
 }
 
 void shapeWindow(void *window) {
 	makeMenus();
-	// the photo reaches up under the title, whose bar still moves the window
+	// the photo reaches up under the title
 	windowOf(window).styleMask |= NSWindowStyleMaskFullSizeContentView;
 	windowOf(window).titlebarAppearsTransparent = YES;
 	windowOf(window).titleVisibility = NSWindowTitleHidden;
+	makeRow(windowOf(window));
 	windowOf(window).minSize = NSMakeSize(720, 560);
 	windowOf(window).collectionBehavior = NSWindowCollectionBehaviorFullScreenPrimary;
 	[windowOf(window) center];
@@ -117,13 +152,22 @@ static void openCalendarWhenOpenedAgain() {
 	}
 }
 
+// on the desktop, or on top of the windows while it is being shown
+static NSWindowLevel widgetLevel = CGWindowLevelForKey(kCGDesktopIconWindowLevelKey) + 1;
+
+void putWidgetInFront(void *window, bool isInFront) {
+	widgetLevel = isInFront ? NSFloatingWindowLevel : CGWindowLevelForKey(kCGDesktopIconWindowLevelKey) + 1;
+	windowOf(window).level = widgetLevel;
+	[windowOf(window) orderFrontRegardless];
+}
+
 void shapeWidget(void *window, int width, int height) {
 	NSWindow *widget = windowOf(window);
 	takeFirstClick(widget.contentView);
 	openCalendarWhenOpenedAgain();
 	[NSApp setActivationPolicy:NSApplicationActivationPolicyAccessory];
 	widget.styleMask = NSWindowStyleMaskBorderless;
-	widget.level = CGWindowLevelForKey(kCGDesktopIconWindowLevelKey) + 1;
+	widget.level = widgetLevel;
 	widget.collectionBehavior = NSWindowCollectionBehaviorCanJoinAllSpaces | NSWindowCollectionBehaviorStationary |
 		NSWindowCollectionBehaviorIgnoresCycle;
 	widget.opaque = NO;

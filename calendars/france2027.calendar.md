@@ -52,6 +52,7 @@ pages:
 | 2027-11-01 | Toussaint           | France  |
 | 2027-11-11 | Armistice           | France  |
 | 2027-12-25 | Noël                | France  |
+| 2028-01-01 | Jour de l'an        | France  |
 
 ## stickers
 

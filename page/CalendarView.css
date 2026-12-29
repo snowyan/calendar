@@ -30,7 +30,13 @@
 	min-height: 0;
 	min-width: 0;
 	overflow: hidden;
-	padding: 14px 24px 12px;
+	padding: 12px 24px;
+}
+
+/* the bar on the picture: in the window's uppermost row */
+.photo_area .toolbar {
+	align-self: flex-start;
+	margin-left: auto;
 }
 
 .photo_area[hidden] {
@@ -38,7 +44,11 @@
 }
 
 .heading {
+	align-items: baseline;
 	color: #fff;
+	column-gap: 10px;
+	display: flex;
+	flex-wrap: wrap;
 	font-size: 46px;
 	font-weight: 500;
 	letter-spacing: -0.01em;
@@ -51,11 +61,14 @@
 }
 
 .heading small {
-	display: inline-block;
-	font-size: 0.45em;
+	font-size: max(12px, 0.45em);
 	font-weight: 600;
 	letter-spacing: 0;
-	margin-left: 10px;
+}
+
+/* so small that the longest, September, stands whole on the picture's side */
+.photo_area .heading {
+	font-size: min(46px, 100cqw / 4.9);
 }
 
 /* a month's own picture: she walks at its left side, which is never cut away */
@@ -75,6 +88,22 @@
 	color: var(--ink);
 	font-size: 26px;
 	text-shadow: var(--paper-glow, none);
+}
+
+/* a small window: still one line, September too */
+@media (max-width: 960px) {
+	.bar {
+		column-gap: 8px;
+	}
+
+	.bar .heading {
+		column-gap: 6px;
+		font-size: 20px;
+	}
+
+	.bar .named {
+		column-gap: 6px;
+	}
 }
 
 .paper {
@@ -101,21 +130,40 @@
 	min-height: 0;
 }
 
-/* at the window's top the paper keeps clear of its title */
+/* at the window's top its bar stands in the window's uppermost row, 12 px from the edge */
+.at_bottom .paper,
+.at_left .paper,
+.at_right .paper,
+.whole .paper {
+	padding-top: 4px;
+}
+
 .at_bottom .paper {
-	margin: calc(16px + var(--title) * 0.6) 16px 0;
+	margin: 8px 16px 0;
 }
 
 .at_left .paper {
-	margin: calc(16px + var(--title) * 0.6) 16px 16px 0;
+	margin: 8px 16px 16px 0;
 }
 
 .at_right .paper {
-	margin: calc(16px + var(--title) * 0.6) 0 16px 16px;
+	margin: 8px 0 16px 16px;
 }
 
 .whole .paper {
-	margin: calc(16px + var(--title) * 0.6) 16px 16px;
+	margin: 8px 16px 16px;
+}
+
+/* there the month's name begins after the Mac's three buttons */
+.at_bottom .bar,
+.at_right .bar,
+.whole .bar {
+	padding-left: var(--title-side);
+}
+
+/* a narrow side for the picture is not as wide as they are */
+.at_left .bar {
+	padding-left: max(0px, var(--title-side) - var(--area) * 1vw);
 }
 
 /* many small numbers over all of the picture: it stands out of focus behind them, and darker, or brighter behind dark words */
@@ -127,5 +175,5 @@
 .whole .paper.soft {
 	border-radius: 0;
 	margin: 0;
-	padding: calc(16px + var(--title) * 0.6) 30px 20px;
+	padding: 12px 30px 20px;
 }

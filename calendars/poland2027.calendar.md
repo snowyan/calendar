@@ -55,6 +55,7 @@ pages:
 | 2027-12-24 | Wigilia Bożego Narodzenia              | Poland  |
 | 2027-12-25 | Boże Narodzenie (pierwszy dzień)       | Poland  |
 | 2027-12-26 | Boże Narodzenie (drugi dzień)          | Poland  |
+| 2028-01-01 | Nowy Rok                               | Poland  |
 
 ## stickers
 

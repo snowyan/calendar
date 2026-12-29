@@ -3,7 +3,7 @@
 A calendar for the Mac and Windows that lives in one Markdown file, for 2027, on your own computer: a picture for every month or your own photo behind it, a
 widget on the desktop, the holidays of any countries, each in its colour. No account and no server.
 
-- **Get it**: the [releases](https://github.com/knockdata/calendar/releases/latest), or the [landing page](https://knockdata.github.io/calendar/)
+- **Get it**: the [releases](https://github.com/snowyan/calendar/releases/latest), or the [landing page](https://snowyan.github.io/calendar/)
 - **Your files**: the folder `Calendar` in your home folder, `<name>.calendar.md` and the folder `pictures`. Change one in any editor and the app follows
 - **A ready one**: [calendars/](calendars/), 28 countries; paste a file's link into the app under Settings, Calendars
 - **Backgrounds**: a line a month in the file, `photo 2027-06: picture pictures/june.webp, place left, area 33, transparency 100, buttons 100`. Put your own photo in `pictures` and

@@ -45,6 +45,7 @@ pages:
 | 2027-05-06 | Auffahrt         | Switzerland |
 | 2027-08-01 | Nationalfeiertag | Switzerland |
 | 2027-12-25 | Weihnachten      | Switzerland |
+| 2028-01-01 | Neujahrstag      | Switzerland |
 
 ## stickers
 

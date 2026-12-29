@@ -1,11 +1,12 @@
-// format/tables.js: the tables of a calendar's file, each a "## name" heading with a markdown table under it.
+// format/tables.js: the tables of a calendar's file, each a "## name" heading with a markdown table under it. A row is one line, so
+// a line break inside a cell is written <br>, as everywhere in Markdown.
 function cellsOf(line) {
 	return line
 		.trim()
 		.replace(/^\|/, "")
 		.replace(/\|$/, "")
 		.split("|")
-		.map((cell) => cell.trim())
+		.map((cell) => cell.trim().replace(/<br\s*\/?>/gi, "\n"))
 }
 
 function isRule(cells) {
@@ -54,7 +55,8 @@ export function writtenTable(names, rows) {
 		names.map((name) =>
 			String(row[name] ?? "")
 				.replace(/\|/g, "/")
-				.replace(/\s*\n\s*/g, " "),
+				.trim()
+				.replace(/[ \t]*\n/g, "<br>"),
 		),
 	)
 	const widths = names.map((name, index) => Math.max(3, ...[names, ...cells].map((row) => widthOf(row[index]))))

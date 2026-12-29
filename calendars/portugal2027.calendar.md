@@ -54,6 +54,7 @@ pages:
 | 2027-12-01 | Restauração da Independência                             | Portugal |
 | 2027-12-08 | Imaculada Conceição                                      | Portugal |
 | 2027-12-25 | Dia de Natal                                             | Portugal |
+| 2028-01-01 | Ano Novo                                                 | Portugal |
 
 ## stickers
 

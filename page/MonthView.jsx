@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react"
 import { WEEKDAYS, weekdayOf, weekNumber, weeksOf } from "../format/days.js"
 import { DayCell } from "./DayCell.jsx"
-import { dayInk, partStyle } from "./look.js"
+import { chosenColour, chosenStyle, dayInk, partStyle } from "./look.js"
 import { useToday } from "./useToday.js"
 import "./MonthView.css"
 
@@ -50,8 +50,12 @@ export function MonthView({ file, calendar, day, openDay, onDay, onSticker, week
 			<div className="weeks" ref={$weeks} style={{ gridTemplateRows: `repeat(${weeks.length}, minmax(0, 1fr))` }}>
 				{weeks.map((week) => (
 					<div className="week" key={week[0]}>
-						<span className="week_number" title="Week">
-							{weekNumber(week.find((each) => weekdayOf(each) === 4))}
+						<span
+							className="week_number"
+							title="Week"
+							style={{ ...partStyle(calendar, "week"), ...chosenStyle(chosenColour(calendar, "week")) }}
+						>
+							W{weekNumber(week.find((each) => weekdayOf(each) === 4))}
 						</span>
 						{week.map((each) => (
 							<DayCell

@@ -48,6 +48,7 @@ pages:
 | 2027-09-16 | Día de la Independencia    | Mexico  |
 | 2027-11-15 | Día de la Revolución       | Mexico  |
 | 2027-12-25 | Navidad                    | Mexico  |
+| 2028-01-01 | Año Nuevo                  | Mexico  |
 
 ## stickers
 

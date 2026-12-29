@@ -21,17 +21,23 @@ export function WidgetPane({ facts }) {
 	}, [])
 
 	async function set(changes) {
-		setSetting({ ...setting, ...changes })
+		setSetting((before) => ({ ...before, ...changes }))
 		await changeSetting("widget", changes)
 	}
 
 	async function show(isShown) {
-		await set({ isShown })
+		// a widget just shown lies on top of the windows for a moment, to be found (WidgetView.jsx)
+		await set({ isShown, shownAt: isShown ? Date.now() : 0 })
 		if (isShown) {
 			await native.showWidget()
 		} else {
 			// it looks at its setting and closes itself
 		}
+	}
+
+	async function resize(size) {
+		await set({ size })
+		await show(true)
 	}
 
 	async function start(isOn) {
@@ -59,7 +65,7 @@ export function WidgetPane({ facts }) {
 						key={name}
 						className="button"
 						aria-pressed={(setting.size ?? FIRST_SIZE) === name}
-						onClick={() => set({ size: name })}
+						onClick={() => resize(name)}
 					>
 						<Icon name={icon} /> {label}
 					</button>

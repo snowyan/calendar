@@ -182,7 +182,11 @@ static void bindSystem(webview::webview &window, bool isWidget) {
 	window.bind("systemFacts", [isWidget](const std::string &) {
 		return "{\"isWidget\":" + yesOrNo(isWidget) + ",\"region\":" + json_escape(systemRegion()) +
 			",\"folder\":" + json_escape(calendarFolder()) + ",\"startsWithSystem\":" + yesOrNo(startsWithSystem()) +
-			",\"titleHeight\":" + std::to_string(titleHeight()) + "}";
+			",\"titleHeight\":" + std::to_string(titleHeight()) + ",\"hasOwnFrame\":" + yesOrNo(hasOwnFrame()) + "}";
+	});
+	window.bind("windowCommand", [handle](const std::string &given) {
+		windowCommand(handle, json_parse(given, "", 0));
+		return std::string("true");
 	});
 	window.bind("chooseCalendar", [handle](const std::string &) { return json_escape(chooseCalendar(handle)); });
 	window.bind("openInSystem", [](const std::string &given) {
@@ -230,6 +234,10 @@ static void bindWidget(webview::webview &window) {
 		std::string y = json_parse(given, "", 1);
 		bool known = !x.empty() && !y.empty();
 		placeAt(handle, known, known ? Place{std::stoi(x), std::stoi(y)} : Place{0, 0});
+		return std::string("true");
+	});
+	window.bind("widgetInFront", [handle](const std::string &given) {
+		putWidgetInFront(handle, json_parse(given, "", 0) == "true");
 		return std::string("true");
 	});
 	window.bind("startMove", [handle](const std::string &) {

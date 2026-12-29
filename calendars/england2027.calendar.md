@@ -41,6 +41,7 @@ pages:
 | day        | title                    | country |
 |------------|--------------------------|---------|
 | Sunday     |                          | England |
+| 2026-12-28 | Boxing Day (observed)    | England |
 | 2027-01-01 | New Year's Day           | England |
 | 2027-03-26 | Good Friday              | England |
 | 2027-03-29 | Easter Monday            | England |
@@ -51,6 +52,7 @@ pages:
 | 2027-12-26 | Boxing Day               | England |
 | 2027-12-27 | Christmas Day (observed) | England |
 | 2027-12-28 | Boxing Day (observed)    | England |
+| 2028-01-01 | New Year's Day           | England |
 
 ## stickers
 

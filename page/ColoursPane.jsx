@@ -140,6 +140,7 @@ export function ColoursPane({ calendar, change }) {
 			usual: countries[0]?.colour ?? "#c9405b",
 		},
 		{ part: "number today", label: "Today", chosen: chosenToday(calendar), usual: TODAY, key: "background" },
+		{ part: "week", label: "Week Numbers", chosen: chosenColour(calendar, "week"), usual: INK },
 		{ part: "title", label: "Month Name", chosen: chosenColour(calendar, "title"), usual: "#ffffff" },
 	]
 	return (

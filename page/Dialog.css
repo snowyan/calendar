@@ -3,9 +3,10 @@
 	display: grid;
 	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 	inset: 0;
-	padding: 20px;
+	padding: max(20px, var(--title, 0px) + 6px) 20px 20px;
 	place-items: center;
 	position: fixed;
+	z-index: 3;
 }
 
 .dialog {
@@ -29,6 +30,11 @@
 	display: flex;
 	justify-content: space-between;
 	padding: 14px 18px 10px;
+}
+
+/* the ✕ itself, not the room around it, ends where the box's content does */
+.dialog header > .plain:last-child {
+	margin-right: -10px;
 }
 
 .dialog h2 {
@@ -196,6 +202,62 @@
 	display: grid;
 	gap: 6px;
 	grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.picture_choice {
+	display: grid;
+	gap: 12px;
+}
+
+/* the year's pages, each with its own picture and a mark that it can be changed */
+.month_tiles {
+	display: grid;
+	gap: 8px 6px;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.month_tile {
+	cursor: pointer;
+	font-size: 11.5px;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.month_tile .month_picture {
+	background-color: var(--field);
+	border-color: var(--line);
+	display: block;
+	margin-bottom: 2px;
+	position: relative;
+}
+
+.month_tile.shown {
+	color: var(--accent);
+}
+
+.month_tile.shown .month_picture,
+.month_tile:hover .month_picture {
+	border-color: var(--accent);
+}
+
+.month_tile .icon {
+	background: var(--paper);
+	border-radius: 4px;
+	bottom: 3px;
+	color: var(--ink);
+	height: 20px;
+	padding: 3px;
+	position: absolute;
+	right: 3px;
+	width: 20px;
+}
+
+.month_tile .all_default .icon {
+	background: none;
+	height: 30px;
+	inset: 0;
+	margin: auto;
+	width: 30px;
 }
 
 .month_picture {

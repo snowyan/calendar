@@ -51,6 +51,7 @@ pages:
 | 2027-05-17 | Anden pinsedag        | Denmark |
 | 2027-12-25 | Juledag               | Denmark |
 | 2027-12-26 | Anden juledag         | Denmark |
+| 2028-01-01 | Nytårsdag             | Denmark |
 
 ## stickers
 

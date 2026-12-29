@@ -54,6 +54,7 @@ pages:
 | 2027-11-06 | Alla helgons dag       | Sweden  |
 | 2027-12-25 | Juldagen               | Sweden  |
 | 2027-12-26 | Annandag jul           | Sweden  |
+| 2028-01-01 | Nyårsdagen             | Sweden  |
 
 ## stickers
 

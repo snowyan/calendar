@@ -3,13 +3,14 @@ import { weekdayOf } from "../format/days.js"
 import { BUTTONS, monthPhoto, TRANSPARENCY } from "../format/monthPictures.js"
 import { colourOf, INK, inkGlow, inkOn, paperOf } from "../format/colours.js"
 import { readPart, styleOf, valuesOn } from "../format/parts.js"
+import { withoutRepeats } from "../format/holidayNames.js"
 import { colourOfDay } from "../format/readCalendar.js"
 import { monthPictureOf, monthPictures } from "./months.js"
 
 const PHOTO_AREA = 40
 
 export function holidaysOn(calendar, day) {
-	return calendar.holidays.days[day] ?? []
+	return withoutRepeats(calendar.holidays.days[day] ?? [])
 }
 
 export function numberColour(calendar, day) {
@@ -33,6 +34,11 @@ export function todayStyle(calendar) {
 
 export function titleStyle(calendar) {
 	return { ...partStyle(calendar, "title"), ...chosenStyle(chosenColour(calendar, "title")) }
+}
+
+// the calendar's own title beside its year: "Sweden 2027" beside 2027 is Sweden
+export function titleWithout(calendar, year) {
+	return calendar.title.replace(year, "").trim()
 }
 
 // a chosen colour as it is, with a glow round it that sets it off from any picture

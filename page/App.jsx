@@ -5,6 +5,7 @@ import { WelcomeDialog } from "./CalendarsDialog.jsx"
 import { CalendarView } from "./CalendarView.jsx"
 import { monthPictureOf } from "./months.js"
 import { changeSetting, native, readSetting } from "./native.js"
+import { WindowFrame } from "./WindowFrame.jsx"
 import { useCalendar } from "./useCalendar.js"
 
 // the calendar to open: the one open last, else the first; and the view it was left in
@@ -53,6 +54,7 @@ export function App({ facts }) {
 		shown = (
 			<main className="stage of_month" style={{ "--picture": `url("${monthPictureOf(today())}")` }}>
 				<WelcomeDialog facts={facts} onPath={open} />
+				<WindowFrame facts={facts} />
 			</main>
 		)
 	} else {

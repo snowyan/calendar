@@ -16,6 +16,12 @@
 	line-height: 1.75;
 }
 
+/* a coloured ground is a little smaller than its day, so that two beside each other do not touch */
+.small_day.has_note,
+.small_day.today {
+	clip-path: inset(1.5px round 4px);
+}
+
 .small_day.has_note {
 	color: color-mix(in oklab, var(--holiday, #2a1c24) 45%, #2a1c24);
 }

@@ -52,6 +52,7 @@ pages:
 | 2027-05-17 | Andre pinsedag; Grunnlovsdag | Norway  |
 | 2027-12-25 | Første juledag               | Norway  |
 | 2027-12-26 | Andre juledag                | Norway  |
+| 2028-01-01 | Første nyttårsdag            | Norway  |
 
 ## stickers
 

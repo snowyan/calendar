@@ -86,6 +86,12 @@ h2 {
 	outline-offset: 1px;
 }
 
+/* a field with a border shows the focus on it, never a second line round it */
+textarea:focus-visible {
+	border-color: var(--accent);
+	outline: 0;
+}
+
 .icon {
 	fill: none;
 	flex: none;
@@ -128,6 +134,17 @@ h2 {
 .button.main {
 	border-color: var(--accent);
 	color: var(--accent);
+}
+
+/* the one thing to do on a page */
+.button.call {
+	background: var(--accent);
+	color: var(--paper);
+	font-weight: 600;
+}
+
+.button.call:hover {
+	background: color-mix(in srgb, var(--accent) 88%, var(--ink));
 }
 
 .plain {

@@ -2,14 +2,17 @@
 // the paper, the kinds of stickers under a paper clip on the photo.
 import { useEffect, useRef, useState } from "react"
 import { withCardAdded } from "../format/cards.js"
-import { daysAfter, dayWords, monthName, monthsAfter, today } from "../format/days.js"
+import { dayWords, monthName, today } from "../format/days.js"
 import { COVER } from "../format/monthPictures.js"
+import { pageAfter } from "../format/pages.js"
 import { firstDay } from "./App.jsx"
 import { CoverView } from "./CoverView.jsx"
+import { CountsDialog } from "./CountsDialog.jsx"
 import { DayPanel } from "./DayPanel.jsx"
 import { KindDialog } from "./KindDialog.jsx"
-import { cardsOn, holidaysOn, isClear, photoFor, photoStyle, titleStyle } from "./look.js"
+import { cardsOn, holidaysOn, isClear, photoFor, photoStyle, titleStyle, titleWithout } from "./look.js"
 import { MonthView } from "./MonthView.jsx"
+import { native } from "./native.js"
 import { SettingsDialog } from "./SettingsDialog.jsx"
 import { StickerClip } from "./StickerClip.jsx"
 import { StickerDialog } from "./StickerDialog.jsx"
@@ -18,24 +21,13 @@ import { WeekView } from "./WeekView.jsx"
 import { useToday } from "./useToday.js"
 import { firstWeekday } from "./weekStart.js"
 import { useWordsOn } from "./wordsOn.js"
+import { WindowFrame } from "./WindowFrame.jsx"
 import { YearView } from "./YearView.jsx"
 import "./CalendarView.css"
 
 const VIEWS = { month: MonthView, week: WeekView, year: YearView }
 // a strip too low for the month's name: it stands in the bar then
 const LEAST_AREA = 14
-
-function moved(day, view, count) {
-	let next
-	if (view === "week") {
-		next = daysAfter(day, 7 * count)
-	} else if (view === "year") {
-		next = monthsAfter(day, 12 * count)
-	} else {
-		next = monthsAfter(day, count)
-	}
-	return next
-}
 
 // the year takes the whole window
 function photoIn(photo, view) {
@@ -47,11 +39,11 @@ function isTyping(event) {
 }
 
 function Heading({ calendar, day, view }) {
-	const year = view === "year" ? calendar.title : day.slice(0, 4)
+	const year = day.slice(0, 4)
 	return (
 		<h1 className="heading" style={titleStyle(calendar)}>
-			{view === "year" ? day.slice(0, 4) : monthName(day)}
-			<small>{view === "year" && year === day.slice(0, 4) ? "" : year}</small>
+			{view === "year" ? year : monthName(day)}
+			<small>{view === "year" ? titleWithout(calendar, year) : year}</small>
 		</h1>
 	)
 }
@@ -66,6 +58,7 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 	// the sticker in its own box: { day, place (among that day's), isFresh }
 	const [openSticker, setOpenSticker] = useState(undefined)
 	const [isSetting, setIsSetting] = useState(false)
+	const [isCounting, setIsCounting] = useState(false)
 	// the clip's stickers laid out, and the box for a new kind
 	const [isClipOpen, setIsClipOpen] = useState(false)
 	const [isNewKind, setIsNewKind] = useState(false)
@@ -78,16 +71,35 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 	const View = VIEWS[view]
 	const weekStart = firstWeekday(facts.region)
 
-	function showDay(next, isOpen) {
-		setDay(next)
-		setOpenDay(isOpen ? next : "")
-		setIsCover(false)
+	// the calendar goes to that day's page; it holds its own year alone
+	function showDay(next) {
+		if (next.startsWith(calendar.year)) {
+			setDay(next)
+			setOpenDay("")
+			setIsCover(false)
+		} else {
+			// the year before or after
+		}
 	}
 
-	// the last of its day, and open to be written on
-	function addSticker(on, kind) {
-		setOpenDay("")
-		setOpenSticker({ day: on, place: cardsOn(calendar, on).length, isFresh: true })
+	// a day opens over the page it is seen on, also one of the month or the year beside it
+	function showOpen(next) {
+		setOpenDay(next)
+		if (next.slice(0, 7) === day.slice(0, 7)) {
+			setDay(next)
+		} else {
+			// the page stays
+		}
+	}
+
+	// the last of its day; isWritten: open to be written on
+	function addSticker(on, kind, isWritten) {
+		if (isWritten) {
+			setOpenDay("")
+			setOpenSticker({ day: on, place: cardsOn(calendar, on).length, isFresh: true })
+		} else {
+			// it lies there, and a click opens it
+		}
 		change((text) => withCardAdded(text, { day: on, sticker: kind, title: "" }))
 	}
 
@@ -95,38 +107,42 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 	function followSticker(card, next) {
 		const before = calendar.cards.slice(0, calendar.cards.indexOf(card))
 		setOpenSticker({ day: next, place: before.filter((each) => each.day === next).length })
-		showDay(next, isDayShown)
+		showDay(next)
+		setOpenDay(isDayShown ? next : "")
 	}
 
 	// a new day has come: the calendar goes on to it, to its week or its month, in the view it stands in; not under an open box
 	const now = useToday()
 	const seen = useRef(now)
-	const isBusy = isSetting || isNewKind || isDayShown || openSticker !== undefined
+	const isBusy = isSetting || isCounting || isNewKind || isDayShown || openSticker !== undefined
 	useEffect(() => {
 		if (now !== seen.current && !isBusy) {
 			seen.current = now
-			if (now.startsWith(calendar.year)) {
-				showDay(now, false)
-			} else {
-				// not this calendar's year
-			}
+			showDay(now)
 		} else {
 			// the same day, or once the box is closed
 		}
 	}, [now, isBusy])
 
-	// the cover lies before January: on from it comes January, back from January the cover
+	// where one on (1) or back (-1) leads: a day, the cover, "" for nowhere. The cover lies before January.
+	function pageAt(count) {
+		let next
+		if (isCover) {
+			next = count > 0 ? `${calendar.year}-01-01` : ""
+		} else {
+			next = pageAfter({ year: calendar.year, day, view, count, weekStart }) || (count < 0 ? COVER : "")
+		}
+		return next
+	}
+
+	// count 0: today
 	function move(count) {
-		const next = isCover ? `${calendar.year}-01-01` : moved(day, view, count)
-		if (count === 0) {
-			showDay(today(), false)
-		} else if (count < 0 && !isCover && day.startsWith(calendar.year) && !next.startsWith(calendar.year)) {
+		const next = count === 0 ? now : pageAt(count)
+		if (next === COVER) {
 			setOpenDay("")
 			setIsCover(true)
-		} else if (count > 0 || !isCover) {
-			showDay(next, false)
 		} else {
-			// nothing lies before the cover
+			showDay(next)
 		}
 	}
 
@@ -137,7 +153,7 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 	}
 
 	function showMonth(next) {
-		showDay(next, false)
+		showDay(next)
 		showView("month")
 	}
 
@@ -145,6 +161,8 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 		function onKey(event) {
 			if (event.key === "Escape" && isSetting) {
 				setIsSetting(false)
+			} else if (event.key === "Escape" && isCounting) {
+				setIsCounting(false)
 			} else if (event.key === "Escape" && openSticker) {
 				setOpenSticker(undefined)
 			} else if (event.key === "Escape" && isNewKind) {
@@ -153,7 +171,7 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 				setOpenDay("")
 			} else if (event.key === "Escape") {
 				setIsClipOpen(false)
-			} else if (["PageUp", "PageDown"].includes(event.key) && !isTyping(event) && !isSetting) {
+			} else if (["PageUp", "PageDown"].includes(event.key) && !isTyping(event) && !isSetting && !isCounting) {
 				event.preventDefault()
 				move(event.key === "PageUp" ? -1 : 1)
 			} else {
@@ -169,8 +187,11 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 			words={(isCover || onPhoto) && isClear(photo.buttons) ? words : ""}
 			view={isCover ? "" : view}
 			onView={showView}
+			onCounts={() => setIsCounting(true)}
 			onSettings={() => setIsSetting(true)}
 			onMove={move}
+			canMove={{ back: pageAt(-1) !== "", today: now.startsWith(calendar.year), on: pageAt(1) !== "" }}
+			onClose={facts.hasOwnFrame ? native.closeWindow : undefined}
 		/>
 	)
 	const heading = (
@@ -179,10 +200,10 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 			{view === "year" ? null : (
 				<StickerClip
 					calendar={calendar}
-					day={dayWords(day)}
+					day={dayWords(openDay || day)}
 					isOpen={isClipOpen}
 					onOpen={setIsClipOpen}
-					onAdd={(kind, on = day) => addSticker(on, kind)}
+					onAdd={(kind, on) => addSticker(on ?? (openDay || day), kind, on === undefined)}
 					onNewKind={() => setIsNewKind(true)}
 				/>
 			)}
@@ -212,6 +233,18 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 				/>
 			) : null}
 			{isNewKind ? <KindDialog calendar={calendar} change={change} onClose={() => setIsNewKind(false)} /> : null}
+			{isCounting ? (
+				<CountsDialog
+					calendar={calendar}
+					day={day}
+					weekStart={weekStart}
+					onDay={(next) => {
+						setIsCounting(false)
+						showMonth(next)
+					}}
+					onClose={() => setIsCounting(false)}
+				/>
+			) : null}
 			{isSetting ? (
 				<SettingsDialog
 					path={path}
@@ -224,13 +257,13 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 					onClose={() => setIsSetting(false)}
 				/>
 			) : null}
+			<WindowFrame facts={facts} />
 		</>
 	)
 	return isCover ? (
 		<CoverView
 			calendar={calendar}
 			problem={problem || calendar.error}
-			titleHeight={facts.titleHeight}
 			toolbar={toolbar}
 			onOpen={() => move(1)}
 		>
@@ -242,7 +275,6 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 			style={{
 				...photoStyle(photo),
 				"--area": photo.area,
-				"--title": `${facts.titleHeight}px`,
 			}}
 		>
 			<div className="photo_area" hidden={photo.area === 0} style={{ flexBasis: `${photo.area}%` }}>
@@ -267,7 +299,7 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 						calendar={calendar}
 						day={day}
 						openDay={openDay}
-						onDay={showDay}
+						onDay={(next, isOpen) => (isOpen ? showOpen(next) : showDay(next))}
 						onMonth={showMonth}
 						onSticker={(on, place) => setOpenSticker({ day: on, place })}
 						weekStart={weekStart}

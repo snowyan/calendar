@@ -25,6 +25,7 @@
 .bar .clip_button {
 	color: var(--ink);
 	filter: none;
+	height: 28px;
 }
 
 .clip_button .icon {
@@ -73,6 +74,15 @@
 	max-height: calc(100vh - var(--title) - 100px);
 	top: 5px;
 	width: min(142px, 100cqw - 62px);
+}
+
+/* at the right side there are no buttons of the window's over it */
+.at_right .photo_area {
+	position: relative;
+}
+
+.at_right .photo_area .clip {
+	top: 12px;
 }
 
 /* no side to itself: the clip stands in the bar, its stickers under it */

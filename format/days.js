@@ -85,6 +85,13 @@ export function weekNumber(day) {
 	return Math.floor(daysBetween(`${thursday.slice(0, 4)}-01-01`, thursday) / 7) + 1
 }
 
+// the first and the last day seen in a year's January and December, whichever weekday a week starts on: { first, last }
+export function edgesOf(year) {
+	const starts = [0, 1].map((firstWeekday) => weekOf(`${year}-01-01`, firstWeekday)[0])
+	const ends = [0, 1].map((firstWeekday) => weekOf(`${year}-12-31`, firstWeekday)[6])
+	return { first: starts.toSorted()[0], last: ends.toSorted()[1] }
+}
+
 export function daysOfYear(year) {
 	const first = `${year}-01-01`
 	return Array.from({ length: daysBetween(first, `${Number(year) + 1}-01-01`) }, (none, count) =>

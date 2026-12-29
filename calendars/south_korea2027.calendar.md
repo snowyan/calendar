@@ -65,6 +65,7 @@ pages:
 | 2027-10-11 | 한글날 대체 휴일     | South Korea |
 | 2027-12-25 | 기독탄신일           | South Korea |
 | 2027-12-27 | 기독탄신일 대체 휴일 | South Korea |
+| 2028-01-01 | 신정연휴             | South Korea |
 
 ## stickers
 

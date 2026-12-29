@@ -53,6 +53,7 @@ pages:
 | 2027-08-09 | National Day                | Singapore |
 | 2027-10-28 | Deepavali                   | Singapore |
 | 2027-12-25 | Christmas Day               | Singapore |
+| 2028-01-01 | New Year's Day              | Singapore |
 
 ## stickers
 

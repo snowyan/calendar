@@ -1,17 +1,17 @@
 // page/CoverView.jsx: the calendar's cover, the page before January: its picture, the year, and the calendar's own title
 // when it says more. A click opens January.
-import { titleStyle, photoFor, photoStyle } from "./look.js"
+import { titleStyle, titleWithout, photoFor, photoStyle } from "./look.js"
 import { COVER } from "../format/monthPictures.js"
 import "./CoverView.css"
 
-export function CoverView({ calendar, problem, titleHeight, toolbar, onOpen, children }) {
-	const { year, title } = calendar
-	const own = title.replace(year, "").trim()
+export function CoverView({ calendar, problem, toolbar, onOpen, children }) {
+	const { year } = calendar
+	const own = titleWithout(calendar, year)
 	const photo = photoFor(calendar, COVER)
 	return (
 		<main
 			className={`stage cover ${photo.picture === "none" ? "plain_cover" : ""}`}
-			style={{ ...photoStyle(photo), "--title": `${titleHeight}px` }}
+			style={photoStyle(photo)}
 		>
 			<header className="bar">
 				<span />

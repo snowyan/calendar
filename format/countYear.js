@@ -82,15 +82,5 @@ export function countYear(calendar) {
 			holidaysOnWeekday: onWeekday,
 		}
 	})
-	const cards = calendar.cards.filter((card) => card.day.startsWith(calendar.year))
-	const kinds = [
-		...new Set([...calendar.stickers.map((sticker) => sticker.name), ...cards.map((card) => card.sticker)]),
-	]
-	const stickers = kinds.map((name) => ({ name, count: cards.filter((card) => card.sticker === name).length }))
-	return {
-		countries,
-		stickers: stickers.filter((sticker) => sticker.count > 0).toSorted((one, other) => other.count - one.count),
-		done: cards.filter((card) => card.isDone).length,
-		cards: cards.length,
-	}
+	return { countries }
 }

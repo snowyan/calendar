@@ -15,6 +15,8 @@ import { useWordsOn } from "./wordsOn.js"
 import "./WidgetView.css"
 
 const LOOK_EVERY = 1500
+// how long a widget just shown lies on top of the other windows, before it goes under them
+const IN_FRONT = 5000
 const MOVED = 4
 const AHEAD = 60
 const SHOWN = { small: 0, medium: 2, large: 4 }
@@ -200,6 +202,17 @@ async function widgetPath(day) {
 export function WidgetView() {
 	const today = useToday()
 	const [state, setState] = useState({ path: "", size: FIRST_SIZE, region: "" })
+	const isInFront = useRef(false)
+
+	async function showInFront(shownAt) {
+		const wanted = Date.now() - shownAt < IN_FRONT
+		if (wanted !== isInFront.current) {
+			isInFront.current = wanted
+			await native.widgetInFront(String(wanted))
+		} else {
+			// where it lies already
+		}
+	}
 
 	async function look() {
 		const setting = await readSetting("widget")
@@ -207,6 +220,7 @@ export function WidgetView() {
 		if (setting.isShown === false) {
 			await native.closeWindow()
 		} else {
+			await showInFront(setting.shownAt ?? 0)
 			setState((before) => {
 				const next = { ...before, path, size: setting.size ?? FIRST_SIZE }
 				return next.path === before.path && next.size === before.size ? before : next

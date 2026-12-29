@@ -50,6 +50,7 @@ pages:
 | 2027-10-03 | Tag der Deutschen Einheit | Germany |
 | 2027-12-25 | Erster Weihnachtstag      | Germany |
 | 2027-12-26 | Zweiter Weihnachtstag     | Germany |
+| 2028-01-01 | Neujahr                   | Germany |
 
 ## stickers
 

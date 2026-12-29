@@ -1,6 +1,6 @@
 /* page/CoverView.css: the cover: a picture as large as the window, the year on the road before her */
 .stage.cover .bar {
-	padding: calc(16px + var(--title) * 0.6) 30px 0;
+	padding: 12px 30px 0;
 }
 
 .cover_title {

@@ -27,6 +27,7 @@ const WINDOWS_LIBRARIES = [
 	"version",
 	"advapi32",
 	"dwmapi",
+	"comctl32",
 	"comdlg32",
 	"uuid",
 	"api-ms-win-core-winrt-l1-1-0",

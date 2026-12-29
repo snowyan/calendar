@@ -1,6 +1,7 @@
 // format/composeCalendar.js: a new calendar's text: a year, the countries whose holidays stand in it, and the
 // sticker kinds. A country: { name: "Sweden", file: "sweden", region: "SE", holidays: [{ day, title }] }.
 import { colourOf } from "./colours.js"
+import { edgesOf } from "./days.js"
 import { monthLines } from "./monthPictures.js"
 import { readTables, withTable, writtenTable } from "./tables.js"
 
@@ -16,10 +17,11 @@ const STICKERS = [
 ]
 const CARD_NAMES = ["day", "sticker", "title", "description", "done"]
 
-// the days of that year, and the weekdays
+// the days of that year and those seen beside it in January and December, and the weekdays
 function holidayRows(countries, year) {
+	const { first, last } = edgesOf(year)
 	return countries.flatMap((country) => {
-		const rows = country.holidays.filter((holiday) => /^\D/.test(holiday.day) || holiday.day.startsWith(year))
+		const rows = country.holidays.filter(({ day }) => /^\D/.test(day) || (day >= first && day <= last))
 		return rows.map((holiday) => ({ ...holiday, country: country.name }))
 	})
 }

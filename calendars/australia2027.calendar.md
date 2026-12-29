@@ -48,6 +48,7 @@ pages:
 | 2027-04-25 | ANZAC Day      | Australia |
 | 2027-12-25 | Christmas Day  | Australia |
 | 2027-12-26 | Boxing Day     | Australia |
+| 2028-01-01 | New Year's Day | Australia |
 
 ## stickers
 

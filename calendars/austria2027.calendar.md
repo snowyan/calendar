@@ -54,6 +54,7 @@ pages:
 | 2027-12-08 | Mariä Empfängnis    | Austria |
 | 2027-12-25 | Christtag           | Austria |
 | 2027-12-26 | Stephanstag         | Austria |
+| 2028-01-01 | Neujahr             | Austria |
 
 ## stickers
 

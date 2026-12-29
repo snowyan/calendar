@@ -1,6 +1,6 @@
 ---
 name: calendar
-description: Write or change a calendar for the Calendar app: one Markdown file for 2027, <name>.calendar.md, with holidays by country, sticker kinds and dated cards. Can also make a zip of it with pictures of the person's own. Use when somebody wants a calendar, a year plan, holidays, birthdays or a schedule as such a file.
+description: Write or change a calendar for the Calendar app: one Markdown file for 2027, <name>.calendar.md, with holidays by country, sticker kinds and dated cards. Can also make a zip of it with pictures of the person's own, or with cartoon pictures of them drawn after a photo they give. Use when somebody wants a calendar, a year plan, holidays, birthdays or a schedule as such a file.
 ---
 
 # A calendar is one Markdown file
@@ -25,6 +25,31 @@ The year is 2027. Ask what is missing: whose holidays, what to put on which day.
 When this file came in a folder, `calendars/` beside it holds a calendar for each of 28 countries, `calendars/sweden2027.calendar.md`,
 with the holidays of 2027 and their names: take the rows from there and do not guess them. `calendars/pictures/` holds the app's
 own pictures: look at them before you make or choose others that should go with them.
+
+## Pictures from a photo the person gives
+
+A photo of themselves, their child, their dog or a place, given for the calendar, is a reference: make **cartoon pictures after it**, in the
+style of the app's own, not the photo itself. Put the photo in as it is only when they ask for that.
+
+1. **You need to be able to make pictures from a picture.** If you cannot, say so, give the words of step 3 for a tool that can,
+   and offer to use the photo as it is.
+2. Look at the photo and note what makes the one in it known: hair, its colour and length, skin tone, glasses, beard, freckles, build,
+   roughly how old; for an animal its breed and markings. Keep these in every picture; the clothes, the place and the light change with the month.
+3. Make one picture first, of the month that comes next, with the photo as its reference, and ask whether they like it before
+   you make more. The words:
+
+   > The person in the reference photo as a character in a stylized animated film: a likeness, not a copy of the photo. Painterly digital
+   > sculpture with visible brush texture, muted warm palette, low sun from behind. *What you noted in step 2.* Full body in view, out for a
+   > walk, dressed for *the month and its weather*. They stand in the left third of a wide picture; the rest is *a place in that
+   > season*, melted into creamy blur with big round bokeh. No words, no other people.
+
+   More than one in the photo: all of them, together in the left third.
+4. Then the others they want, all twelve and a cover if they say so. Give each the photo **and** the first picture they liked as
+   references, so that it stays the same character. In the cover the character may stand in the middle.
+5. Each picture is 1420 by 1024 or larger in that shape (the cover 1920 by 1024), `.jpg` or `.webp`, under 1 MB. Name them by
+   month, `pictures/my_june.jpg`, and name them in the file with the same places as the app's own:
+   `photo 2027-06: picture pictures/my_june.jpg, place left, area 33, transparency 100, buttons 100`.
+6. A picture shows no one worse than the photo does, and the photo itself does not go into the zip.
 
 ## The whole file
 
@@ -98,12 +123,14 @@ pages:
 - A day is `2027-06-12`, always ten characters. In `holidays` it may also be a weekday in English, `Sunday`: every one of them.
 - A row in `holidays` is all that makes a day a holiday. The number of the day takes the country's colour. Leave a day out, or add
   one of the person's own, as they like.
+- January's and December's weeks also show a few days of 2026 and 2028: their holidays, `2028-01-01`, stand in `holidays` too.
 - Write a holiday's title in the country's own language. Do not guess a date that moves (Easter, Midsummer, the lunar new year, a
   bridge day a government announces): look it up, or say which ones to check.
 - `countries` gives each country in `holidays` its colour. Use colours that are told apart, the first `red`.
 - A card's `sticker` is a name from `stickers`. `done` is `yes` or empty. One card a day: a trip of five days is five cards, or one
   on the first day that says so in `description`.
-- No `|` and no line break inside a cell. A table may be empty, its two first lines stay.
+- No `|` inside a cell. A row is one line: a new line in a `description` is written `<br>`, a list's item `- milk` or `1. milk`, as
+  `- milk<br>- bread`. A table may be empty, its two first lines stay.
 - Colours, a sticker's too: `white cream yellow orange pink red purple blue green grey black`, or `#rrggbb`.
 - Icons, written `lucide-<name>`: pin cake plane pill backpack party-popper volleyball music shopping-cart book-open pizza
   briefcase gift car dog cat sprout lightbulb star heart phone brush-cleaning dumbbell palette gamepad-2 apple coffee pencil wrench
@@ -134,7 +161,7 @@ More lines under `parts:`, one a part:
 - `number` with a `colour` is the colour of the normal days, `number holiday` that of the red ones, Sundays too; the names of the holidays
   keep their country's colour when there are several countries.
 - A part may be set for `weekend`, `holiday`, `today` or one date alone, as `day holiday` above.
-- Parts: `title`, `weekday`, `day`, `number`, `sticker`. What can be set: `background`, `colour`, `border` (`2 red`), `corner`, `padding`,
+- Parts: `title`, `weekday`, `week` (the number of a week), `day`, `number`, `sticker`. What can be set: `background`, `colour`, `border` (`2 red`), `corner`, `padding`,
   `shadow yes`, `font` (`hand marker sans serif mono rounded`), `size`, `bold yes`.
 
 ## Changing a calendar

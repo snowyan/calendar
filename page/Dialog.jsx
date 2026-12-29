@@ -77,7 +77,11 @@ export function Dialog({ title, className, head, paper, ink, onClose, onPressBes
 				aria-label={title}
 				tabIndex={-1}
 				ref={$box}
-				style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }}
+				style={{
+					"--given-ink": ink,
+					"--given-paper": paper,
+					transform: `translate(${offset.x}px, ${offset.y}px)`,
+				}}
 			>
 				<header {...handlers} style={{ backgroundColor: paper, color: ink }}>
 					{head ?? <h2>{title}</h2>}

@@ -5,7 +5,7 @@ import { readCalendar } from "../format/readCalendar.js"
 import { calendarText } from "./fetchCalendar.js"
 import { native } from "./native.js"
 import { readZip } from "./readZip.js"
-import { takePicture } from "./takePicture.js"
+import { openPicture, wholePicture } from "./takePicture.js"
 import { pathBeside } from "./useCalendar.js"
 
 const ENDING = ".calendar.md"
@@ -47,7 +47,7 @@ async function lettersOfPicture(file) {
 	if (KEPT_KINDS.test(file.path)) {
 		return lettersOf(bytes)
 	} else {
-		return (await takePicture(new Blob([bytes]))).split(",")[1]
+		return wholePicture(await openPicture(new Blob([bytes])))
 	}
 }
 

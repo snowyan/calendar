@@ -54,6 +54,7 @@ pages:
 | 2027-12-24 | Štědrý den                                                     | Czechia |
 | 2027-12-25 | 1. svátek vánoční                                              | Czechia |
 | 2027-12-26 | 2. svátek vánoční                                              | Czechia |
+| 2028-01-01 | Den obnovy samostatného českého státu; Nový rok                | Czechia |
 
 ## stickers
 

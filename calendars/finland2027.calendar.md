@@ -56,6 +56,7 @@ pages:
 | 2027-12-24 | Jouluaatto           | Finland |
 | 2027-12-25 | Joulupäivä           | Finland |
 | 2027-12-26 | Tapaninpäivä         | Finland |
+| 2028-01-01 | Uudenvuodenpäivä     | Finland |
 
 ## stickers
 

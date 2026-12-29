@@ -2,6 +2,7 @@
 // the settings, and the box the app opens with while there is no calendar, where the countries are chosen too.
 import { useEffect, useRef, useState } from "react"
 import { calendarName, composeCalendar } from "../format/composeCalendar.js"
+import { withStickersOf } from "../format/keepStickers.js"
 import skill from "../skill/SKILL.md?raw"
 import { BUNDLED, YEAR } from "./bundled.js"
 import { CountryChoice } from "./CountryChoice.jsx"
@@ -46,7 +47,7 @@ function FirstCalendar({ facts, onTexts }) {
 			<h3>New Calendar {YEAR}: Select One or More Countries</h3>
 			<CountryChoice region={facts.region} chosen={chosen} onChosen={setChosen} />
 			<div className="actions">
-				<button className="button main" onClick={() => onTexts([newCalendar(chosen)])}>
+				<button className="button main call" onClick={() => onTexts([newCalendar(chosen)])}>
 					<Icon name="calendar-plus" /> Create
 				</button>
 			</div>
@@ -54,7 +55,7 @@ function FirstCalendar({ facts, onTexts }) {
 	)
 }
 
-function FromElsewhere({ folder, onText, onTexts }) {
+function FromElsewhere({ folder, onImported }) {
 	const [given, setGiven] = useState("")
 	const [problem, setProblem] = useState("")
 	const [isCopied, setIsCopied] = useState(false)
@@ -62,7 +63,7 @@ function FromElsewhere({ folder, onText, onTexts }) {
 	async function onZip(event) {
 		try {
 			const [file] = event.target.files
-			await onTexts(await importZip(await file.arrayBuffer(), folder))
+			await onImported(await importZip(await file.arrayBuffer(), folder))
 		} catch (error) {
 			console.warn(error)
 			setProblem(error.message)
@@ -72,7 +73,7 @@ function FromElsewhere({ folder, onText, onTexts }) {
 	async function add() {
 		try {
 			const text = await fetchCalendar(given)
-			onText(nameOfText(text), text)
+			await onImported([{ name: nameOfText(text), text }])
 		} catch (error) {
 			console.warn(error)
 			setProblem(error.message)
@@ -125,7 +126,8 @@ function FromElsewhere({ folder, onText, onTexts }) {
 	)
 }
 
-export function CalendarsPane({ facts, path, onPath, onClose }) {
+// file: the open calendar, none in the first box
+export function CalendarsPane({ facts, path, file, onPath, onClose }) {
 	const [paths, setPaths] = useState([])
 	const [problem, setProblem] = useState("")
 	useEffect(() => {
@@ -153,8 +155,10 @@ export function CalendarsPane({ facts, path, onPath, onClose }) {
 		}
 	}
 
-	function onText(name, text) {
-		return onTexts([{ name, text }])
+	// the first, which is opened, takes the open calendar's stickers along
+	function onImported([first, ...others]) {
+		const text = file ? withStickersOf(first.text, file.calendar) : first.text
+		return onTexts([{ ...first, text }, ...others])
 	}
 
 	async function choose() {
@@ -196,7 +200,7 @@ export function CalendarsPane({ facts, path, onPath, onClose }) {
 				</section>
 			) : null}
 			{path === "" ? <FirstCalendar facts={facts} onTexts={onTexts} /> : null}
-			<FromElsewhere folder={freePath(facts.folder, "any", [])} onText={onText} onTexts={onTexts} />
+			<FromElsewhere folder={freePath(facts.folder, "any", [])} onImported={onImported} />
 			<div className="actions">
 				{facts.isBrowser ? null : (
 					<button className="button" onClick={choose}>
@@ -207,7 +211,7 @@ export function CalendarsPane({ facts, path, onPath, onClose }) {
 					<button
 						className="button"
 						onClick={() => onTexts([newCalendar(regionCountry(facts.region))])}
-						title="Its countries are chosen under Holidays"
+						title="Its countries are chosen under Countries"
 					>
 						<Icon name="calendar-plus" /> New Calendar
 					</button>
@@ -217,10 +221,15 @@ export function CalendarsPane({ facts, path, onPath, onClose }) {
 	)
 }
 
-// the first thing one sees
+// the first thing one sees; there is no bar yet, so on Windows Close stands here
 export function WelcomeDialog({ facts, onPath }) {
 	return (
-		<Dialog title="Welcome to Calendar" className="welcome">
+		<Dialog
+			title="Welcome to Calendar"
+			className="welcome"
+			onClose={facts.hasOwnFrame ? () => native.closeWindow() : undefined}
+			onPressBeside={() => undefined}
+		>
 			<CalendarsPane facts={facts} path="" onPath={onPath} />
 		</Dialog>
 	)

@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react"
 
 const PAUSE = 500
 
-export function EditedText({ value, label, isLong, isFresh, onText }) {
+// onEnter: what Enter does once the words are written, in a long field Enter with Cmd or Ctrl
+export function EditedText({ value, label, isLong, isFresh, onText, onEnter }) {
 	const [draft, setDraft] = useState(value)
 	const timer = useRef(0)
 	const latest = useRef({ draft: value, value, onText })
@@ -18,10 +19,14 @@ export function EditedText({ value, label, isLong, isFresh, onText }) {
 		}
 	}
 
-	// another program's words, unless one is typing here
+	// another program's words; what one is typing here stays as it is, with the space or the line just begun at its end
 	useEffect(() => {
-		clearTimeout(timer.current)
-		setDraft(value)
+		if (latest.current.draft.trim() !== value.trim()) {
+			clearTimeout(timer.current)
+			setDraft(value)
+		} else {
+			// these words, written from here
+		}
 	}, [value])
 	useEffect(() => write, [])
 
@@ -32,10 +37,13 @@ export function EditedText({ value, label, isLong, isFresh, onText }) {
 	}
 
 	function onKeyDown(event) {
-		if (event.key === "Enter" && !isLong && !event.nativeEvent.isComposing) {
+		const isEnter = event.key === "Enter" && !event.nativeEvent.isComposing
+		if (isEnter && (!isLong || event.metaKey || event.ctrlKey)) {
+			event.preventDefault()
 			write()
+			onEnter?.()
 		} else {
-			// a letter
+			// a letter, or a new line
 		}
 	}
 

@@ -53,6 +53,7 @@ pages:
 | 2027-11-01 | Allerheiligen       | Belgium |
 | 2027-11-11 | Wapenstilstand      | Belgium |
 | 2027-12-25 | Kerstmis            | Belgium |
+| 2028-01-01 | Nieuwjaar           | Belgium |
 
 ## stickers
 

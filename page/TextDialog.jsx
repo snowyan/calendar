@@ -1,4 +1,4 @@
-// page/TextDialog.jsx: the file itself, as text, in a box nearly as large as the window: Save writes it into the file, Discard leaves the
+// page/TextDialog.jsx: the file itself, as text, in the settings' place and of their size: Save writes it into the file, Discard leaves the
 // file as it was. A picture kept in the file stands as a few words; a row in the holidays' table is all that makes a day a holiday.
 import { useState } from "react"
 import { foldPictures, readPictures, unfoldPictures } from "../format/pictures.js"

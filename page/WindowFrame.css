@@ -1,0 +1,10 @@
+/* page/WindowFrame.css: the window's upper edge on Windows, over everything, an open box too */
+.window_edge {
+	cursor: ns-resize;
+	height: 5px;
+	left: 0;
+	position: fixed;
+	right: 0;
+	top: 0;
+	z-index: 20;
+}

@@ -17,13 +17,19 @@ std::string systemRegion();
 
 // a window of the ordinary kind: its menus, its least size
 void shapeWindow(void *window);
-// how much of the page's top the window's own title lies over
+// how far down the system's own buttons reach at the window's top left, 0 where it has none
 int titleHeight();
+// whether the window has no buttons of its own, so that the page closes it and sizes its upper edge
+bool hasOwnFrame();
+// "maximize" (and back), "move" by the held pointer, "top": size its upper edge by it
+void windowCommand(void *window, const std::string &command);
 // a widget: no frame, round corners, under the other windows, not in the Dock or the taskbar
 void shapeWidget(void *window, int width, int height);
 Place placeOf(void *window);
 // at that place, or where a new widget goes when there is none; always wholly on a screen
 void placeAt(void *window, bool known, Place place);
+// on top of the other windows, or under them again
+void putWidgetInFront(void *window, bool isInFront);
 // a widget held by the pointer: from startMove on, each follow puts it where the pointer went
 void startMove(void *window);
 void followPointer(void *window);

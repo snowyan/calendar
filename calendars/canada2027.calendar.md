@@ -47,6 +47,7 @@ pages:
 | 2027-09-06 | Labour Day               | Canada  |
 | 2027-12-25 | Christmas Day            | Canada  |
 | 2027-12-27 | Christmas Day (observed) | Canada  |
+| 2028-01-01 | New Year's Day           | Canada  |
 
 ## stickers
 

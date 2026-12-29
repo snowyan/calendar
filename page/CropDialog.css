@@ -1,0 +1,55 @@
+/* page/CropDialog.css: the photo under its frame, and on it where the calendar will lie */
+.dialog.crop_dialog {
+	width: min(640px, 100%);
+}
+
+.crop_view {
+	aspect-ratio: 3 / 2;
+	border-radius: 6px;
+	cursor: move;
+	flex: none;
+	overflow: hidden;
+	position: relative;
+	touch-action: none;
+}
+
+.crop_view canvas {
+	display: block;
+	height: 100%;
+	width: 100%;
+}
+
+.crop_calendar {
+	align-items: center;
+	background: #2a142059;
+	border: 0 dashed #fffc;
+	color: #fff;
+	display: flex;
+	font-weight: 600;
+	gap: 7px;
+	inset: 0;
+	justify-content: center;
+	pointer-events: none;
+	position: absolute;
+	text-shadow: 0 0 4px #2a1420;
+}
+
+.crop_calendar.at_left {
+	border-left-width: 2px;
+	left: var(--area);
+}
+
+.crop_calendar.at_right {
+	border-right-width: 2px;
+	right: var(--area);
+}
+
+.crop_calendar.at_top {
+	border-top-width: 2px;
+	top: var(--area);
+}
+
+.crop_calendar.at_bottom {
+	border-bottom-width: 2px;
+	bottom: var(--area);
+}

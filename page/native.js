@@ -21,6 +21,7 @@ const browser = {
 		folder: "",
 		startsWithSystem: false,
 		titleHeight: 0,
+		hasOwnFrame: false,
 	}),
 	listCalendars: async () =>
 		Object.keys(localStorage)
@@ -48,8 +49,10 @@ const browser = {
 	showWidget: async () => true,
 	showWindow: async () => true,
 	closeWindow: async () => true,
+	windowCommand: async () => true,
 	widgetSize: async () => true,
 	widgetPlace: async () => true,
+	widgetInFront: async () => true,
 	startMove: async () => true,
 	followPointer: async () => [0, 0],
 }
