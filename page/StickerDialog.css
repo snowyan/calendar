@@ -76,9 +76,16 @@
 	width: 18px;
 }
 
+/* One left and one right edge for what is seen: the tick and the ✕ above stand in the middle of their buttons, the system's
+   drop-down keeps its words 8.5 from its own edge (WebKit takes no padding there, so the other engines get theirs below) */
 .sticker_dialog .dialog_content {
 	gap: 6px;
-	padding: 0 10px 8px;
+	padding: 0 8px 8px;
+}
+
+.sticker_dialog textarea {
+	padding-left: 8px;
+	padding-right: 8px;
 }
 
 .kind_and_day,
@@ -89,14 +96,30 @@
 	justify-content: space-between;
 }
 
-/* the time stands by the day */
+.alarms {
+	column-gap: 0;
+	padding: 0 5.5px 0 7px;
+}
+
+.kind_and_day {
+	padding-right: 6.5px;
+}
+
+/* the time stands by the day; a long name of a kind is cut short, never pushes the day out of the box */
 .kind_and_day select {
 	margin-right: auto;
+	min-width: 0;
 }
 
 .alarms label {
 	align-items: center;
 	display: flex;
+	min-width: 0;
+}
+
+/* two of them share the row: each gives up a little of the room its longest choice takes */
+.alarms select {
+	min-width: 0;
 }
 
 .kind_and_day > *,
@@ -106,6 +129,22 @@
 	color: inherit;
 	font: inherit;
 	height: 30px;
+}
+
+.kind_and_day select,
+.alarms select {
+	padding: 0 0 0 4px;
+}
+
+/* the time and the day are always whole */
+.kind_and_day input,
+.kind_and_day .time_choice {
+	flex: none;
+}
+
+/* the mark that opens the calendar, where an engine draws one, ends where WebKit's date does */
+.kind_and_day ::-webkit-calendar-picker-indicator {
+	margin-right: 1.5px;
 }
 
 /* the list the system opens has a ground of its own */
