@@ -3,7 +3,7 @@
 //   npm run build              the page, then the app for this system (on a Mac with zig also the Windows one), then the site
 //   npm run build -- page      the page alone, as one file: build/calendar.html
 //   npm run build -- mac       build/Calendar.app, for both kinds of Mac
-//   npm run build -- windows   build/Calendar-windows-x64.exe and -arm64.exe, compiled by zig, on any system
+//   npm run build -- windows   build/windows-x64/ and -arm64/, what the Windows packages hold, compiled by zig, on any system
 //   npm run build -- skill     build/calendar-skill.zip, the skill as a folder, with the countries and the pictures
 //   npm run build -- site      build/site/, the landing page with the app to try in it, and the skill
 import { exec, execSync } from "node:child_process"
@@ -29,6 +29,8 @@ const WINDOWS_LIBRARIES = [
 	"dwmapi",
 	"comdlg32",
 	"uuid",
+	"api-ms-win-core-winrt-l1-1-0",
+	"api-ms-win-core-winrt-string-l1-1-0",
 ]
 
 const started = promisify(exec)
@@ -96,15 +98,22 @@ async function buildWindows() {
 	fs.writeFileSync("build/windows.rc", windowsResources())
 	await Promise.all(
 		WINDOWS.map(async ([name, target]) => {
-			const program = `build/Calendar-windows-${name}.exe`
+			const folder = `build/windows-${name}`
+			fs.rmSync(folder, { recursive: true, force: true })
+			fs.mkdirSync(folder, { recursive: true })
+			const program = `${folder}/Calendar.exe`
+			const widget = `${folder}/CalendarWidget.exe`
+			const compiler = `zig c++ -target ${target} -std=c++17 -Os -s -w -I. -Inative -Inative/webview`
 			await compile(
 				[
-					`zig c++ -target ${target} -std=c++17 -Os -s -w -I. -Inative -Inative/webview`,
-					`native/windows.cc native/main.cc build/windows.rc -o ${program} -Wl,--subsystem,windows`,
+					compiler,
+					`native/windows.cc native/startup.cc native/main.cc build/windows.rc -o ${program} -Wl,--subsystem,windows`,
 					...WINDOWS_LIBRARIES.map((library) => `-l${library}`),
 				].join(" "),
 			)
+			await compile(`${compiler} native/widget.cc build/windows.rc -o ${widget} -Wl,--subsystem,windows`)
 			done(program)
+			done(widget)
 		}),
 	)
 }

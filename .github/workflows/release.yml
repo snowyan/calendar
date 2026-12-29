@@ -92,9 +92,34 @@ jobs:
           version: 0.17.0
       - run: npm ci --no-audit --no-fund
       - run: npm run build -- page windows
+
+      - name: Sign the programs
+        if: env.AZURE_CLIENT_ID != ''
+        uses: azure/artifact-signing-action@v2
+        with:
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          azure-client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
+          endpoint: https://neu.codesigning.azure.net/
+          signing-account-name: knockdata
+          certificate-profile-name: KnockData
+          files-folder: ${{ github.workspace }}\build
+          files-folder-filter: exe
+          files-folder-recurse: true
+
+      # Windows takes a package only when its Publisher is the certificate's subject, letter for letter: read off a
+      # signed program, never written down
+      - name: Who signs
+        if: env.AZURE_CLIENT_ID != ''
+        shell: powershell
+        run: |
+          $signature = Get-AuthenticodeSignature build\windows-x64\Calendar.exe
+          if ($signature.Status -ne "Valid") { throw "Calendar.exe is not signed: $($signature.Status)" }
+          Write-Output "MSIX_PUBLISHER=$($signature.SignerCertificate.Subject)" >> $env:GITHUB_ENV
+
       - run: npm run pack
 
-      - name: Sign
+      - name: Sign the packages
         if: env.AZURE_CLIENT_ID != ''
         uses: azure/artifact-signing-action@v2
         with:
@@ -105,23 +130,33 @@ jobs:
           signing-account-name: knockdata
           certificate-profile-name: KnockData
           files-folder: ${{ github.workspace }}\dist
-          files-folder-filter: exe
+          files-folder-filter: msix
 
       - name: Are they signed
         shell: powershell
         run: |
-          foreach ($program in Get-ChildItem dist\*.exe) {
-            $signature = Get-AuthenticodeSignature $program.FullName
-            Write-Output "$($program.Name): $($signature.Status)"
+          foreach ($package in Get-ChildItem dist\*.msix) {
+            $signature = Get-AuthenticodeSignature $package.FullName
+            Write-Output "$($package.Name): $($signature.Status)"
             if ($signature.Status -ne "Valid" -and ($env:AZURE_CLIENT_ID -or $env:GITHUB_REF_TYPE -eq "tag")) {
-              throw "$($program.Name) is not signed: $($signature.Status)"
+              throw "$($package.Name) is not signed: $($signature.Status)"
             }
           }
+
+      - name: Would Windows install it
+        if: env.AZURE_CLIENT_ID != ''
+        shell: powershell
+        run: |
+          Add-AppxPackage dist\Calendar-windows-x64.msix
+          $package = Get-AppxPackage KnockData.Calendar
+          if (-not $package) { throw "it is not installed" }
+          Write-Output "installed: $($package.PackageFullName), signature $($package.SignatureKind)"
+          $package | Remove-AppxPackage
 
       - uses: actions/upload-artifact@v6
         with:
           name: windows
-          path: dist/*.exe
+          path: dist/*.msix
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')

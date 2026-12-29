@@ -15,7 +15,8 @@ widget on the desktop, the holidays of any countries, each in its colour. No acc
 
 ```sh
 npm install
-npm run build          # build/Calendar.app on a Mac; with zig also build/Calendar-windows-x64.exe and -arm64.exe
+npm run build          # build/Calendar.app on a Mac; with zig also the Windows programs, build/windows-x64 and -arm64
+npm run pack           # dist/: the .dmg; on Windows (its SDK) Calendar-windows-x64.msix and -arm64.msix
 npm run dev            # the page alone, in the browser
 ```
 
@@ -28,7 +29,7 @@ compiles the Windows app on a Mac or on Linux. Node only builds: the app holds n
 |--------------|------------------------------------------------------------------------------------|
 | `format/`    | reads and writes the file                                                          |
 | `page/`      | what one sees: React and plain CSS, built by Vite into one HTML file               |
-| `native/`    | the window: `main.cc` for both systems, `mac.mm`, `windows.cc`, the web view header |
+| `native/`    | the window: `main.cc` for both systems, `mac.mm`, `windows.cc`, the web view header, the Windows package's `AppxManifest.xml` |
 | `calendars/` | the bundled countries for 2027, written by `scripts/make_calendars.py`, and the pictures |
 | `skill/`     | the format, for a person or an assistant                                           |
 | `site/`      | the landing page                                                                   |

@@ -61,3 +61,13 @@ BEGIN
 END
 `
 }
+
+export function windowsManifest(architecture, publisher) {
+	const values = {
+		VERSION,
+		ARCHITECTURE: architecture,
+		PUBLISHER: publisher.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;"),
+	}
+	const template = fs.readFileSync(new URL("../native/AppxManifest.xml", import.meta.url), "utf8")
+	return template.replace(/\{\{([A-Z_]+)\}\}/g, (all, name) => values[name])
+}

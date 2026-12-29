@@ -1,6 +1,6 @@
 #!/bin/zsh
-# scripts/make_icons.sh: icon/icon.svg → icon/icon.icns (the Mac), icon/icon.ico (Windows), icon/icon.png (the site). The three are
-# kept in the repository, so only a changed drawing needs this. Needs: brew install librsvg
+# scripts/make_icons.sh: icon/icon.svg → icon/icon.icns (the Mac), icon/icon.ico (Windows), icon/icon.png (the site), icon/windows/
+# (the Windows package). They are kept in the repository, so only a changed drawing needs this. Needs: brew install librsvg
 cd ${0:A:h:h}
 set=build/icon.iconset
 rm -rf $set && mkdir -p $set
@@ -10,6 +10,10 @@ for size in 16 32 128 256 512; do
 done
 iconutil -c icns $set -o icon/icon.icns
 cp $set/icon_256x256.png icon/icon.png
+mkdir -p icon/windows
+for name size in Square44x44Logo 44 Square150x150Logo 150 StoreLogo 50; do
+	rsvg-convert -w $size -h $size icon/icon.svg -o icon/windows/$name.png
+done
 python3 - $set <<'PYTHON'
 import struct, sys
 from pathlib import Path
@@ -22,4 +26,4 @@ for size, data in pictures:
 	body += data
 Path("icon/icon.ico").write_bytes(head + body)
 PYTHON
-print "✓ icon/icon.icns, icon/icon.ico, icon/icon.png"
+print "✓ icon/icon.icns, icon/icon.ico, icon/icon.png, icon/windows"

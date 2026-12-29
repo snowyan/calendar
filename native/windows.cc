@@ -1,4 +1,4 @@
-// native/windows.cc: Windows' part of native/platform.hh.
+// native/windows.cc: Windows' part of native/platform.hh; what comes with the sign-in is in startup.cc.
 #include "native/platform.hh"
 #include <windows.h>
 #include <commdlg.h>
@@ -12,8 +12,6 @@ int runCalendar(const std::vector<std::string> &arguments);
 static const int EDGE = 24;
 static const int ROUND_CORNERS = 33;
 static const int ROUND = 2;
-static const wchar_t *RUN_KEY = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
-static const wchar_t *RUN_NAME = L"CalendarWidget";
 static const wchar_t *WINDOW_LOCK = L"Local\\com.knockdata.calendar.window";
 static const wchar_t *WIDGET_LOCK = L"Local\\com.knockdata.calendar.widget";
 static POINT heldAt;
@@ -194,20 +192,6 @@ bool isWidgetRunning() {
 
 void holdWidgetPlace() {
 	CreateMutexW(nullptr, FALSE, WIDGET_LOCK);
-}
-
-bool startsWithSystem() {
-	return RegGetValueW(HKEY_CURRENT_USER, RUN_KEY, RUN_NAME, RRF_RT_REG_SZ, nullptr, nullptr, nullptr) == ERROR_SUCCESS;
-}
-
-void setStartsWithSystem(bool on) {
-	if (on) {
-		std::wstring line = L"\"" + ownPath() + L"\" --widget";
-		DWORD size = (DWORD)((line.size() + 1) * sizeof(wchar_t));
-		RegSetKeyValueW(HKEY_CURRENT_USER, RUN_KEY, RUN_NAME, REG_SZ, line.c_str(), size);
-	} else {
-		RegDeleteKeyValueW(HKEY_CURRENT_USER, RUN_KEY, RUN_NAME);
-	}
 }
 
 std::string chooseCalendar(void *window) {
