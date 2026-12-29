@@ -78,13 +78,13 @@
 	line-height: 1.4;
 }
 
+/* its ground reaches out as far as its padding, so the number stands where it stands on any other day */
 .today .number {
 	background: var(--accent);
 	border-radius: 11px;
 	color: var(--paper);
-	min-width: 22px;
-	padding: 0 4px;
-	text-align: center;
+	margin: 0 -6px;
+	padding: 0 6px;
 }
 
 .holiday {
