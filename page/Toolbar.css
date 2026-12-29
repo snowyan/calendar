@@ -6,10 +6,40 @@
 }
 
 .toolbar .button {
-	box-shadow: 0 1px 4px #0002;
+	--glow: color-mix(in srgb, var(--field) calc(100% - var(--button-share)), transparent);
+	background: color-mix(in srgb, var(--field) var(--button-share), transparent);
+	border-color: color-mix(in srgb, var(--line) var(--button-share), transparent);
+	text-shadow:
+		0 0 1px var(--glow),
+		0 0 3px var(--glow),
+		0 0 4px var(--glow),
+		0 0 8px var(--glow),
+		0 0 12px var(--glow);
 }
 
-.start_year {
+.toolbar .icon {
+	filter: drop-shadow(0 0 3px var(--glow)) drop-shadow(0 0 6px var(--glow));
+}
+
+.toolbar .button:hover {
+	border-color: var(--quiet);
+}
+
+.toolbar .button[aria-pressed="true"] {
 	border-color: var(--accent);
-	color: var(--accent);
+}
+
+/* a small window: still one line */
+@media (max-width: 960px) {
+	.toolbar {
+		gap: 8px 6px;
+	}
+
+	.toolbar .group {
+		gap: 2px;
+	}
+
+	.toolbar .button {
+		padding: 3px 8px;
+	}
 }

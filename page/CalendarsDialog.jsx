@@ -1,15 +1,17 @@
-// page/CalendarsDialog.jsx: the calendars in the folder, a new one, and one from a link or from an AI assistant. It
-// is also what the app opens with while there is no calendar.
-import { useEffect, useState } from "react"
+// page/CalendarsDialog.jsx: the calendars in the folder, a new one, and one from a link, a zip or an AI assistant: a pane of
+// the settings, and the box the app opens with while there is no calendar, where the countries are chosen too.
+import { useEffect, useRef, useState } from "react"
 import { calendarName, composeCalendar } from "../format/composeCalendar.js"
-import { today } from "../format/days.js"
 import skill from "../skill/SKILL.md?raw"
-import { BUNDLED, BUNDLED_YEARS } from "./bundled.js"
+import { BUNDLED, YEAR } from "./bundled.js"
 import { CountryChoice } from "./CountryChoice.jsx"
 import { Dialog } from "./Dialog.jsx"
 import { fetchCalendar, nameOfText } from "./fetchCalendar.js"
 import { Icon } from "./Icon.jsx"
+import { importZip } from "./importZip.js"
 import { native } from "./native.js"
+
+const SKILL_FOLDER = `${REPOSITORY}/releases/latest/download/calendar-skill.zip`
 
 function fileName(path) {
 	return path
@@ -27,44 +29,46 @@ function freePath(folder, name, paths) {
 		.find((path) => !paths.includes(path))
 }
 
-// from October on, the calendar one makes is the next year's
-function likelyYear() {
-	const year = Number(today().slice(0, 4)) + (Number(today().slice(5, 7)) >= 10 ? 1 : 0)
-	return BUNDLED_YEARS.includes(String(year)) ? String(year) : BUNDLED_YEARS.at(-1)
+function regionCountry(region) {
+	return BUNDLED.filter((country) => country.region === region).map((country) => country.name)
 }
 
-function NewCalendar({ facts, onText }) {
-	const [year, setYear] = useState(likelyYear())
-	const own = BUNDLED.filter((country) => country.region === facts.region).map((country) => country.name)
-	const [chosen, setChosen] = useState(own)
-	function create() {
-		const countries = chosen.map((name) => BUNDLED.find((country) => country.name === name))
-		onText(calendarName(countries, year), composeCalendar({ year, countries }))
-	}
+// names: the countries it begins with
+function newCalendar(names) {
+	const countries = names.map((name) => BUNDLED.find((country) => country.name === name))
+	return { name: calendarName(countries, YEAR), text: composeCalendar({ year: YEAR, countries }) }
+}
+
+function FirstCalendar({ facts, onTexts }) {
+	const [chosen, setChosen] = useState(regionCountry(facts.region))
 	return (
 		<section>
-			<h3>New Calendar</h3>
-			<div className="group">
-				{BUNDLED_YEARS.map((each) => (
-					<button key={each} className="button" aria-pressed={each === year} onClick={() => setYear(each)}>
-						{each}
-					</button>
-				))}
-			</div>
+			<h3>New Calendar {YEAR}: Select One or More Countries</h3>
 			<CountryChoice region={facts.region} chosen={chosen} onChosen={setChosen} />
 			<div className="actions">
-				<button className="button main" onClick={create}>
-					Create
+				<button className="button main" onClick={() => onTexts([newCalendar(chosen)])}>
+					<Icon name="calendar-plus" /> Create
 				</button>
 			</div>
 		</section>
 	)
 }
 
-function FromElsewhere({ onText }) {
+function FromElsewhere({ folder, onText, onTexts }) {
 	const [given, setGiven] = useState("")
 	const [problem, setProblem] = useState("")
 	const [isCopied, setIsCopied] = useState(false)
+	const $zip = useRef(null)
+	async function onZip(event) {
+		try {
+			const [file] = event.target.files
+			await onTexts(await importZip(await file.arrayBuffer(), folder))
+		} catch (error) {
+			console.warn(error)
+			setProblem(error.message)
+		}
+		event.target.value = ""
+	}
 	async function add() {
 		try {
 			const text = await fetchCalendar(given)
@@ -80,7 +84,7 @@ function FromElsewhere({ onText }) {
 	}
 	return (
 		<section>
-			<h3>Import from a Link or AI</h3>
+			<h3>Import from a Link, a Zip or AI</h3>
 			<textarea
 				className="given"
 				rows={3}
@@ -96,17 +100,32 @@ function FromElsewhere({ onText }) {
 					onClick={copySkill}
 					title="Copies instructions for any AI assistant. Paste them there, describe the calendar you want, and paste the answer here."
 				>
-					<Icon name={isCopied ? "check" : "copy"} /> {isCopied ? "Copied" : "Copy AI Skill"}
+					<Icon name={isCopied ? "check" : "copy"} /> {isCopied ? "Copied" : "Copy Skill"}
 				</button>
+				<button
+					className="button"
+					onClick={() => native.openInSystem(SKILL_FOLDER)}
+					title="The same instructions as a folder, with every country's calendar and the pictures, for an assistant that takes a skill as a zip"
+				>
+					<Icon name="download" /> Download Skill
+				</button>
+				<button
+					className="button"
+					onClick={() => $zip.current.click()}
+					title="A zip with a .calendar.md file and the folder pictures beside it"
+				>
+					<Icon name="file-archive" /> Import Zip…
+				</button>
+				<input ref={$zip} type="file" accept=".zip,application/zip" hidden onChange={onZip} />
 				<button className="button" disabled={given.trim() === ""} onClick={add}>
-					Import
+					<Icon name="import" /> Import
 				</button>
 			</div>
 		</section>
 	)
 }
 
-export function CalendarsDialog({ facts, path, onPath, onClose }) {
+export function CalendarsPane({ facts, path, onPath, onClose }) {
 	const [paths, setPaths] = useState([])
 	const [problem, setProblem] = useState("")
 	useEffect(() => {
@@ -118,13 +137,24 @@ export function CalendarsDialog({ facts, path, onPath, onClose }) {
 		onClose?.()
 	}
 
-	async function onText(name, text) {
-		const next = freePath(facts.folder, name, paths)
-		if ((await native.writeFile(next, text)) !== "") {
-			open(next)
-		} else {
-			setProblem(`${next} could not be written.`)
+	// each into a file of its own; the first is opened
+	async function onTexts(calendars) {
+		const taken = [...paths]
+		let failed = ""
+		for (const { name, text } of calendars) {
+			const next = freePath(facts.folder, name, taken)
+			failed = (await native.writeFile(next, text)) !== "" ? failed : next
+			taken.push(next)
 		}
+		if (failed === "") {
+			open(taken[paths.length])
+		} else {
+			setProblem(`${failed} could not be written.`)
+		}
+	}
+
+	function onText(name, text) {
+		return onTexts([{ name, text }])
 	}
 
 	async function choose() {
@@ -139,39 +169,59 @@ export function CalendarsDialog({ facts, path, onPath, onClose }) {
 	}
 
 	return (
-		<Dialog title={path === "" ? "Welcome to Calendar" : "Calendars"} onClose={onClose}>
+		<>
 			{problem !== "" ? <p className="problem">{problem}</p> : null}
 			{paths.length > 0 ? (
 				<section>
 					<h3>My Calendars</h3>
-					{paths.map((each) => (
-						<div className="file_row" key={each}>
-							<button className="button" aria-pressed={each === path} title={each} onClick={() => open(each)}>
-								{fileName(each)}
-							</button>
-							{facts.isBrowser ? null : (
-								<button
-									className="plain"
-									title="Show in Folder"
-									aria-label="Show in Folder"
-									onClick={() => native.openInSystem(each)}
-								>
-									<Icon name="external-link" />
+					<div className="group">
+						{paths.map((each) => (
+							<div className="file_row" key={each}>
+								<button className="button" aria-pressed={each === path} title={each} onClick={() => open(each)}>
+									<Icon name="calendar" /> <span>{fileName(each)}</span>
 								</button>
-							)}
-						</div>
-					))}
+								{facts.isBrowser ? null : (
+									<button
+										className="plain"
+										title="Show in Folder"
+										aria-label="Show in Folder"
+										onClick={() => native.openInSystem(each)}
+									>
+										<Icon name="external-link" />
+									</button>
+								)}
+							</div>
+						))}
+					</div>
 				</section>
 			) : null}
-			<NewCalendar facts={facts} onText={onText} />
-			<FromElsewhere onText={onText} />
-			{facts.isBrowser ? null : (
-				<div className="actions">
+			{path === "" ? <FirstCalendar facts={facts} onTexts={onTexts} /> : null}
+			<FromElsewhere folder={freePath(facts.folder, "any", [])} onText={onText} onTexts={onTexts} />
+			<div className="actions">
+				{facts.isBrowser ? null : (
 					<button className="button" onClick={choose}>
-						Open File…
+						<Icon name="folder-open" /> Open File…
 					</button>
-				</div>
-			)}
+				)}
+				{path === "" ? null : (
+					<button
+						className="button"
+						onClick={() => onTexts([newCalendar(regionCountry(facts.region))])}
+						title="Its countries are chosen under Holidays"
+					>
+						<Icon name="calendar-plus" /> New Calendar
+					</button>
+				)}
+			</div>
+		</>
+	)
+}
+
+// the first thing one sees
+export function WelcomeDialog({ facts, onPath }) {
+	return (
+		<Dialog title="Welcome to Calendar" className="welcome">
+			<CalendarsPane facts={facts} path="" onPath={onPath} />
 		</Dialog>
 	)
 }

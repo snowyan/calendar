@@ -1,26 +1,113 @@
-/* page/Note.css: a sticker, dark words on its paper in light and in dark */
+/* page/Note.css: a sticker, dark words on its paper in light and in dark; every one as wide as its day */
 .note {
+	align-items: center;
 	border-radius: 4px;
 	box-shadow: 0 1px 2px #0002;
 	color: #3a2c34;
-	display: block;
+	column-gap: 5px;
+	cursor: grab;
+	display: grid;
+	flex: none;
 	font-size: 12.5px;
+	grid-template-columns: auto minmax(0, 1fr);
 	line-height: 1.35;
-	max-width: 100%;
+	min-width: 0;
 	overflow: hidden;
 	padding: 2px 7px;
 	text-align: left;
+	text-shadow: none;
+}
+
+.note_title {
+	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
+.roomy .note_title {
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	display: -webkit-box;
+	white-space: normal;
+}
+
+/* its icon, which ticks it off */
+.tick {
+	background: none;
+	border: 0;
+	border-radius: 4px;
+	color: inherit;
+	cursor: pointer;
+	font: inherit;
+	line-height: 1;
+	margin: 0 -3px;
+	padding: 1px 3px;
+}
+
+/* under the pointer it is the box that is ticked */
+.tick .box,
+.tick:hover .kind {
+	display: none;
+}
+
+.tick:hover .box {
+	display: inline;
+}
+
+/* the paper pales, the words stay dark under a strong line */
 .note.done {
-	opacity: 0.55;
-	text-decoration: line-through;
+	background-image: linear-gradient(#fff9, #fff9);
+}
+
+.done .note_title,
+.done .note_words {
+	text-decoration: line-through 2px #a32a4acc;
 }
 
 .note_words {
-	display: block;
+	grid-column: 2;
 	margin-top: 2px;
 	white-space: pre-wrap;
+}
+
+.kinds {
+	display: grid;
+	flex: none;
+	gap: 6px;
+	grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+}
+
+.kinds .note {
+	border: 0;
+	font-family: inherit;
+	padding: 4px 9px;
+}
+
+.kinds .new_kind {
+	background: #fffaf6d9;
+	cursor: pointer;
+	grid-template-columns: auto;
+	justify-content: center;
+	min-height: 25px;
+}
+
+.note img {
+	-webkit-user-drag: none;
+}
+
+/* held with the mouse: lifted off the paper, its place kept pale (dragSticker.js) */
+.lifted {
+	pointer-events: none;
+	position: fixed;
+	rotate: -3deg;
+	z-index: 10;
+}
+
+.lifted .note {
+	animation: none;
+	box-shadow: 0 10px 22px #2a142066;
+}
+
+.note.away {
+	opacity: 0.35;
 }

@@ -4,7 +4,9 @@ import fs from "node:fs"
 const { version, repository } = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8"))
 
 export const VERSION = version
-export const REPOSITORY = repository
+// on GitHub the repository that builds it, so its links lead to its own releases
+const { GITHUB_REPOSITORY } = process.env
+export const REPOSITORY = GITHUB_REPOSITORY ? `https://github.com/${GITHUB_REPOSITORY}` : repository
 export const IDENTIFIER = "com.knockdata.calendar"
 
 export function macInfo() {

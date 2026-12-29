@@ -1,22 +1,10 @@
-/* page/DayPanel.css: an open day at the right of the others */
-.day_panel {
-	background: var(--paper);
-	border-radius: 10px;
-	display: flex;
-	flex: 0 0 290px;
-	flex-direction: column;
+/* page/DayPanel.css: an open day over the calendar */
+.dialog.day_panel {
+	width: min(380px, 100%);
+}
+
+.day_panel .dialog_content {
 	gap: 10px;
-	overflow-y: auto;
-	padding: 12px;
-}
-
-.day_panel header {
-	display: flex;
-	justify-content: space-between;
-}
-
-.day_panel h2 {
-	font-size: 20px;
 }
 
 .day_holiday {
@@ -25,94 +13,7 @@
 	user-select: text;
 }
 
-.card {
-	border-radius: 6px;
-	color: #3a2c34;
-	color-scheme: light;
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-	padding: 6px 8px;
-}
-
-.card_line {
-	align-items: center;
-	display: flex;
-	gap: 6px;
-	justify-content: space-between;
-}
-
-.card input,
-.card textarea {
-	-webkit-user-select: text;
-	background: transparent;
-	border: 1px solid transparent;
-	border-radius: 6px;
-	field-sizing: content;
-	max-height: 200px;
-	min-height: 28px;
-	min-width: 0;
-	padding: 3px 6px;
-	resize: none;
-	user-select: text;
-}
-
-.card textarea {
-	width: 100%;
-}
-
-.card input[type="text"] {
-	field-sizing: fixed;
-	flex: 1;
-	font-weight: 600;
-}
-
-.card input:hover,
-.card textarea:hover,
-.card input:focus,
-.card textarea:focus {
-	background: #fff8;
-	border-color: #0003;
-	outline: 0;
-}
-
-.card.done input[type="text"] {
-	text-decoration: line-through;
-}
-
-.card_icon {
-	padding: 0 6px;
-}
-
-.question {
-	align-items: center;
-	border-top: 1px solid #0003;
-	display: flex;
-	flex-wrap: wrap;
-	font-size: 12.5px;
-	gap: 6px;
-	justify-content: flex-end;
-	padding-top: 6px;
-}
-
-.question span {
-	flex: 1;
-}
-
-.question .button {
-	background: #fff;
-	border-color: #0004;
-}
-
-.kinds_to_add {
-	border-top: 1px solid var(--line);
-	display: flex;
-	flex-wrap: wrap;
-	gap: 6px;
-	padding-top: 12px;
-}
-
-.kinds_to_add .note {
-	font-size: 13px;
-	padding: 4px 9px;
+.day_panel .note {
+	font-size: 13.5px;
+	padding: 5px 9px;
 }

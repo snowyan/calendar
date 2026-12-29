@@ -23,8 +23,17 @@
 	background-size: auto 190%;
 }
 
+.widget.large.of_month {
+	background-position: 24% 0;
+	background-size: auto 112%;
+}
+
 .widget:not(.small) .shade {
+	background: none;
 	right: 210px;
+	text-shadow:
+		0 1px 14px #2a1420c0,
+		0 0 3px #2a142080;
 }
 
 .large .shade {
@@ -49,14 +58,15 @@
 }
 
 .beside {
-	-webkit-backdrop-filter: blur(5px);
-	backdrop-filter: blur(5px);
+	-webkit-backdrop-filter: blur(var(--paper-blur));
+	backdrop-filter: blur(var(--paper-blur));
 	background: color-mix(in srgb, var(--paper) var(--paper-share), transparent);
 	bottom: 0;
 	color: var(--ink);
 	padding: 10px 14px;
 	position: absolute;
 	right: 0;
+	text-shadow: var(--paper-glow);
 	top: 0;
 	width: 210px;
 }
@@ -86,8 +96,8 @@
 }
 
 .below {
-	-webkit-backdrop-filter: blur(5px);
-	backdrop-filter: blur(5px);
+	-webkit-backdrop-filter: blur(var(--paper-blur));
+	backdrop-filter: blur(var(--paper-blur));
 	background: color-mix(in srgb, var(--paper) var(--paper-share), transparent);
 	color: var(--ink);
 	display: flex;
@@ -96,6 +106,7 @@
 	inset: 50% 0 0;
 	padding: 14px 16px;
 	position: absolute;
+	text-shadow: var(--paper-glow);
 }
 
 .coming {

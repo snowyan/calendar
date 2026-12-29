@@ -5,8 +5,11 @@
 //       parts:
 //         day: background cream, corner 10
 //         day holiday: background pink          on the holidays alone; also weekend, today, 2027-12-24
-//         photo: picture lake, place top, area 40, transparency 35
-//         photo 2027-06: picture midsummer      that month alone
+//         number: colour #2f6f8f                a normal day's number
+//         number holiday: colour #d02040        a red day's
+//         photo: picture lake, place top, area 40, transparency 35, buttons 50
+//         photo 2027-06: picture pictures/june.webp, place left, area 33     that month alone, a file in the folder beside
+//         photo 2027-08: picture none                                        or none
 import { colourOf } from "./colours.js"
 import { weekdayOf } from "./days.js"
 
@@ -47,12 +50,12 @@ export function valuesOn(parts, name, moment) {
 		isToday ? " today" : undefined,
 		` ${day}`,
 	]
-	const lines = scopes.filter((scope) => scope !== undefined).map((scope) => readPart(parts[`${name}${scope}`]))
-	return Object.assign({}, ...lines)
-}
-
-export function photoOf(parts, month) {
-	return { ...readPart(parts.photo), ...readPart(parts[`photo ${month}`]) }
+	const [own, ...others] = scopes
+		.filter((scope) => scope !== undefined)
+		.map((scope) => readPart(parts[`${name}${scope}`]))
+	// a red day keeps its red, whatever colour the normal days have
+	const { colour, ...rest } = own
+	return Object.assign({}, name === "number" && isHoliday ? rest : own, ...others)
 }
 
 function borderOf(value) {
@@ -142,8 +145,10 @@ export function withPart(text, key, values) {
 		const start = parts >= 0 ? parts + 1 : pageEnd
 		const partsEnd = parts >= 0 ? Math.min(pageEnd, endOfBlock(lines, start, indent + 1)) : pageEnd
 		const isOwn = (each) => each.trim().startsWith(`${key}:`)
-		const kept = lines.slice(start, partsEnd).filter((each) => !isOwn(each))
-		const written = line !== "" ? [...kept, `${" ".repeat(indent + 2)}${writtenLine(key, line)}`] : kept
+		const present = lines.slice(start, partsEnd)
+		const own = line !== "" ? [`${" ".repeat(indent + 2)}${writtenLine(key, line)}`] : []
+		// in its place, else after the others
+		const written = present.some(isOwn) ? present.flatMap((each) => (isOwn(each) ? own : [each])) : [...present, ...own]
 		const block = written.length > 0 ? [`${" ".repeat(indent)}parts:`, ...written] : []
 		const before = lines.slice(0, parts >= 0 ? parts : pageEnd)
 		return `---\n${[...before, ...block, ...lines.slice(partsEnd)].join("\n")}${text.slice(end)}`

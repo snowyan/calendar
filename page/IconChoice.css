@@ -1,0 +1,17 @@
+/* page/IconChoice.css: the icons to pick from */
+.icon_choice {
+	display: grid;
+	gap: 2px;
+	grid-template-columns: repeat(10, 32px);
+}
+
+.icon_choice .plain {
+	border: 1px solid transparent;
+	font-size: 16px;
+	height: 32px;
+}
+
+.icon_choice .plain[aria-pressed="true"] {
+	border-color: var(--accent);
+	color: var(--accent);
+}

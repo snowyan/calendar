@@ -41,7 +41,7 @@ function overlaps(one, other) {
 }
 
 // where a few days of leave give the most: a plain week is 5 for 9, and what is not better than that is left out
-function bestBreaks(days, holidays) {
+function bestBreaks({ days, holidays, most }) {
 	const isFree = days.map((day) => isWeekend(day) || holidays.includes(day))
 	const starts = days.map((day, index) => index).filter((index) => isFree[index] && !isFree[index - 1])
 	const found = starts
@@ -50,7 +50,7 @@ function bestBreaks(days, holidays) {
 	const worth = (each) => each.length / each.leave.length
 	const chosen = []
 	for (const each of found.toSorted((one, other) => worth(other) - worth(one) || other.length - one.length)) {
-		if (chosen.length < SHOWN_BREAKS && chosen.every((other) => !overlaps(each, other))) {
+		if (chosen.length < most && chosen.every((other) => !overlaps(each, other))) {
 			chosen.push(each)
 		} else {
 			// enough, or over one already chosen
@@ -59,9 +59,19 @@ function bestBreaks(days, holidays) {
 	return chosen.toSorted((one, other) => one.first.localeCompare(other.first))
 }
 
-export function countYear(calendar) {
+// the best days for leave in each of these countries, by date, each with its country's name; together about as many as in one
+export function breaksOf(calendar, names) {
 	const days = daysOfYear(calendar.year)
-	const weekdays = days.filter((day) => !isWeekend(day))
+	const most = Math.max(2, Math.floor(SHOWN_BREAKS / names.length))
+	return names
+		.flatMap((name) =>
+			bestBreaks({ days, holidays: holidaysOf(calendar, name), most }).map((each) => ({ ...each, country: name })),
+		)
+		.toSorted((one, other) => one.first.localeCompare(other.first))
+}
+
+export function countYear(calendar) {
+	const weekdays = daysOfYear(calendar.year).filter((day) => !isWeekend(day))
 	const names = calendar.countries.length > 0 ? calendar.countries.map((country) => country.name) : [""]
 	const countries = names.map((name) => {
 		const holidays = holidaysOf(calendar, name)
@@ -70,7 +80,6 @@ export function countYear(calendar) {
 			name,
 			workingDays: weekdays.length - onWeekday,
 			holidaysOnWeekday: onWeekday,
-			breaks: bestBreaks(days, holidays),
 		}
 	})
 	const cards = calendar.cards.filter((card) => card.day.startsWith(calendar.year))

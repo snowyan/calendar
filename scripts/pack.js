@@ -42,4 +42,9 @@ if (fs.existsSync("build/Calendar.app") && process.platform === "darwin") {
 for (const name of fs.readdirSync("build").filter((each) => /^Calendar-windows-.*\.exe$/.test(each))) {
 	fs.copyFileSync(`build/${name}`, `dist/${name}`)
 }
+if (fs.existsSync("build/calendar-skill.zip")) {
+	fs.copyFileSync("build/calendar-skill.zip", "dist/calendar-skill.zip")
+} else {
+	console.log("  no skill here")
+}
 console.log(`✓ dist: ${fs.readdirSync("dist").join(", ")}`)

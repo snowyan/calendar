@@ -8,6 +8,7 @@
 #include "webview/webview.h"
 #include "build/page.h"
 #include "native/platform.hh"
+#include <cstring>
 #include <algorithm>
 #include <filesystem>
 #include <fstream>
@@ -87,8 +88,9 @@ static std::string listCalendars() {
 	return "[" + list + "]";
 }
 
+static const char *LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
 static std::string base64(const std::string &bytes) {
-	static const char *letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 	std::string text;
 	text.reserve(bytes.size() * 4 / 3 + 4);
 	for (size_t at = 0; at < bytes.size(); at += 3) {
@@ -96,12 +98,40 @@ static std::string base64(const std::string &bytes) {
 		unsigned value = (unsigned char)bytes[at] << 16;
 		value |= left > 1 ? (unsigned char)bytes[at + 1] << 8 : 0;
 		value |= left > 2 ? (unsigned char)bytes[at + 2] : 0;
-		text += letters[value >> 18 & 63];
-		text += letters[value >> 12 & 63];
-		text += left > 1 ? letters[value >> 6 & 63] : '=';
-		text += left > 2 ? letters[value & 63] : '=';
+		text += LETTERS[value >> 18 & 63];
+		text += LETTERS[value >> 12 & 63];
+		text += left > 1 ? LETTERS[value >> 6 & 63] : '=';
+		text += left > 2 ? LETTERS[value & 63] : '=';
 	}
 	return text;
+}
+
+static std::string bytesOf(const std::string &text) {
+	std::string bytes;
+	unsigned value = 0;
+	int bits = 0;
+	for (char letter : text) {
+		const char *found = letter == 0 ? nullptr : strchr(LETTERS, letter);
+		if (found) {
+			value = value << 6 | (unsigned)(found - LETTERS);
+			bits += 6;
+			if (bits >= 8) {
+				bits -= 8;
+				bytes += (char)(value >> bits & 255);
+			} else {
+				// the next letter fills the byte
+			}
+		} else {
+			// the "=" at the end
+		}
+	}
+	return bytes;
+}
+
+// a picture in a folder "pictures": the only other files the page may write
+static bool isPicture(const files::path &path) {
+	std::string kind = textOf(path.extension());
+	return textOf(path.parent_path().filename()) == "pictures" && (kind == ".jpg" || kind == ".webp");
 }
 
 // what one word names in what the app remembers: "window", "widget"
@@ -133,6 +163,11 @@ static void bindFiles(webview::webview &window) {
 	// readPicture(path): a picture beside a calendar's file, as base64
 	window.bind("readPicture", [](const std::string &given) {
 		return json_escape(base64(readAll(pathOf(json_parse(given, "", 0)))));
+	});
+	// writePicture(path, base64): a picture into the folder "pictures"
+	window.bind("writePicture", [](const std::string &given) {
+		files::path path = pathOf(json_parse(given, "", 0));
+		return yesOrNo(isPicture(path) && writeAll(path, bytesOf(json_parse(given, "", 1))));
 	});
 	window.bind("readSetting", [](const std::string &given) {
 		return json_escape(readAll(settingPath(json_parse(given, "", 0))));

@@ -4,7 +4,7 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="color-scheme" content="light dark">
-		<meta name="description" content="A calm calendar with your own photo behind it: birthdays, trips, holidays of any country, and a widget for your desktop.">
+		<meta name="description" content="A calm calendar with a new picture every month, or your own photo behind it: birthdays, trips, holidays of any country, and a widget for your desktop.">
 		<title>Calendar: your year, beautifully in view</title>
 		<link rel="icon" href="icon.png">
 		<link rel="stylesheet" href="site.css">
@@ -13,18 +13,25 @@
 		<header>
 			<img src="icon.png" alt="" width="88" height="88">
 			<h1>Your year, beautifully in view</h1>
-			<p>A calm calendar for Mac and Windows with your own photo behind it. Birthdays, trips and the holidays of every country you
+			<p>A calm calendar for Mac and Windows with a new picture for every month, or your own photo behind it. Birthdays, trips and the holidays of every country you
 				call home, in one place that is only yours: no account, nothing leaves your computer.</p>
 			<nav>
 				<a class="button main" data-system="mac" href="{{DOWNLOAD}}/Calendar-mac.dmg">Download for Mac</a>
 				<a class="button main" data-system="windows" href="{{DOWNLOAD}}/Calendar-windows-x64.exe">Download for Windows</a>
 				<a class="button" href="app/">Try It in the Browser</a>
 			</nav>
-			<p class="quiet">Version {{VERSION}}, under 2 MB. <a href="{{DOWNLOAD}}/Calendar-windows-arm64.exe">Windows on ARM</a>,
+			<p class="quiet">Version {{VERSION}}, about 2 MB. <a href="{{DOWNLOAD}}/Calendar-windows-arm64.exe">Windows on ARM</a>,
 				<a href="{{REPOSITORY}}">source code</a>.</p>
 		</header>
 		<main>
-			<img class="shot" src="pictures/month.jpg" alt="June 2027 on a photo, Swedish holidays in red, Chinese ones in blue" width="1680" height="1170">
+			<img class="shot" src="pictures/cover.jpg" alt="The cover: 2027, and a woman walking past trees in blossom, in green and in autumn red" width="1680" height="1170">
+			<section class="pair">
+				<div>
+					<h2>A new picture every month</h2>
+					<p>She walks through your year, dressed for each season. Prefer your own photos? Pick one for a month or for them all.</p>
+				</div>
+				<img src="pictures/month.jpg" alt="June 2027, Swedish holidays in red, Chinese ones in blue" width="1680" height="1170">
+			</section>
 			<section class="pair">
 				<div>
 					<h2>Always there on your desktop</h2>
@@ -44,12 +51,14 @@
 					<h2>Yours to change, yours to keep</h2>
 					<p>You decide which days are holidays. Everything is saved in one simple text file that you can edit in the app or in any editor, copy, and share with your family.</p>
 				</div>
-				<img src="pictures/text.jpg" alt="The calendar's text beside the month drawn from it" width="1680" height="1170">
+				<img src="pictures/text.jpg" alt="The calendar's text" width="1680" height="1170">
 			</section>
 			<section>
 				<h2>Let your AI assistant write it</h2>
-				<p>Copy the skill, paste it into any AI assistant (ChatGPT, Claude, Gemini and others), describe your year, and import the answer into the app.</p>
+				<p>Copy the skill, paste it into any AI assistant (ChatGPT, Claude, Gemini and others), describe your year, and import the answer into the app.
+					An assistant that works with files takes the whole folder, with every country and all the pictures, and gives you a zip the app imports.</p>
 				<button class="button" id="copy">Copy AI Skill</button>
+				<a class="button" href="calendar-skill.zip" download>Download Skill Folder</a>
 				<details>
 					<summary>Show the skill</summary>
 					<pre id="skill">{{SKILL}}</pre>
@@ -57,7 +66,7 @@
 			</section>
 			<section>
 				<h2>{{COUNTRY_COUNT}} countries, ready to use</h2>
-				<p>They come with the app. Each is also a file: copy its link into Calendars, or save it into the folder Calendar.</p>
+				<p>They come with the app. Each is also a file: paste its link under Settings, Calendars, or save it into the folder Calendar.</p>
 				<ul class="countries">
 				{{COUNTRIES}}
 				</ul>

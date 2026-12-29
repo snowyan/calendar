@@ -1,0 +1,12 @@
+/* page/Popup.css: a small box in place, over the dialog it was opened in */
+.popup {
+	background: var(--paper);
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	box-shadow: 0 10px 34px #3a142850;
+	max-width: calc(100vw - 12px);
+	padding: 12px;
+	position: fixed;
+	text-shadow: none;
+	z-index: 5;
+}

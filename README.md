@@ -1,12 +1,15 @@
 # Calendar
 
-A calendar for the Mac and Windows that lives in one Markdown file a year, on your own computer: your photo behind it, a widget on
-the desktop, the holidays of any countries, each in its colour. No account and no server.
+A calendar for the Mac and Windows that lives in one Markdown file, for 2027, on your own computer: a picture for every month or your own photo behind it, a
+widget on the desktop, the holidays of any countries, each in its colour. No account and no server.
 
 - **Get it**: the [releases](https://github.com/knockdata/calendar/releases/latest), or the [landing page](https://knockdata.github.io/calendar/)
-- **Your files**: the folder `Calendar` in your home folder, one `<name>.calendar.md` a year. Change one in any editor and the app follows
-- **A ready one**: [calendars/](calendars/), 28 countries; paste a file's link into the app's Calendars
-- **Written by AI**: [skill/SKILL.md](skill/SKILL.md), for any AI assistant; it also describes the format
+- **Your files**: the folder `Calendar` in your home folder, `<name>.calendar.md` and the folder `pictures`. Change one in any editor and the app follows
+- **A ready one**: [calendars/](calendars/), 28 countries; paste a file's link into the app under Settings, Calendars
+- **Backgrounds**: a line a month in the file, `photo 2027-06: picture pictures/june.webp, place left, area 33, transparency 100, buttons 100`. Put your own photo in `pictures` and
+  name it there, or open Settings (the gear) in the app. `transparency` and `buttons` say how much of it shows through the days and the buttons
+- **Written by AI**: [skill/SKILL.md](skill/SKILL.md), for any AI assistant; it also describes the format. `calendar-skill.zip` in the releases is the same as a folder,
+  with every country and the pictures. The app imports what the assistant makes, as text or as a zip
 
 ## Build it
 
@@ -26,7 +29,7 @@ compiles the Windows app on a Mac or on Linux. Node only builds: the app holds n
 | `format/`    | reads and writes the file                                                          |
 | `page/`      | what one sees: React and plain CSS, built by Vite into one HTML file               |
 | `native/`    | the window: `main.cc` for both systems, `mac.mm`, `windows.cc`, the web view header |
-| `calendars/` | the bundled countries, written by `scripts/make_calendars.py`                      |
+| `calendars/` | the bundled countries for 2027, written by `scripts/make_calendars.py`, and the pictures |
 | `skill/`     | the format, for a person or an assistant                                           |
 | `site/`      | the landing page                                                                   |
 
@@ -35,6 +38,9 @@ directly, `window.writeFile(path, text)`, so there is no port and nothing to ser
 
 The holidays come from the Python package [holidays](https://github.com/vacanza/holidays). Check a day that matters, and change its
 row if yours differs.
+
+The twelve month pictures are the project's own, made on a Mac by `scripts/make_months.py` with the open model
+[Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) (Apache 2.0).
 
 ## License
 

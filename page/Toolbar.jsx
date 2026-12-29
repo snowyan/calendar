@@ -1,4 +1,5 @@
-// page/Toolbar.jsx: the bar: back, today, on; the four views; the photo, the countries, the widget, the calendars.
+// page/Toolbar.jsx: the bar: back, today, on; the three views; the settings.
+// words: the ink its words take where it stands on the picture itself (wordsOn.js)
 import { Icon } from "./Icon.jsx"
 import "./Toolbar.css"
 
@@ -6,20 +7,10 @@ const VIEWS = [
 	["month", "Month"],
 	["week", "Week"],
 	["year", "Year"],
-	["text", "Text"],
 ]
-const DIALOGS = [
-	{ name: "photo", icon: "image", title: "Background" },
-	{ name: "countries", icon: "globe", title: "Holidays by Country" },
-	{ name: "widget", icon: "picture-in-picture-2", title: "Widget" },
-	{ name: "calendars", icon: "folder-open", title: "Calendars" },
-]
-
-export function Toolbar({ view, onView, onMove, onDialog, isBrowser, children }) {
-	const dialogs = DIALOGS.filter((dialog) => !(isBrowser && dialog.name === "widget"))
+export function Toolbar({ view, words, onView, onMove, onSettings }) {
 	return (
-		<nav className="toolbar">
-			{children}
+		<nav className={`toolbar ${words}`}>
 			<div className="group">
 				<button className="button" title="Previous (Page Up)" aria-label="Previous" onClick={() => onMove(-1)}>
 					<Icon name="chevron-left" />
@@ -39,11 +30,9 @@ export function Toolbar({ view, onView, onMove, onDialog, isBrowser, children })
 				))}
 			</div>
 			<div className="group">
-				{dialogs.map(({ name, icon, title }) => (
-					<button key={name} className="button" title={title} aria-label={title} onClick={() => onDialog(name)}>
-						<Icon name={icon} />
-					</button>
-				))}
+				<button className="button" title="Settings" aria-label="Settings" onClick={onSettings}>
+					<Icon name="settings" />
+				</button>
 			</div>
 		</nav>
 	)

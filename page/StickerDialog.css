@@ -1,0 +1,92 @@
+/* page/StickerDialog.css: the box is the sticker, in its colour; under it one line, its kind and its day */
+.dialog.sticker_dialog {
+	border: 0;
+	overflow: hidden;
+	width: min(360px, 100%);
+}
+
+.sticker_dialog header {
+	align-items: flex-start;
+	color-scheme: light;
+	padding: 10px;
+}
+
+.written {
+	align-items: center;
+	display: grid;
+	flex: 1;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	min-width: 0;
+}
+
+.written input,
+.written textarea {
+	-webkit-user-select: text;
+	background: transparent;
+	border: 0;
+	min-width: 0;
+	outline: 0;
+	padding: 3px 6px;
+	user-select: text;
+}
+
+.written ::placeholder {
+	color: inherit;
+	opacity: 0.65;
+}
+
+.written input {
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.written textarea {
+	field-sizing: content;
+	grid-column: 2;
+	max-height: 200px;
+	min-height: 48px;
+	resize: none;
+}
+
+.written.done input {
+	text-decoration: line-through 2px #a32a4acc;
+}
+
+.written .icon {
+	height: 18px;
+	width: 18px;
+}
+
+.sticker_dialog .dialog_content {
+	flex-direction: row;
+	justify-content: space-between;
+	padding: 6px 12px;
+}
+
+.sticker_dialog .dialog_content > * {
+	background: transparent;
+	border: 0;
+	color: var(--ink);
+	font: inherit;
+	height: 30px;
+}
+
+.question {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 12.5px;
+	gap: 6px;
+	grid-column: 2 / 4;
+	justify-content: flex-end;
+}
+
+.question span {
+	flex: 1;
+}
+
+.question .button {
+	background: #fff;
+	border-color: #0004;
+	color: #3a2c34;
+}

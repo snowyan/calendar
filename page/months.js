@@ -1,8 +1,14 @@
-// page/months.js: the picture of each month behind a calendar that has no photo: a woman out for a walk, dressed for the
-// season, everything behind her out of focus (scripts/make_months.py). She walks in the picture's left quarter.
-const PICTURES = import.meta.glob("./months/*.webp", { eager: true, import: "default", query: "?inline" })
+// page/months.js: the app's own twelve pictures by their file's name, { "pictures/june.webp": its address, … }: a woman out
+// for a walk, dressed for the season, everything behind her out of focus (scripts/make_months.py).
+import { monthPictureFile } from "../format/monthPictures.js"
 
-// "2027-06-15" → the picture's address
-export function monthPicture(day) {
-	return PICTURES[`./months/${day.slice(5, 7)}.webp`]
+const FILES = import.meta.glob("../calendars/pictures/*.webp", { eager: true, import: "default", query: "?inline" })
+
+export const monthPictures = Object.fromEntries(
+	Object.entries(FILES).map(([file, address]) => [file.replace("../calendars/", ""), address]),
+)
+
+// "2027-06-15" → the address of June's
+export function monthPictureOf(day) {
+	return monthPictures[monthPictureFile(day)]
 }

@@ -1,13 +1,12 @@
 // page/look.js: how a day of an open calendar is drawn: its holidays, its cards, the photo of its month.
-import { paperOf } from "../format/colours.js"
 import { weekdayOf } from "../format/days.js"
-import { photoOf, readPart, styleOf, valuesOn } from "../format/parts.js"
+import { BUTTONS, monthPhoto, TRANSPARENCY } from "../format/monthPictures.js"
+import { colourOf, INK, inkGlow, inkOn, paperOf } from "../format/colours.js"
+import { readPart, styleOf, valuesOn } from "../format/parts.js"
 import { colourOfDay } from "../format/readCalendar.js"
-import { monthPicture } from "./months.js"
+import { monthPictureOf, monthPictures } from "./months.js"
 
-const MONTH_AREA = 28
 const PHOTO_AREA = 40
-const TRANSPARENCY = 35
 
 export function holidaysOn(calendar, day) {
 	return calendar.holidays.days[day] ?? []
@@ -15,6 +14,41 @@ export function holidaysOn(calendar, day) {
 
 export function numberColour(calendar, day) {
 	return colourOfDay(calendar.holidays, day, weekdayOf(day))
+}
+
+// the colour the person chose for normal days ("number") or for red ones ("number holiday"), "" for none
+export function chosenColour(calendar, name) {
+	return colourOf(readPart(calendar.parts[name]).colour)
+}
+
+// the ground of today's number, "" for the usual one
+export function chosenToday(calendar) {
+	return colourOf(readPart(calendar.parts["number today"]).background)
+}
+
+export function todayStyle(calendar) {
+	const ground = chosenToday(calendar)
+	return ground !== "" ? { backgroundColor: ground, color: inkOn(ground) } : {}
+}
+
+export function titleStyle(calendar) {
+	return { ...partStyle(calendar, "title"), ...chosenStyle(chosenColour(calendar, "title")) }
+}
+
+// a chosen colour as it is, with a glow round it that sets it off from any picture
+export function chosenStyle(colour) {
+	return colour !== "" ? { color: colour, textShadow: inkGlow(colour) } : {}
+}
+
+// red: the colour of a holiday's country, "" on a normal day
+export function dayInk(calendar, red) {
+	const chosen = chosenColour(calendar, red ? "number holiday" : "number")
+	return { "--holiday": red || undefined, ...chosenStyle(chosen) }
+}
+
+// a holiday's name: with several countries each keeps its own colour, to tell them apart
+export function holidayInk(calendar, holiday) {
+	return calendar.countries.length > 1 ? { "--holiday": holiday.colour } : dayInk(calendar, holiday.colour)
 }
 
 export function cardsOn(calendar, day) {
@@ -27,7 +61,9 @@ export function stickerOf(calendar, card) {
 		icon: "",
 		colour: "",
 	}
-	return { ...sticker, paper: paperOf(sticker.colour) }
+	const paper = paperOf(sticker.colour)
+	// a finished one pales, whatever its colour
+	return { ...sticker, paper, ink: card.isDone ? INK : inkOn(paper) }
 }
 
 export function titleOf(card) {
@@ -44,17 +80,38 @@ export function dayStyle(calendar, name, options) {
 	return styleOf(valuesOn(calendar.parts, name, moment), calendar.pictures)
 }
 
-// the background of a day's month: its picture, the side the photo has to itself, how much of the page that is, and how
-// transparent the calendar on it is, both in per cent
+// the background of a day's month, or of the cover ("cover"), by its own line in the file, else the line for every month, else the month's own picture:
+// the picture, the side it has to itself, how much of the page that is, and how transparent the calendar on it and the bar's buttons
+// are, in per cent
 export function photoFor(calendar, day) {
-	const values = photoOf(calendar.parts, day.slice(0, 7))
-	const picture = calendar.pictures[values.picture]
+	const month = day.slice(0, 7)
+	const written = { ...readPart(calendar.parts.photo), ...readPart(calendar.parts[`photo ${month}`]) }
+	const values = written.picture ? written : { ...monthPhoto(month), ...written }
+	const isNone = values.picture === "none"
+	const picture = calendar.pictures[values.picture] ?? monthPictures[values.picture] ?? monthPictureOf(day)
 	return {
 		values,
-		picture: picture ?? monthPicture(day),
-		isOwn: picture !== undefined,
-		place: values.place ?? (picture ? "top" : "left"),
-		area: Number(values.area ?? (picture ? PHOTO_AREA : MONTH_AREA)),
+		picture: isNone ? "none" : `url("${picture}")`,
+		isOwn: monthPictures[values.picture] === undefined,
+		place: values.place ?? "top",
+		area: isNone ? 0 : Number(values.area ?? PHOTO_AREA),
 		transparency: Number(values.transparency ?? TRANSPARENCY),
+		buttons: Number(values.buttons ?? BUTTONS),
+	}
+}
+
+// so clear that the words stand on the picture more than on the paper
+const CLEAR = 50
+
+export function isClear(share) {
+	return share >= CLEAR
+}
+
+// the photo as the values its CSS reads (CalendarView.css, Toolbar.css, WidgetView.css)
+export function photoStyle(photo) {
+	return {
+		"--button-share": `${100 - photo.buttons}%`,
+		"--paper-share": `${100 - photo.transparency}%`,
+		"--picture": photo.picture,
 	}
 }

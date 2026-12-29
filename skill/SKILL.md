@@ -1,13 +1,30 @@
 ---
 name: calendar
-description: Write or change a calendar for the Calendar app: one Markdown file a year, <name>.calendar.md, with holidays by country, sticker kinds and dated cards. Use when somebody wants a calendar, a year plan, holidays, birthdays or a schedule as such a file.
+description: Write or change a calendar for the Calendar app: one Markdown file for 2027, <name>.calendar.md, with holidays by country, sticker kinds and dated cards. Can also make a zip of it with pictures of the person's own. Use when somebody wants a calendar, a year plan, holidays, birthdays or a schedule as such a file.
 ---
 
 # A calendar is one Markdown file
 
-Ask what is missing: the year, whose holidays, what to put on which day. Then answer with the whole file, in one code block and
-nothing after it, so it can be pasted into the app (Calendars, Import from a Link or AI) or saved as `<name>.calendar.md` in the
-folder `Calendar` of the person's home folder. Name it by what it holds: `sweden2027.calendar.md`, `family2027.calendar.md`.
+The year is 2027. Ask what is missing: whose holidays, what to put on which day. Name the file by what it holds:
+`sweden2027.calendar.md`, `family2027.calendar.md`. Then hand it over in one of two ways:
+
+- **You can only write text**: answer with the whole file, in one code block and nothing after it. The person pastes it into the
+  app (Settings, Calendars, Import).
+- **You can write files**: make a zip, which the app takes whole (Settings, Calendars, Import Zip…), and give the person the zip:
+
+  ```
+  family2027.zip
+    family2027.calendar.md
+    pictures/          only the pictures of the person's own that the file names
+      lake.jpg
+  ```
+
+  Pictures are `.jpg`, `.webp` or `.png`, wider than high, at least 1600 wide, each under 1 MB. The app has its own thirteen already
+  (`cover.webp`, `january.webp` to `december.webp`), so leave those out; give your own other names.
+
+When this file came in a folder, `calendars/` beside it holds a calendar for each of 28 countries, `calendars/sweden2027.calendar.md`,
+with the holidays of 2027 and their names: take the rows from there and do not guess them. `calendars/pictures/` holds the app's
+own pictures: look at them before you make or choose others that should go with them.
 
 ## The whole file
 
@@ -26,6 +43,20 @@ pages:
     day: day
     shows: sticker
     year: 2027
+    parts:
+      photo cover: picture pictures/cover.webp, buttons 100
+      photo 2027-01: picture pictures/january.webp, place left, area 33, transparency 100, buttons 100
+      photo 2027-02: picture pictures/february.webp, place left, area 33, transparency 100, buttons 100
+      photo 2027-03: picture pictures/march.webp, place left, area 33, transparency 100, buttons 100
+      photo 2027-04: picture pictures/april.webp, place left, area 33, transparency 100, buttons 100
+      photo 2027-05: picture pictures/may.webp, place left, area 33, transparency 100, buttons 100
+      photo 2027-06: picture pictures/june.webp, place left, area 33, transparency 100, buttons 100
+      photo 2027-07: picture pictures/july.webp, place left, area 33, transparency 100, buttons 100
+      photo 2027-08: picture pictures/august.webp, place left, area 33, transparency 100, buttons 100
+      photo 2027-09: picture pictures/september.webp, place left, area 33, transparency 100, buttons 100
+      photo 2027-10: picture pictures/october.webp, place left, area 33, transparency 100, buttons 100
+      photo 2027-11: picture pictures/november.webp, place left, area 33, transparency 100, buttons 100
+      photo 2027-12: picture pictures/december.webp, place left, area 33, transparency 100, buttons 100
 ---
 
 # Family 2027
@@ -62,7 +93,8 @@ pages:
 
 ## Rules
 
-- Between the two `---` lines keep every line as above; change only `stack`, `title` and `year`. `stack` is the file's name.
+- Between the two `---` lines keep every line as above; change only `stack` and `title`, and a `photo` line when
+  the person wants another picture. `stack` is the file's name.
 - A day is `2027-06-12`, always ten characters. In `holidays` it may also be a weekday in English, `Sunday`: every one of them.
 - A row in `holidays` is all that makes a day a holiday. The number of the day takes the country's colour. Leave a day out, or add
   one of the person's own, as they like.
@@ -72,7 +104,7 @@ pages:
 - A card's `sticker` is a name from `stickers`. `done` is `yes` or empty. One card a day: a trip of five days is five cards, or one
   on the first day that says so in `description`.
 - No `|` and no line break inside a cell. A table may be empty, its two first lines stay.
-- Colours: `white cream yellow orange pink red purple blue green grey black`, or `#rrggbb`.
+- Colours, a sticker's too: `white cream yellow orange pink red purple blue green grey black`, or `#rrggbb`.
 - Icons, written `lucide-<name>`: pin cake plane pill backpack party-popper volleyball music shopping-cart book-open pizza
   briefcase gift car dog cat sprout lightbulb star heart phone brush-cleaning dumbbell palette gamepad-2 apple coffee pencil wrench
   wallet tree-pine house baby sun moon snowflake umbrella tent bike train-front ship camera film ticket utensils wine beer
@@ -81,22 +113,26 @@ pages:
 
 ## How it looks
 
-Optional, under `year:` in the same page, a line a part:
+More lines under `parts:`, one a part:
 
 ```yaml
-    parts:
-      photo: picture lake, place top, area 35, transparency 30
-      photo 2027-06: picture midsummer
+      photo 2027-06: picture pictures/lake.jpg, place top, area 35, transparency 30, buttons 50
+      photo 2027-08: picture none
       day: background cream, corner 8
       day holiday: background pink
       day 2027-12-24: background green
-      number: size 18, bold yes
+      number: "size 18, bold yes, colour #2f6f8f"
+      number holiday: "colour #d02040"
 ```
 
-- `photo`: the background. `place` is the side where the photo is seen alone (`top bottom left right`), `area` how much of the page that is,
-  in per cent, `transparency` how much of the photo shows through the calendar itself, 0 to 100 (35 unless given). The picture is
-  easiest chosen in the app, which writes it into the file under `## pictures`. A picture's name may also be a file beside the
-  calendar, `lake.jpg`.
+- `photo cover`: the cover, the page before January, all picture with the year on it.
+- `photo 2027-06`: the background of June. `picture` is a file in the folder `pictures` beside the calendar, or `none`. The app puts its
+  own there, `cover.webp` and `january.webp` to `december.webp`: a woman out for a walk in that season. `place` is the side where the
+  picture is seen alone (`top bottom left right`), `area` how much of the page that is, in per cent, `transparency` how much of it shows through
+  the calendar itself and `buttons` how much through the bar's buttons, each 0 to 100: 100 shows all of the picture, which is how it is
+  unless given; with a busy photo, `transparency 40` makes the days easier to read. The app picks light or dark words by the picture.
+- `number` with a `colour` is the colour of the normal days, `number holiday` that of the red ones, Sundays too; the names of the holidays
+  keep their country's colour when there are several countries.
 - A part may be set for `weekend`, `holiday`, `today` or one date alone, as `day holiday` above.
 - Parts: `title`, `weekday`, `day`, `number`, `sticker`. What can be set: `background`, `colour`, `border` (`2 red`), `corner`, `padding`,
   `shadow yes`, `font` (`hand marker sans serif mono rounded`), `size`, `bold yes`.

@@ -4,12 +4,14 @@
 //   npm run build -- page      the page alone, as one file: build/calendar.html
 //   npm run build -- mac       build/Calendar.app, for both kinds of Mac
 //   npm run build -- windows   build/Calendar-windows-x64.exe and -arm64.exe, compiled by zig, on any system
-//   npm run build -- site      build/site/, the landing page with the app to try in it
+//   npm run build -- skill     build/calendar-skill.zip, the skill as a folder, with the countries and the pictures
+//   npm run build -- site      build/site/, the landing page with the app to try in it, and the skill
 import { exec, execSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { promisify } from "node:util"
 import { buildSite } from "./buildSite.js"
+import { packSkill } from "./packSkill.js"
 import { macInfo, windowsResources } from "./facts.js"
 
 const WINDOWS = [
@@ -118,7 +120,7 @@ function hasZig() {
 }
 
 // what waits for nothing but the page is built at the same time
-const PARTS = { page: buildPage, mac: buildMac, windows: buildWindows, site: buildSite }
+const PARTS = { page: buildPage, mac: buildMac, windows: buildWindows, skill: packSkill, site: buildSite }
 const wanted = process.argv.slice(2)
 const all = ["page", process.platform === "darwin" ? "mac" : "", hasZig() ? "windows" : "", "site"].filter(
 	(name) => name !== "",

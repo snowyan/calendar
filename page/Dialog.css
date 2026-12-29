@@ -1,6 +1,7 @@
 /* page/Dialog.css: a box over the calendar, and what stands in one */
 .over {
 	display: grid;
+	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 	inset: 0;
 	padding: 20px;
 	place-items: center;
@@ -53,26 +54,56 @@
 
 .actions {
 	display: flex;
-	gap: 8px;
+	flex-wrap: wrap;
+	gap: 6px;
 	justify-content: flex-end;
 }
 
-.actions .button {
-	min-width: 84px;
+.dialog footer {
+	padding: 14px 18px;
+}
+
+/* every button of a box is as wide as the next, its icon before its word */
+.dialog .button,
+.popup .button {
+	--button-width: 150px;
+	align-items: center;
+	display: flex;
+	flex: none;
+	gap: 7px;
+	justify-content: flex-start;
+	overflow: hidden;
+	padding: 3px 9px;
+	text-overflow: ellipsis;
+	width: var(--button-width);
 }
 
 .countries {
 	display: grid;
 	gap: 6px;
-	grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+	grid-template-columns: repeat(auto-fill, 150px);
 }
 
 .country {
-	align-items: center;
-	display: flex;
-	gap: 8px;
-	overflow: hidden;
 	padding: 3px 8px;
+}
+
+/* the chosen ones alone stand in a frame */
+.country[aria-checked="false"],
+.settings_names .button {
+	background: none;
+	border-color: transparent;
+}
+
+.country[aria-checked="false"]:hover,
+.settings_names .button:hover {
+	background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+.country span {
+	flex: 1;
+	overflow: hidden;
+	text-align: left;
 	text-overflow: ellipsis;
 }
 
@@ -84,29 +115,13 @@
 	width: 21px;
 }
 
-.colour_row {
-	align-items: center;
-	display: flex;
-	gap: 10px;
-}
-
-.colour_row input {
-	background: none;
-	border: 0;
-	height: 28px;
-	padding: 0;
-	width: 40px;
-}
-
 .file_row {
 	display: flex;
 	gap: 6px;
 }
 
-.file_row .button {
-	flex: 1;
+.file_row .button span {
 	overflow: hidden;
-	text-align: left;
 	text-overflow: ellipsis;
 }
 
@@ -174,4 +189,69 @@
 .switch[aria-checked="true"] i::after {
 	background: var(--accent);
 	left: 19px;
+}
+
+/* the app's own twelve pictures, to pick one */
+.month_pictures {
+	display: grid;
+	gap: 6px;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.month_picture {
+	aspect-ratio: 1;
+	background-position: 14% center;
+	background-size: auto 115%;
+	border: 2px solid transparent;
+	border-radius: 6px;
+	cursor: pointer;
+	padding: 0;
+}
+
+.month_picture[aria-pressed="true"] {
+	border-color: var(--accent);
+}
+
+/* four buttons across, and in the settings the names of its parts beside them */
+.dialog.welcome {
+	width: min(668px, 100%);
+}
+
+.dialog.settings {
+	width: min(850px, 100%);
+}
+
+.settings_names {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 6px;
+}
+
+/* as large under every tab */
+.dialog.settings {
+	height: min(600px, 100%);
+}
+
+.settings .dialog_content {
+	flex: 1;
+	flex-direction: row;
+	gap: 24px;
+	min-height: 0;
+	overflow: hidden;
+}
+
+.settings_pane > * {
+	flex-shrink: 0;
+}
+
+.settings_pane {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 16px;
+	min-height: 0;
+	min-width: 0;
+	overflow-y: auto;
+	scrollbar-gutter: stable;
 }

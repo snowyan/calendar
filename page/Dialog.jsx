@@ -13,7 +13,7 @@ function useDrag($box) {
 	const [offset, setOffset] = useState({ x: 0, y: 0 })
 	const held = useRef(undefined)
 	function onPointerDown(event) {
-		if (event.button === 0 && event.target.closest("button") === null) {
+		if (event.button === 0 && event.target.closest("button, input, textarea") === null) {
 			event.currentTarget.setPointerCapture(event.pointerId)
 			const box = $box.current.getBoundingClientRect()
 			const title = event.currentTarget.getBoundingClientRect()
@@ -46,13 +46,24 @@ function useDrag($box) {
 	return { offset, handlers: { onPointerDown, onPointerMove, onPointerUp: release, onPointerCancel: release } }
 }
 
-export function Dialog({ title, onClose, actions, children }) {
+function CloseButton({ onClose }) {
+	return (
+		<button className="plain" title="Close (Escape)" aria-label="Close" onClick={onClose}>
+			<Icon name="x" />
+		</button>
+	)
+}
+
+// head: what stands in place of the title; paper, ink: the colour under it and of its words; onPressBeside: where a press beside the box
+// does something else than close it
+export function Dialog({ title, className, head, paper, ink, onClose, onPressBeside = onClose, actions, children }) {
 	const $box = useRef(null)
 	const { offset, handlers } = useDrag($box)
-	useEffect(() => $box.current.focus(), [])
+	// unless a field in it took the focus already
+	useEffect(() => ($box.current.contains(document.activeElement) ? undefined : $box.current.focus()), [])
 	function onPress(event) {
 		if (event.target === event.currentTarget) {
-			onClose?.()
+			onPressBeside?.()
 		} else {
 			// in the box
 		}
@@ -60,7 +71,7 @@ export function Dialog({ title, onClose, actions, children }) {
 	return (
 		<div className="over" onPointerDown={onPress}>
 			<div
-				className="dialog"
+				className={`dialog ${className ?? ""}`}
 				role="dialog"
 				aria-modal="true"
 				aria-label={title}
@@ -68,16 +79,12 @@ export function Dialog({ title, onClose, actions, children }) {
 				ref={$box}
 				style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }}
 			>
-				<header {...handlers}>
-					<h2>{title}</h2>
-					{onClose ? (
-						<button className="plain" title="Close (Escape)" aria-label="Close" onClick={onClose}>
-							<Icon name="x" />
-						</button>
-					) : null}
+				<header {...handlers} style={{ backgroundColor: paper, color: ink }}>
+					{head ?? <h2>{title}</h2>}
+					{onClose ? <CloseButton onClose={onClose} /> : null}
 				</header>
 				<div className="dialog_content">{children}</div>
-				{actions ? <footer>{actions}</footer> : null}
+				{actions ? <footer className="actions">{actions}</footer> : null}
 			</div>
 		</div>
 	)

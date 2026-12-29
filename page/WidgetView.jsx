@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState } from "react"
 import { daysAfter, daysBetween, monthName, WEEKDAYS, weekdayOf } from "../format/days.js"
 import { Icon, StickerIcon } from "./Icon.jsx"
-import { holidaysOn, numberColour, photoFor, stickerOf, titleOf } from "./look.js"
-import { monthPicture } from "./months.js"
+import { holidaysOn, isClear, numberColour, photoFor, photoStyle, stickerOf, titleOf } from "./look.js"
+import { monthPictureOf } from "./months.js"
 import { changeSetting, native, readSetting } from "./native.js"
 import { SmallMonth } from "./SmallMonth.jsx"
 import { useCalendar } from "./useCalendar.js"
 import { useToday } from "./useToday.js"
 import { FIRST_SIZE, SIZES } from "./widgetSizes.js"
 import { firstWeekday } from "./weekStart.js"
+import { useWordsOn } from "./wordsOn.js"
 import "./WidgetView.css"
 
 const LOOK_EVERY = 1500
@@ -34,8 +35,8 @@ function comingUp(calendar, today) {
 	const cards = calendar.cards
 		.filter((card) => !card.isDone && card.day >= today)
 		.map((card) => {
-			const { icon, paper } = stickerOf(calendar, card)
-			return { day: card.day, title: titleOf(card), icon, paper }
+			const { icon, paper, ink } = stickerOf(calendar, card)
+			return { day: card.day, title: titleOf(card), icon, paper, ink }
 		})
 	const holidays = Array.from({ length: AHEAD }, (none, index) => daysAfter(today, index)).flatMap((day) => {
 		return holidaysOn(calendar, day)
@@ -47,7 +48,7 @@ function comingUp(calendar, today) {
 
 function Coming({ calendar, today, coming }) {
 	return (
-		<div className="coming" style={{ backgroundColor: coming.paper }}>
+		<div className="coming" style={{ backgroundColor: coming.paper, color: coming.ink }}>
 			{coming.paper ? (
 				<StickerIcon icon={coming.icon} pictures={calendar.pictures} />
 			) : (
@@ -109,6 +110,9 @@ function useHold(onClick) {
 	return { onPointerDown, onPointerMove, onPointerUp }
 }
 
+// until the file is read
+const NO_PHOTO = { picture: "none", place: "top", area: 0, transparency: 0 }
+
 function OpenWidget({ path, size, region, onSize }) {
 	const { calendar } = useCalendar(path)
 	const today = useToday()
@@ -118,15 +122,17 @@ function OpenWidget({ path, size, region, onSize }) {
 		event.preventDefault()
 		setIsChoosing(true)
 	}
+	const photo = calendar ? photoFor(calendar, today) : NO_PHOTO
+	const words = useWordsOn(photo)
+	const ink = isClear(photo.transparency) ? words : ""
 	let shown = null
 	if (calendar) {
 		const coming = comingUp(calendar, today)
 		const isRed = numberColour(calendar, today)
-		const photo = photoFor(calendar, today)
 		shown = (
 			<main
 				className={`widget ${size} ${photo.isOwn ? "" : "of_month"}`}
-				style={{ "--picture": `url("${photo.picture}")`, "--paper-share": `${100 - photo.transparency}%` }}
+				style={photoStyle(photo)}
 				onContextMenu={onContextMenu}
 				{...hold}
 			>
@@ -142,7 +148,7 @@ function OpenWidget({ path, size, region, onSize }) {
 					) : null}
 				</div>
 				{size !== "small" ? (
-					<div className="beside">
+					<div className={`beside ${ink}`}>
 						<b>{monthName(today)}</b>
 						<SmallMonth
 							calendar={calendar}
@@ -154,7 +160,7 @@ function OpenWidget({ path, size, region, onSize }) {
 					</div>
 				) : null}
 				{size === "large" ? (
-					<div className="below">
+					<div className={`below ${ink}`}>
 						{coming.slice(0, SHOWN.large).map((each, index) => (
 							<Coming key={index} calendar={calendar} today={today} coming={each} />
 						))}
@@ -242,7 +248,7 @@ export function WidgetView() {
 	) : (
 		<main
 			className="widget small of_month"
-			style={{ "--picture": `url("${monthPicture(today)}")` }}
+			style={{ "--picture": `url("${monthPictureOf(today)}")` }}
 			onClick={() => native.showWindow()}
 		>
 			<div className="shade">

@@ -1,0 +1,19 @@
+/* page/KindDialog.css: a new sticker: the head is the sticker, under it the icons and the colours */
+.dialog.kind_dialog {
+	border: 0;
+	overflow: hidden;
+	width: min(374px, 100%);
+}
+
+.kind_dialog header {
+	color-scheme: light;
+	padding: 10px;
+}
+
+.kind_dialog .written {
+	padding-left: 6px;
+}
+
+.kind_dialog .dialog_content {
+	padding-top: 14px;
+}

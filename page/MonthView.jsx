@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react"
 import { WEEKDAYS, weekdayOf, weekNumber, weeksOf } from "../format/days.js"
 import { DayCell } from "./DayCell.jsx"
-import { partStyle } from "./look.js"
+import { dayInk, partStyle } from "./look.js"
 import { useToday } from "./useToday.js"
 import "./MonthView.css"
 
@@ -30,14 +30,14 @@ export function WeekdayNames({ calendar, days }) {
 		<span
 			key={weekdayOf(day)}
 			className="weekday"
-			style={{ "--holiday": weekdays[weekdayOf(day)], ...partStyle(calendar, "weekday") }}
+			style={{ ...dayInk(calendar, weekdays[weekdayOf(day)] ?? ""), ...partStyle(calendar, "weekday") }}
 		>
 			{WEEKDAYS[weekdayOf(day)].slice(0, 3)}
 		</span>
 	))
 }
 
-export function MonthView({ file, calendar, day, openDay, onDay, weekStart }) {
+export function MonthView({ file, calendar, day, openDay, onDay, onSticker, weekStart }) {
 	const today = useToday()
 	const weeks = weeksOf(day, weekStart)
 	const [$weeks, room] = useRoom(weeks.length)
@@ -65,6 +65,7 @@ export function MonthView({ file, calendar, day, openDay, onDay, weekStart }) {
 								isOutside={!each.startsWith(day.slice(0, 7))}
 								most={room}
 								onDay={onDay}
+								onSticker={onSticker}
 							/>
 						))}
 					</div>

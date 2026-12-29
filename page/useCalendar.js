@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react"
 import { readCalendar } from "../format/readCalendar.js"
 import { readPart } from "../format/parts.js"
-import { native } from "./native.js"
+import { monthPictures } from "./months.js"
+import { hasFolder, native } from "./native.js"
 
 const LOOK_EVERY = 1500
 const PICTURE_FILE = /\.(png|jpe?g|gif|webp|svg)$/i
@@ -12,6 +13,11 @@ const PICTURE_TYPES = { jpg: "jpeg", svg: "svg+xml" }
 // what a text file holds: lines ended alike, no control characters a paste may bring
 function withPlainEnds(text) {
 	return text.replace(/\r\n/g, "\n").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "")
+}
+
+// "pictures/june.webp" beside a calendar's file, or a whole path as it is
+export function pathBeside(path, name) {
+	return /^(\/|[A-Za-z]:)/.test(name) ? name : `${path.replace(/[^/\\]*$/, "")}${name}`
 }
 
 // the pictures a file names that lie beside it, as addresses the page can draw
@@ -23,11 +29,17 @@ async function readPicturesBeside(path, calendar) {
 	const beside = [...new Set(names)].filter(
 		(name) => PICTURE_FILE.test(name ?? "") && calendar.pictures[name] === undefined,
 	)
-	const folder = path.replace(/[^/\\]*$/, "")
 	const read = await Promise.all(
 		beside.map(async (name) => {
 			const kind = name.split(".").pop().toLowerCase()
-			const bytes = await native.readPicture(/^(\/|[A-Za-z]:)/.test(name) ? name : `${folder}${name}`)
+			const file = pathBeside(path, name)
+			const bytes = await native.readPicture(file)
+			if (bytes === "" && hasFolder && monthPictures[name] !== undefined) {
+				// one of the app's own is put where the file says it is, for whatever else opens the file
+				await native.writePicture(file, monthPictures[name].split(",")[1])
+			} else {
+				// there, or somebody else's to put there
+			}
 			return [name, bytes === "" ? "" : `data:image/${PICTURE_TYPES[kind] ?? kind};base64,${bytes}`]
 		}),
 	)

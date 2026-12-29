@@ -1,7 +1,7 @@
-"""scripts/make_calendars.py <year> [<year> …]: the bundled calendars, calendars/<year>/<country><year>.calendar.md, a file a country,
+"""scripts/make_calendars.py: the bundled calendars, calendars/<country>2027.calendar.md, a file a country,
 and calendars/countries.json, which country goes with a computer's region. The days come from the Python package holidays,
 each with its name in the country's own language.
-	uv run --no-project --with holidays python scripts/make_calendars.py 2026 2027 2028
+	uv run --no-project --with holidays python scripts/make_calendars.py
 A file is written anew each time: these are the bundled ones, nobody's own."""
 import json
 import sys
@@ -43,8 +43,16 @@ pages:
     day: day
     shows: sticker
     year: {year}
+    parts:
+{photos}
 ---
 """
+YEAR = 2027
+MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
+# the same lines as format/monthPictures.js
+PHOTOS = "      photo cover: picture pictures/cover.webp, buttons 100\n" + "\n".join(
+	f"      photo {YEAR}-{number:02}: picture pictures/{month}.webp, place left, area 33, transparency 100, buttons 100" for number, month in enumerate(MONTHS, 1)
+)
 FOLDER = Path(__file__).resolve().parent.parent / "calendars"
 
 
@@ -69,7 +77,7 @@ def calendar_of(country, year):
 	days = holidays.country_holidays(region, years=year, language=language, subdiv=part)
 	rows = [("Sunday", "", title), *((str(day), plain(words), title) for day, words in sorted(days.items()))]
 	return "\n".join([
-		FRONT.format(name=f"{country}{year}", title=f"{title} {year}", year=year), f"# {title} {year}", "",
+		FRONT.format(name=f"{country}{year}", title=f"{title} {year}", year=year, photos=PHOTOS), f"# {title} {year}", "",
 		"## countries", "", table(["country", "colour"], [(title, "red")]), "",
 		"## holidays", "", table(["day", "title", "country"], rows), "",
 		"## stickers", "", table(["sticker", "icon", "colour"], STICKERS), "",
@@ -77,12 +85,9 @@ def calendar_of(country, year):
 	])
 
 
-for year in map(int, sys.argv[1:]):
-	folder = FOLDER / str(year)
-	folder.mkdir(parents=True, exist_ok=True)
-	for country in COUNTRIES:
-		(folder / f"{country}{year}.calendar.md").write_text(calendar_of(country, year), encoding="utf-8")
-	print(f"✓ {folder}: {len(COUNTRIES)} countries")
+for country in COUNTRIES:
+	(FOLDER / f"{country}{YEAR}.calendar.md").write_text(calendar_of(country, YEAR), encoding="utf-8")
+print(f"✓ {FOLDER}: {len(COUNTRIES)} countries")
 countries = [
 	{"name": title, "file": name, "region": region, "flag": f"{region}-{part}" if part else region}
 	for name, (title, region, _, part) in COUNTRIES.items()

@@ -21,9 +21,8 @@ async function read(address) {
 	}
 }
 
-export async function fetchCalendar(given) {
-	const words = given.trim()
-	const text = /^https:\/\/\S+$/.test(words) ? await read(words) : words
+// a calendar's plain text, or an error that says it is none
+export function calendarText(text) {
 	const start = text.search(/^---$/m)
 	const plain = `${text
 		.slice(Math.max(0, start))
@@ -36,6 +35,11 @@ export async function fetchCalendar(given) {
 	} else {
 		throw new Error(NOT_ONE)
 	}
+}
+
+export async function fetchCalendar(given) {
+	const words = given.trim()
+	return calendarText(/^https:\/\/\S+$/.test(words) ? await read(words) : words)
 }
 
 export function nameOfText(text) {

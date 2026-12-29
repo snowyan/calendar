@@ -1,31 +1,44 @@
 // page/App.jsx: the whole calendar: which file is open, which view and day it shows, and the dialogs over it.
 import { useEffect, useState } from "react"
 import { monthsAfter, today } from "../format/days.js"
-import { CalendarsDialog } from "./CalendarsDialog.jsx"
+import { WelcomeDialog } from "./CalendarsDialog.jsx"
 import { CalendarView } from "./CalendarView.jsx"
-import { monthPicture } from "./months.js"
+import { monthPictureOf } from "./months.js"
 import { changeSetting, native, readSetting } from "./native.js"
 import { useCalendar } from "./useCalendar.js"
 
-// the calendar to open: the one open last, else this year's, else any
-async function firstPath() {
+// the calendar to open: the one open last, else the first; and the view it was left in
+async function firstOpen() {
 	const setting = await readSetting("window")
 	const paths = await native.listCalendars()
 	const last = setting.path ?? ""
 	const isThere = last !== "" && (await native.fileStamp(last)) !== ""
-	const year = today().slice(0, 4)
-	return isThere ? last : (paths.find((path) => path.includes(year)) ?? paths[0] ?? "")
+	return { path: isThere ? last : (paths[0] ?? ""), view: setting.view }
 }
 
-function OpenCalendar({ path, facts, onPath }) {
+function OpenCalendar({ path, facts, firstView, onPath }) {
 	const file = useCalendar(path)
-	return file.calendar ? <CalendarView key={path} path={path} file={file} facts={facts} onPath={onPath} /> : null
+	return file.calendar ? (
+		<CalendarView
+			key={path}
+			path={path}
+			file={file}
+			facts={facts}
+			firstView={firstView}
+			onPath={onPath}
+			onView={(view) => changeSetting("window", { view })}
+		/>
+	) : null
 }
 
 export function App({ facts }) {
 	const [path, setPath] = useState(undefined)
+	const [firstView, setFirstView] = useState(undefined)
 	useEffect(() => {
-		firstPath().then(setPath)
+		firstOpen().then((found) => {
+			setFirstView(found.view)
+			setPath(found.path)
+		})
 	}, [])
 
 	function open(next) {
@@ -38,12 +51,12 @@ export function App({ facts }) {
 		// being looked for
 	} else if (path === "") {
 		shown = (
-			<main className="stage of_month" style={{ "--picture": `url("${monthPicture(today())}")` }}>
-				<CalendarsDialog facts={facts} path="" onPath={open} />
+			<main className="stage of_month" style={{ "--picture": `url("${monthPictureOf(today())}")` }}>
+				<WelcomeDialog facts={facts} onPath={open} />
 			</main>
 		)
 	} else {
-		shown = <OpenCalendar path={path} facts={facts} onPath={open} />
+		shown = <OpenCalendar path={path} facts={facts} firstView={firstView} onPath={open} />
 	}
 	return shown
 }

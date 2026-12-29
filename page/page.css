@@ -27,6 +27,8 @@
 
 * {
 	box-sizing: border-box;
+	scrollbar-color: color-mix(in srgb, var(--quiet) 60%, transparent) transparent;
+	scrollbar-width: thin;
 }
 
 body {
@@ -62,6 +64,7 @@ button {
 	border: 0;
 	margin: 0;
 	padding: 0;
+	text-shadow: inherit;
 }
 
 h1,
@@ -120,6 +123,7 @@ h2 {
 }
 
 .button[aria-pressed="true"],
+.button[aria-selected="true"],
 .button[aria-checked="true"],
 .button.main {
 	border-color: var(--accent);
@@ -161,7 +165,56 @@ h2 {
 .weekday,
 .small_day,
 .small_weekday,
-.day_holiday b,
-.country_count h3 {
+.day_holiday b {
 	color: color-mix(in oklab, var(--holiday, var(--ink)) var(--holiday-share), var(--ink));
+}
+
+/* words that stand on a picture itself take light or dark ink by the picture, not by the system (wordsOn.js) */
+.light_words {
+	--accent: #ffc2d3;
+	--desk: #1e171b;
+	--field: #382d33;
+	--ink: #fff;
+	--line: #4c3e45;
+	--paper: #1c1418;
+	--quiet: #fff;
+	--holiday-share: 44%;
+	color: var(--ink);
+	color-scheme: dark;
+	--dim: 0.55;
+}
+
+.dark_words {
+	--accent: #8a2f4e;
+	--desk: #f3ebe6;
+	--field: #fffdfb;
+	--ink: #21161c;
+	--line: #e6d9d4;
+	--paper: #fffaf6;
+	--quiet: #3a2c34;
+	--holiday-share: 72%;
+	color: var(--ink);
+	color-scheme: light;
+	--dim: 1.35;
+}
+
+/* on a photo: the clearer the paper, the less it blurs what is behind it, and the more its own colour glows round the words */
+.paper,
+.beside,
+.below {
+	--glow: color-mix(in srgb, var(--paper) calc(100% - var(--paper-share, 100%)), transparent);
+	--paper-blur: min(5px, var(--paper-share, 100%) / 1% * 0.1px);
+	--paper-glow:
+		0 0 1px var(--glow), 0 0 3px var(--glow), 0 0 4px var(--glow), 0 0 8px var(--glow), 0 0 12px var(--glow);
+}
+
+/* words on a ground of their own need no glow */
+.dialog,
+.note,
+.small_day[style*="background"],
+.small_day.today,
+.coming[style*="background"],
+.text_dialog textarea,
+.today .number {
+	text-shadow: none;
 }

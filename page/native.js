@@ -2,6 +2,7 @@
 // browser, where the calendars lie in the browser's own storage: for "npm run dev", and for trying the app on the
 // web.
 const KEPT = "calendar-file:"
+const PICTURE = "calendar-picture:"
 const SETTING = "calendar-setting:"
 
 function regionOfBrowser() {
@@ -33,7 +34,11 @@ const browser = {
 		localStorage.setItem(`${KEPT}${path}`, JSON.stringify({ text, stamp }))
 		return stamp
 	},
-	readPicture: async () => "",
+	readPicture: async (path) => localStorage.getItem(`${PICTURE}${path}`) ?? "",
+	writePicture: async (path, bytes) => {
+		localStorage.setItem(`${PICTURE}${path}`, bytes)
+		return true
+	},
 	readSetting: async (name) => localStorage.getItem(`${SETTING}${name}`) ?? "",
 	writeSetting: async (name, text) => localStorage.setItem(`${SETTING}${name}`, text),
 	chooseCalendar: async () => "",
@@ -48,6 +53,9 @@ const browser = {
 	startMove: async () => true,
 	followPointer: async () => [0, 0],
 }
+
+// the app, with a folder on the disk; the page in a browser has none
+export const hasFolder = window.writePicture !== undefined
 
 export const native = Object.fromEntries(
 	Object.keys(browser).map((name) => {

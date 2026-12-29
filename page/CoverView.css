@@ -1,0 +1,36 @@
+/* page/CoverView.css: the cover: a picture as large as the window, the year on the road before her */
+.stage.cover .bar {
+	padding: calc(16px + var(--title) * 0.6) 30px 0;
+}
+
+.cover_title {
+	align-items: flex-start;
+	background: none;
+	border: 0;
+	color: #fff;
+	cursor: pointer;
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	font-family: var(--heading);
+	font-size: clamp(18px, 2.6vw, 34px);
+	gap: 6px;
+	justify-content: flex-end;
+	padding: 4vh 3vw;
+	text-shadow:
+		0 0 3px #2a1420a0,
+		0 0 10px #2a1420a0,
+		0 2px 28px #2a1420c0;
+}
+
+.cover_title h1 {
+	font-size: clamp(80px, 18vw, 280px);
+	font-weight: 400;
+	letter-spacing: -0.03em;
+	line-height: 0.9;
+}
+
+.plain_cover .cover_title {
+	color: var(--accent);
+	text-shadow: none;
+}

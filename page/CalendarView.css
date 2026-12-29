@@ -22,6 +22,7 @@
 .photo_area {
 	align-items: flex-end;
 	display: flex;
+	container-type: inline-size;
 	flex: 0 0 auto;
 	flex-wrap: wrap;
 	gap: 8px 24px;
@@ -32,6 +33,10 @@
 	padding: 14px 24px 12px;
 }
 
+.photo_area[hidden] {
+	display: none;
+}
+
 .heading {
 	color: #fff;
 	font-size: 46px;
@@ -39,14 +44,16 @@
 	letter-spacing: -0.01em;
 	line-height: 1;
 	text-shadow:
-		0 1px 14px #2a1420a0,
-		0 0 3px #2a142060;
+		0 0 2px #2a1420c0,
+		0 0 6px #2a1420c0,
+		0 0 12px #2a1420a0,
+		0 1px 22px #2a1420c0;
 }
 
 .heading small {
 	display: inline-block;
 	font-size: 0.45em;
-	font-weight: 500;
+	font-weight: 600;
 	letter-spacing: 0;
 	margin-left: 10px;
 }
@@ -67,12 +74,12 @@
 .bar .heading {
 	color: var(--ink);
 	font-size: 26px;
-	text-shadow: none;
+	text-shadow: var(--paper-glow, none);
 }
 
 .paper {
-	-webkit-backdrop-filter: blur(5px);
-	backdrop-filter: blur(5px);
+	-webkit-backdrop-filter: blur(var(--paper-blur));
+	backdrop-filter: blur(var(--paper-blur));
 	background: color-mix(in srgb, var(--paper) var(--paper-share), transparent);
 	border-radius: 10px;
 	display: flex;
@@ -84,6 +91,7 @@
 	min-width: 0;
 	overflow: hidden;
 	padding: 12px 14px;
+	text-shadow: var(--paper-glow);
 }
 
 .on_paper {
@@ -104,4 +112,20 @@
 
 .at_right .paper {
 	margin: calc(16px + var(--title) * 0.6) 0 16px 16px;
+}
+
+.whole .paper {
+	margin: calc(16px + var(--title) * 0.6) 16px 16px;
+}
+
+/* many small numbers over all of the picture: it stands out of focus behind them, and darker, or brighter behind dark words */
+.paper.soft {
+	-webkit-backdrop-filter: blur(8px) brightness(var(--dim, 1));
+	backdrop-filter: blur(8px) brightness(var(--dim, 1));
+}
+
+.whole .paper.soft {
+	border-radius: 0;
+	margin: 0;
+	padding: calc(16px + var(--title) * 0.6) 30px 20px;
 }

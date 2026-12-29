@@ -1,8 +1,7 @@
 // format/composeCalendar.js: a new calendar's text: a year, the countries whose holidays stand in it, and the
-// sticker kinds. A country: { name: "Sweden", file: "sweden", region: "SE", holidays: { 2027: [{ day, title }] } }.
+// sticker kinds. A country: { name: "Sweden", file: "sweden", region: "SE", holidays: [{ day, title }] }.
 import { colourOf } from "./colours.js"
-import { monthsAfter } from "./days.js"
-import { readCalendar } from "./readCalendar.js"
+import { monthLines } from "./monthPictures.js"
 import { readTables, withTable, writtenTable } from "./tables.js"
 
 // the first in red, as an almanac has it; the others told from it on white and on black
@@ -17,9 +16,11 @@ const STICKERS = [
 ]
 const CARD_NAMES = ["day", "sticker", "title", "description", "done"]
 
+// the days of that year, and the weekdays
 function holidayRows(countries, year) {
 	return countries.flatMap((country) => {
-		return (country.holidays[year] ?? []).map((holiday) => ({ ...holiday, country: country.name }))
+		const rows = country.holidays.filter((holiday) => /^\D/.test(holiday.day) || holiday.day.startsWith(year))
+		return rows.map((holiday) => ({ ...holiday, country: country.name }))
 	})
 }
 
@@ -49,6 +50,8 @@ pages:
     day: day
     shows: sticker
     year: ${year}
+    parts:
+${monthLines(year)}
 ---
 
 # ${title}
@@ -95,42 +98,8 @@ export function withCountries(text, options) {
 	return withTable(withColours, { heading: "holidays", names: holidayNames, rows: [...kept, ...added] })
 }
 
-function isBirthday(card, stickers) {
-	const icon = stickers.find((sticker) => sticker.name === card.sticker)?.icon
-	return card.sticker.toLowerCase() === "birthday" || icon === "lucide-cake"
-}
-
-// the same day a year on; 29 February comes as the 28th
-function yearOn(day, year) {
-	const last = monthsAfter(`${year}-${day.slice(5, 7)}-01`, 1)
-	const wanted = `${year}-${day.slice(5)}`
-	return wanted < last && Number.isFinite(Date.parse(wanted)) && !wanted.endsWith("02-29") ? wanted : `${year}-02-28`
-}
-
-// the next year's calendar: the look, the stickers and the birthdays go along, the holidays are that year's
-export function nextYear(text, countries) {
-	const calendar = readCalendar(text)
-	const year = String(Number(calendar.year) + 1)
-	const end = text.indexOf("\n---", 3)
-	const title = calendar.title.replaceAll(calendar.year, year)
-	const front = text.slice(0, end).replaceAll(calendar.year, year)
-	const moved = `${front}${text.slice(end).replace(`# ${calendar.title}`, `# ${title}`)}`
-	const weekdays = (readTables(text).holidays?.rows ?? []).filter((row) => !/^\d/.test(row.day))
-	const found = calendar.countries.map((each) => countries.find((country) => country.name === each.name))
-	const known = found.filter((country) => country !== undefined)
-	const dated = holidayRows(known, year).filter((row) => /^\d/.test(row.day))
-	const cards = readTables(text).cards ?? { names: CARD_NAMES, rows: [] }
-	const birthdays = calendar.cards
-		.filter((card) => isBirthday(card, calendar.stickers))
-		.map((card) => ({
-			...card.row,
-			[calendar.fields.day]: yearOn(card.day, year),
-			[calendar.fields.done]: "",
-		}))
-	const withHolidays = withTable(moved, {
-		heading: "holidays",
-		names: ["day", "title", "country"],
-		rows: [...weekdays, ...dated],
-	})
-	return withTable(withHolidays, { heading: "cards", names: cards.names, rows: birthdays })
+export function withCountryColour(text, name, colour) {
+	const rows = readTables(text).countries?.rows ?? []
+	const changed = rows.map((row) => (row.country === name ? { ...row, colour } : row))
+	return withTable(text, { heading: "countries", names: ["country", "colour"], rows: changed })
 }

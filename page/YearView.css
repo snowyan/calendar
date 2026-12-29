@@ -1,89 +1,149 @@
-/* page/YearView.css: twelve small months, and the counts beside them */
+/* page/YearView.css: the whole year in the window, nothing to scroll: twelve small months and the counts beside them, every
+   size a share of the window's */
 .year {
-	display: grid;
+	container-type: size;
 	flex: 1 1 0;
-	gap: 28px;
-	grid-template-columns: minmax(0, 1fr) 300px;
 	min-height: 0;
-	overflow-y: auto;
-	padding: 4px 10px;
+	min-width: 0;
+	overflow: hidden;
+}
+
+.year_parts {
+	display: grid;
+	gap: 2.4cqw;
+	grid-template-columns: minmax(0, 1fr) 23cqw;
+	height: 100%;
 }
 
 .months {
-	align-content: start;
 	display: grid;
-	gap: 12px 26px;
-	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	font-size: clamp(9.5px, min(2cqh, 1.3cqw), 22px);
+	gap: 1.6cqh 2cqw;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-rows: repeat(3, minmax(0, 1fr));
+	min-height: 0;
+}
+
+.year_month {
+	align-items: flex-start;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
 }
 
 .month_name {
 	font-family: var(--heading);
-	font-size: 16px;
+	font-size: 1.35em;
 	font-weight: 500;
-	padding: 2px 5px;
+	line-height: 1.3;
+	padding: 0 0.35em;
 }
 
 .month_name:hover {
 	color: var(--accent);
 }
 
-.counts h2 {
-	font-size: 17px;
-	margin: 20px 0 8px;
+/* six weeks in each, so the days of all months stand on the same lines */
+.year .small_month {
+	flex: 1 1 0;
+	font-size: 1em;
+	grid-template-rows: repeat(7, minmax(0, 1fr));
+	min-height: 0;
+	width: 100%;
 }
 
-.counts h3 {
-	font-size: 14px;
-}
-
-.country_counts {
-	display: grid;
-	gap: 14px;
-	grid-template-columns: repeat(2, 1fr);
-}
-
-.country_count b {
-	font-family: var(--heading);
-	font-size: 24px;
-	font-variant-numeric: lining-nums;
-	font-weight: 500;
-}
-
-.break {
-	border-top: 1px solid var(--line);
+.year .small_day,
+.year .small_weekday {
+	align-items: center;
 	display: flex;
-	justify-content: space-between;
-	padding: 6px 2px;
+	justify-content: center;
+	line-height: 1;
+}
+
+.counts {
+	display: flex;
+	flex-direction: column;
+	font-size: clamp(10px, min(1.9cqh, 1.25cqw), 19px);
+	gap: 2.4cqh;
+	min-height: 0;
+	min-width: 0;
+	overflow: hidden;
+}
+
+.counts h2 {
+	font-size: 1.35em;
+	line-height: 1.3;
+	margin-bottom: 0.3em;
+}
+
+.country_count,
+.break,
+.kind {
+	align-items: center;
+	border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+	display: flex;
+	gap: 0.6em;
+	padding: 0.35em 0.1em;
 	text-align: left;
 	width: 100%;
 }
 
+.country_count span {
+	color: color-mix(in oklab, var(--holiday, var(--ink)) var(--holiday-share), var(--ink));
+	flex: 1;
+	font-weight: 500;
+}
+
+.break {
+	flex-wrap: wrap;
+	gap: 0 0.6em;
+	justify-content: space-between;
+}
+
+.country_count:hover,
 .break:hover {
 	color: var(--accent);
 }
 
-.counts .group + .break {
-	margin-top: 8px;
+.break b {
+	color: color-mix(in oklab, var(--holiday, var(--ink)) var(--holiday-share), var(--ink));
 }
 
-.break span {
-	color: var(--quiet);
+.kind span {
+	flex: 0 0 7em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
-.kind {
-	align-items: center;
-	display: grid;
-	gap: 8px;
-	grid-template-columns: 100px 1fr 24px;
-	line-height: 26px;
+.kind_bar {
+	flex: 1;
 }
 
 .kind i {
 	border-radius: 0 4px 4px 0;
-	height: 12px;
+	display: block;
+	height: 0.8em;
 	min-width: 3px;
 }
 
-.kind b {
-	text-align: right;
+/* a high window: the counts under the months */
+@container (max-aspect-ratio: 1/1) {
+	.year_parts {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: minmax(0, 1fr) 24cqh;
+	}
+
+	.months {
+		font-size: clamp(9.5px, min(1.5cqh, 1.9cqw), 22px);
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-rows: repeat(4, minmax(0, 1fr));
+	}
+
+	.counts {
+		display: grid;
+		font-size: clamp(10px, min(1.4cqh, 1.7cqw), 19px);
+		gap: 3cqw;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
 }
