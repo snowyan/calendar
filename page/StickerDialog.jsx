@@ -12,20 +12,20 @@ import { native } from "./native.js"
 import { TimeChoice } from "./TimeChoice.jsx"
 import "./StickerDialog.css"
 
-// the alarm's own words, also ones written into the file by hand
+// an alarm the file holds and the list does not offer stands in it while it is the chosen one: written by hand, or "at time"
 function AlarmChoice({ label, value, onAlarm }) {
 	const isOwn = value !== "" && !ALARM_CHOICES.some(([words]) => words === value)
 	return (
 		<label title={label}>
 			<Icon name="bell" />
 			<select aria-label={label} value={value} onChange={(event) => onAlarm(event.target.value)}>
-				<option value="">{label}</option>
+				<option value="">None</option>
 				{ALARM_CHOICES.map(([words, shown]) => (
 					<option key={words} value={words}>
 						{shown}
 					</option>
 				))}
-				{isOwn ? <option>{value}</option> : null}
+				{isOwn ? <option value={value}>{value === "at time" ? "At the Time" : value}</option> : null}
 			</select>
 		</label>
 	)

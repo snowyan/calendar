@@ -1,4 +1,4 @@
-// format/alarms.js: a sticker's time, "14:30", its two alarms, "10 minutes" before it or "at time", and when each of them rings.
+// format/alarms.js: a sticker's time, "14:30", its two alarms, "10 minutes" before it, and when each of them rings.
 import { dayWords } from "./days.js"
 
 const MINUTE = 60000
@@ -7,7 +7,6 @@ const MINUTES_IN = { minute: 1, hour: 60, day: 1440 }
 export const LATE = 10 * MINUTE
 
 export const ALARM_CHOICES = [
-	["at time", "At the Time"],
 	["5 minutes", "5 Minutes Before"],
 	["10 minutes", "10 Minutes Before"],
 	["15 minutes", "15 Minutes Before"],
