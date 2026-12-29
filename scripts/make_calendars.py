@@ -27,7 +27,7 @@ COUNTRIES = {
 	"turkey": ("Turkey", "TR", "tr", None), "usa": ("USA", "US", "en_US", None),
 }
 STICKERS = [
-	("birthday", "lucide-cake", "orange"), ("trip", "lucide-plane", "blue"), ("doctor", "lucide-pill", "red"),
+	("birthday", "lucide-cake", "orange"), ("trip", "lucide-plane", "blue"), ("doctor", "lucide-stethoscope", "red"),
 	("school", "lucide-backpack", "green"), ("party", "lucide-party-popper", "pink"), ("task", "lucide-pin", "yellow"),
 ]
 FRONT = """---

@@ -37,7 +37,7 @@ export function Note({ calendar, card, change, isWhole, tabIndex, onOpen }) {
 			className={`note${card.isDone ? " done" : ""}`}
 			role="button"
 			tabIndex={tabIndex ?? -1}
-			title={`${titleOf(card)}\nClick to edit, drag to another day`}
+			title={`${card.time} ${titleOf(card)}`.trim() + "\nClick to edit, drag to another day"}
 			onPointerDown={(event) => dragSticker(event, onDay)}
 			onClick={(event) => {
 				event.stopPropagation()
@@ -70,7 +70,10 @@ export function Note({ calendar, card, change, isWhole, tabIndex, onOpen }) {
 					</>
 				)}
 			</button>
-			<span className="note_title">{titleOf(card)}</span>
+			<span className="note_title">
+				{card.time !== "" ? <span className="note_time">{card.time} </span> : null}
+				{titleOf(card)}
+			</span>
 			{isWhole && card.description !== "" ? <span className="note_words">{card.description}</span> : null}
 		</div>
 	)

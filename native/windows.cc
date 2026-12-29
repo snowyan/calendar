@@ -7,6 +7,8 @@
 #include <shellapi.h>
 #include <shlobj.h>
 #include <algorithm>
+#include <chrono>
+#include <map>
 
 int runCalendar(const std::vector<std::string> &arguments);
 
@@ -17,6 +19,11 @@ static const wchar_t *WINDOW_LOCK = L"Local\\com.knockdata.calendar.window";
 static const wchar_t *WIDGET_LOCK = L"Local\\com.knockdata.calendar.widget";
 static POINT heldAt;
 static RECT windowAt;
+static const UINT RING_EVERY = 5000;
+// an alarm missed by less than this still rings; as LATE in format/alarms.js
+static const long long LATE = 10 * 60 * 1000;
+static std::map<std::string, std::vector<Alarm>> alarmsByPath;
+static NOTIFYICONDATAW bell = {};
 
 static std::wstring wide(const std::string &text) {
 	int length = MultiByteToWideChar(CP_UTF8, 0, text.data(), (int)text.size(), nullptr, 0);
@@ -240,6 +247,58 @@ void holdWidgetPlace() {
 	CreateMutexW(nullptr, FALSE, WIDGET_LOCK);
 }
 
+// an empty file for each alarm that rang: making it is what one program alone can do, so the window and the widget do not
+// both ring, and neither rings again when started anew
+static bool claim(const std::string &key) {
+	std::wstring folder = wide(settingsFolder());
+	CreateDirectoryW(folder.c_str(), nullptr);
+	folder += L"\\rung";
+	CreateDirectoryW(folder.c_str(), nullptr);
+	std::wstring mark = folder + L"\\" + std::to_wstring(std::hash<std::string>{}(key));
+	HANDLE file = CreateFileW(mark.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr);
+	bool isOurs = file != INVALID_HANDLE_VALUE;
+	if (isOurs) {
+		CloseHandle(file);
+	}
+	return isOurs;
+}
+
+// a notification hangs on an icon beside the clock
+static void ring(const Alarm &alarm) {
+	bell.uFlags = NIF_ICON | NIF_TIP;
+	Shell_NotifyIconW(NIM_ADD, &bell);
+	bell.uFlags = NIF_INFO;
+	bell.dwInfoFlags = NIIF_USER;
+	lstrcpynW(bell.szInfoTitle, wide(alarm.title).c_str(), ARRAYSIZE(bell.szInfoTitle));
+	lstrcpynW(bell.szInfo, wide(alarm.words).c_str(), ARRAYSIZE(bell.szInfo));
+	Shell_NotifyIconW(NIM_MODIFY, &bell);
+}
+
+static void CALLBACK ringDue(HWND, UINT, UINT_PTR, DWORD) {
+	long long now = std::chrono::duration_cast<std::chrono::milliseconds>(
+		std::chrono::system_clock::now().time_since_epoch()).count();
+	for (const auto &[path, alarms] : alarmsByPath) {
+		for (const auto &alarm : alarms) {
+			if (alarm.at <= now && now - alarm.at < LATE && claim(path + "|" + alarm.id)) {
+				ring(alarm);
+			}
+		}
+	}
+}
+
+void setAlarms(void *window, const std::string &path, const std::vector<Alarm> &alarms) {
+	if (bell.cbSize == 0) {
+		bell.cbSize = sizeof(bell);
+		bell.hWnd = handleOf(window);
+		bell.uID = 1;
+		bell.hIcon = LoadIconW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(1));
+		lstrcpynW(bell.szTip, L"Calendar", ARRAYSIZE(bell.szTip));
+		SetTimer(nullptr, 0, RING_EVERY, ringDue);
+	}
+	alarmsByPath[path] = alarms;
+	ringDue(nullptr, 0, 0, 0);
+}
+
 std::string chooseCalendar(void *window) {
 	wchar_t path[MAX_PATH] = L"";
 	std::wstring folder = wide(calendarFolder());
@@ -283,5 +342,8 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 		arguments.push_back(narrow(values[each]));
 	}
 	LocalFree(values);
-	return runCalendar(arguments);
+	int answer = runCalendar(arguments);
+	// no icon is left behind beside the clock
+	Shell_NotifyIconW(NIM_DELETE, &bell);
+	return answer;
 }

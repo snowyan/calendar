@@ -129,6 +129,16 @@ pages:
 - `countries` gives each country in `holidays` its colour. Use colours that are told apart, the first `red`.
 - A card's `sticker` is a name from `stickers`. `done` is `yes` or empty. One card a day: a trip of five days is five cards, or one
   on the first day that says so in `description`.
+- A card may have a time and, with it, up to two alarms: further columns `time`, `alarm` and `second alarm` at the table's end.
+  `time` is `14:30`, on the 24-hour clock. An alarm is how long before it: `at time`, `5 minutes`, `10 minutes`, `30 minutes`,
+  `1 hour`, `1 day` (also any other number of `minutes`, `hours` or `days`). All three may be empty; leave the columns out when no
+  card has a time.
+
+  ```
+  | day        | sticker | title   | description | done | time  | alarm  | second alarm |
+  |------------|---------|---------|-------------|------|-------|--------|--------------|
+  | 2027-06-14 | doctor  | Dentist |             |      | 14:30 | 1 hour | 10 minutes   |
+  ```
 - No `|` inside a cell. A row is one line: a new line in a `description` is written `<br>`, a list's item `- milk` or `1. milk`, as
   `- milk<br>- bread`. A table may be empty, its two first lines stay.
 - Colours, a sticker's too: `white cream yellow orange pink red purple blue green grey black`, or `#rrggbb`.

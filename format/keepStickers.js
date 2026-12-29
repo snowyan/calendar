@@ -21,8 +21,8 @@ export function withStickersOf(text, present) {
 		for (const card of incoming.cards.filter((each) => present.cards.some((own) => isSame(own, each)))) {
 			kept = withoutCard(kept, card)
 		}
-		for (const { day, sticker, title, description, isDone } of present.cards) {
-			kept = withCardAdded(kept, { day, sticker, title, description, done: isDone ? "yes" : "" })
+		for (const { day, sticker, title, description, isDone, time, alarm, secondAlarm } of present.cards) {
+			kept = withCardAdded(kept, { day, sticker, title, description, done: isDone ? "yes" : "", time, alarm, secondAlarm })
 		}
 	} else {
 		// another year's days

@@ -1,9 +1,34 @@
 // page/native.js: what the page asks of the native window (native/main.cc binds each on window), and the same in a
 // browser, where the calendars lie in the browser's own storage: for "npm run dev", and for trying the app on the
 // web.
+import { LATE } from "../format/alarms.js"
+
 const KEPT = "calendar-file:"
 const PICTURE = "calendar-picture:"
 const SETTING = "calendar-setting:"
+const RUNG = "calendar-rung"
+const RING_EVERY = 5000
+// the alarms of each calendar opened in this tab
+const alarmsByPath = {}
+
+// an alarm that is due rings once, also after the page is loaded again
+function ringDue() {
+	const rung = JSON.parse(localStorage.getItem(RUNG) ?? "[]")
+	const now = Date.now()
+	for (const [path, alarms] of Object.entries(alarmsByPath)) {
+		for (const { at, id, title, words } of alarms) {
+			const key = `${path}|${id}`
+			const isDue = at <= now && now - at < LATE && !rung.includes(key)
+			if (isDue && window.Notification?.permission === "granted") {
+				new Notification(title, { body: words, tag: key })
+				rung.push(key)
+				localStorage.setItem(RUNG, JSON.stringify(rung.slice(-200)))
+			} else {
+				// not yet, long past, rung already, or not allowed
+			}
+		}
+	}
+}
 
 function regionOfBrowser() {
 	return new Intl.Locale(navigator.language).maximize().region ?? ""
@@ -43,6 +68,24 @@ const browser = {
 	readSetting: async (name) => localStorage.getItem(`${SETTING}${name}`) ?? "",
 	writeSetting: async (name, text) => localStorage.setItem(`${SETTING}${name}`, text),
 	chooseCalendar: async () => "",
+	// the app holds the alarms itself; in a browser they ring while this tab is open
+	setAlarms: async (path, alarms) => {
+		if (Object.keys(alarmsByPath).length === 0) {
+			setInterval(ringDue, RING_EVERY)
+		} else {
+			// looking already
+		}
+		alarmsByPath[path] = alarms
+		ringDue()
+	},
+	// a browser asks the person, and only on a press of theirs
+	askForAlarms: async () => {
+		if (!hasFolder && window.Notification?.permission === "default") {
+			await Notification.requestPermission()
+		} else {
+			// answered before, or the app, which asks by itself
+		}
+	},
 	openInSystem: async (address) => window.open(address, "_blank", "noopener"),
 	copyText: async (text) => navigator.clipboard.writeText(text),
 	setStartsWithSystem: async () => false,

@@ -10,7 +10,7 @@ const COUNTRY_COLOURS = ["red", "#3b78ad", "#4f8a52", "#b06a1c", "#7d5bb0", "#2b
 const STICKERS = [
 	{ sticker: "birthday", icon: "lucide-cake", colour: "orange" },
 	{ sticker: "trip", icon: "lucide-plane", colour: "blue" },
-	{ sticker: "doctor", icon: "lucide-pill", colour: "red" },
+	{ sticker: "doctor", icon: "lucide-stethoscope", colour: "red" },
 	{ sticker: "school", icon: "lucide-backpack", colour: "green" },
 	{ sticker: "party", icon: "lucide-party-popper", colour: "pink" },
 	{ sticker: "task", icon: "lucide-pin", colour: "yellow" },

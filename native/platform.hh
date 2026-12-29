@@ -4,6 +4,14 @@
 #include <string>
 #include <vector>
 
+// a sticker's alarm: when, in milliseconds since 1970, and what it says
+struct Alarm {
+	long long at;
+	std::string id;
+	std::string title;
+	std::string words;
+};
+
 struct Place {
 	int x;
 	int y;
@@ -43,6 +51,10 @@ void holdWidgetPlace();
 
 bool startsWithSystem();
 void setStartsWithSystem(bool on);
+
+// the alarms of one calendar, in place of those it had. On the Mac the system holds them and rings also when the app is closed;
+// Windows rings them while the app or its widget runs
+void setAlarms(void *window, const std::string &path, const std::vector<Alarm> &alarms);
 
 // a calendar's file the person picks, "" for none
 std::string chooseCalendar(void *window);

@@ -177,6 +177,18 @@ static void bindFiles(webview::webview &window) {
 	});
 }
 
+// [{ at, id, title, words }]
+static std::vector<Alarm> alarmsOf(const std::string &list) {
+	std::vector<Alarm> alarms;
+	std::string each = json_parse(list, "", 0);
+	for (int index = 1; !each.empty(); index += 1) {
+		alarms.push_back(Alarm{std::stoll(json_parse(each, "at", -1)), json_parse(each, "id", -1),
+			json_parse(each, "title", -1), json_parse(each, "words", -1)});
+		each = json_parse(list, "", index);
+	}
+	return alarms;
+}
+
 static void bindSystem(webview::webview &window, bool isWidget) {
 	void *handle = window.window().value();
 	window.bind("systemFacts", [isWidget](const std::string &) {
@@ -186,6 +198,11 @@ static void bindSystem(webview::webview &window, bool isWidget) {
 	});
 	window.bind("windowCommand", [handle](const std::string &given) {
 		windowCommand(handle, json_parse(given, "", 0));
+		return std::string("true");
+	});
+	// setAlarms(path, alarms)
+	window.bind("setAlarms", [handle](const std::string &given) {
+		setAlarms(handle, json_parse(given, "", 0), alarmsOf(json_parse(given, "", 1)));
 		return std::string("true");
 	});
 	window.bind("chooseCalendar", [handle](const std::string &) { return json_escape(chooseCalendar(handle)); });

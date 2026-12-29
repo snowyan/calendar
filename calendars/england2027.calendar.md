@@ -60,7 +60,7 @@ pages:
 |----------|---------------------|--------|
 | birthday | lucide-cake         | orange |
 | trip     | lucide-plane        | blue   |
-| doctor   | lucide-pill         | red    |
+| doctor   | lucide-stethoscope  | red    |
 | school   | lucide-backpack     | green  |
 | party    | lucide-party-popper | pink   |
 | task     | lucide-pin          | yellow |

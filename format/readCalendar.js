@@ -1,6 +1,7 @@
 // format/readCalendar.js: a calendar's file, <name>.calendar.md, as the page draws it. The whole format is in
 // skill/SKILL.md.
 import { load } from "js-yaml"
+import { timeOf } from "./alarms.js"
 import { colourOf } from "./colours.js"
 import { WEEKDAYS } from "./days.js"
 import { readPictures } from "./pictures.js"
@@ -52,6 +53,9 @@ function readFields(front, page) {
 	const sticker = page.shows ?? "sticker"
 	return {
 		day: page.day ?? "day",
+		time: "time",
+		alarm: "alarm",
+		secondAlarm: "second alarm",
 		sticker,
 		title: texts.includes("title") ? "title" : (texts[0] ?? "title"),
 		description: texts.includes("description") ? "description" : (texts[1] ?? "description"),
@@ -67,6 +71,9 @@ function readCard(row, fields) {
 	return {
 		row,
 		day: row[fields.day] ?? "",
+		time: timeOf(row[fields.time] ?? ""),
+		alarm: row[fields.alarm] ?? "",
+		secondAlarm: row[fields.secondAlarm] ?? "",
 		sticker: row[fields.sticker] ?? "",
 		title: row[fields.title] ?? "",
 		description: row[fields.description] ?? "",

@@ -1,6 +1,7 @@
 // native/mac.mm: the Mac's part of native/platform.hh.
 #include "native/platform.hh"
 #import <Cocoa/Cocoa.h>
+#import <UserNotifications/UserNotifications.h>
 #import <WebKit/WebKit.h>
 #import <objc/runtime.h>
 #include <fcntl.h>
@@ -288,6 +289,67 @@ void setStartsWithSystem(bool on) {
 	} else {
 		[NSFileManager.defaultManager removeItemAtPath:loginFile() error:nil];
 	}
+}
+
+// without this a notification stays unseen while the app is in front
+@interface Ringing : NSObject <UNUserNotificationCenterDelegate>
+@end
+
+@implementation Ringing
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification
+		withCompletionHandler:(void (^)(UNNotificationPresentationOptions))answer {
+	answer(UNNotificationPresentationOptionBanner | UNNotificationPresentationOptionSound);
+}
+@end
+
+static void addRequests(NSArray<UNNotificationRequest *> *requests) {
+	UNUserNotificationCenter *center = UNUserNotificationCenter.currentNotificationCenter;
+	if (requests.count > 0) {
+		// the system asks the person the first time there is an alarm
+		[center requestAuthorizationWithOptions:UNAuthorizationOptionAlert | UNAuthorizationOptionSound
+			completionHandler:^(BOOL allowed, NSError *) {
+				for (UNNotificationRequest *request in allowed ? requests : @[]) {
+					[center addNotificationRequest:request withCompletionHandler:nil];
+				}
+			}];
+	}
+}
+
+// a request's name is its calendar's path and the alarm's own id: the same one added again takes the old one's place
+void setAlarms(void *, const std::string &path, const std::vector<Alarm> &alarms) {
+	static Ringing *ringing = [[Ringing alloc] init];
+	UNUserNotificationCenter *center = UNUserNotificationCenter.currentNotificationCenter;
+	center.delegate = ringing;
+	NSString *own = [words(path) stringByAppendingString:@"|"];
+	NSMutableArray<UNNotificationRequest *> *requests = [NSMutableArray array];
+	NSMutableSet<NSString *> *names = [NSMutableSet set];
+	for (const auto &alarm : alarms) {
+		NSDate *at = [NSDate dateWithTimeIntervalSince1970:alarm.at / 1000.0];
+		// a past one has rung, or its time went by while nobody held it
+		if (at.timeIntervalSinceNow > 0) {
+			UNMutableNotificationContent *content = [[UNMutableNotificationContent alloc] init];
+			content.title = words(alarm.title);
+			content.body = words(alarm.words);
+			content.sound = UNNotificationSound.defaultSound;
+			NSCalendarUnit units = NSCalendarUnitYear | NSCalendarUnitMonth | NSCalendarUnitDay | NSCalendarUnitHour |
+				NSCalendarUnitMinute | NSCalendarUnitSecond;
+			UNCalendarNotificationTrigger *trigger = [UNCalendarNotificationTrigger
+				triggerWithDateMatchingComponents:[NSCalendar.currentCalendar components:units fromDate:at] repeats:NO];
+			NSString *name = [own stringByAppendingString:words(alarm.id)];
+			[names addObject:name];
+			[requests addObject:[UNNotificationRequest requestWithIdentifier:name content:content trigger:trigger]];
+		}
+	}
+	[center getPendingNotificationRequestsWithCompletionHandler:^(NSArray<UNNotificationRequest *> *pending) {
+		NSMutableArray<NSString *> *gone = [NSMutableArray array];
+		for (UNNotificationRequest *request in pending) {
+			if ([request.identifier hasPrefix:own] && ![names containsObject:request.identifier]) {
+				[gone addObject:request.identifier];
+			}
+		}
+		[center removePendingNotificationRequestsWithIdentifiers:gone];
+		addRequests(requests);
+	}];
 }
 
 std::string chooseCalendar(void *) {

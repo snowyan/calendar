@@ -1,6 +1,7 @@
 // page/useCalendar.js: an open calendar's file: its text, every change written back at once, another program's
 // change taken in.
 import { useEffect, useRef, useState } from "react"
+import { alarmsOf } from "../format/alarms.js"
 import { readCalendar } from "../format/readCalendar.js"
 import { readPart } from "../format/parts.js"
 import { monthPictures } from "./months.js"
@@ -130,6 +131,15 @@ export function useCalendar(path) {
 			// not read yet
 		}
 	}, [path, pictureNames])
+
+	const alarms = shown.calendar ? JSON.stringify(alarmsOf(shown.calendar, Date.now())) : undefined
+	useEffect(() => {
+		if (alarms !== undefined) {
+			native.setAlarms(path, JSON.parse(alarms))
+		} else {
+			// not read yet
+		}
+	}, [path, alarms])
 
 	const calendar = shown.calendar
 		? { ...shown.calendar, pictures: { ...beside, ...shown.calendar.pictures } }

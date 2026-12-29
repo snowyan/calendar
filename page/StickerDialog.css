@@ -1,4 +1,4 @@
-/* page/StickerDialog.css: the box is the sticker, all of it in its colour: the title, the note, its kind and its day */
+/* page/StickerDialog.css: the box is the sticker, all of it in its colour: the title, the note, its kind, time and day, its alarms */
 .dialog.sticker_dialog {
 	background: var(--given-paper);
 	border: 0;
@@ -62,6 +62,11 @@
 	width: 100%;
 }
 
+/* the alarms' row takes its room from the note, so the box keeps its size and the row under it its place */
+.sticker_dialog.timed textarea {
+	min-height: 52px;
+}
+
 .written.done input {
 	text-decoration: line-through 2px #a32a4acc;
 }
@@ -76,13 +81,33 @@
 	padding: 0 10px 8px;
 }
 
-.kind_and_day {
+.kind_and_day,
+.alarms {
+	column-gap: 8px;
 	display: flex;
 	flex: none;
 	justify-content: space-between;
 }
 
-.kind_and_day > * {
+/* the time stands by the day */
+.kind_and_day select {
+	margin-right: auto;
+}
+
+.kind_and_day input[type="text"] {
+	-webkit-user-select: text;
+	text-align: right;
+	user-select: text;
+	width: 4em;
+}
+
+.alarms label {
+	align-items: center;
+	display: flex;
+}
+
+.kind_and_day > *,
+.alarms select {
 	background: transparent;
 	border: 0;
 	color: inherit;
@@ -91,7 +116,8 @@
 }
 
 /* the list the system opens has a ground of its own */
-.kind_and_day option {
+.kind_and_day option,
+.alarms option {
 	background: #fffaf6;
 	color: #3a2c34;
 }

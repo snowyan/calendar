@@ -87,7 +87,7 @@ async function buildMac() {
 			"/usr/bin/clang++ -std=c++17 -Os -Wno-deprecated-literal-operator -fobjc-arc -arch arm64 -arch x86_64",
 			"-mmacosx-version-min=12.0 -I. -Inative",
 			"-x objective-c++ native/mac.mm -x c++ native/main.cc",
-			`-framework Cocoa -framework WebKit -Wl,-dead_strip -o ${program}`,
+			`-framework Cocoa -framework WebKit -framework UserNotifications -Wl,-dead_strip -o ${program}`,
 		].join(" "),
 	)
 	run(`strip -x ${program}`)
