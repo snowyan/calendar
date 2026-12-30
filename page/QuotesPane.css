@@ -5,6 +5,12 @@
 	justify-content: center;
 }
 
+/* one height for the buttons and the list of fonts: WebKit makes a list as high as the letters of the font picked */
+.quote_fonts .button {
+	box-sizing: border-box;
+	height: 30px;
+}
+
 .dialog .button.quote_select {
 	min-width: 0;
 	text-overflow: ellipsis;

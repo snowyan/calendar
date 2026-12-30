@@ -101,7 +101,7 @@ export function QuotesPane({ calendar, change }) {
 
 	return (
 		<>
-			<div className="group">
+			<div className="group quote_fonts">
 				{QUOTE_FONTS.map((name) => (
 					<button
 						key={name}
