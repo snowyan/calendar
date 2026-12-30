@@ -20,8 +20,8 @@ The year is 2027. Ask what is missing: whose holidays, what to put on which day.
   ```
 
   Pictures are `.jpg`, `.webp` or `.png`, wider than high, at least 1600 wide, each under 1 MB. Short videos are `.mp4` (h264, no
-  sound), 5 seconds, each under 2 MB; the app opens none over 30 MB. The app has its own thirteen pictures already
-  (`cover.webp`, `january.webp` to `december.webp`), so leave those out; give your own other names.
+  sound), 2 to 5 seconds, each under 2 MB; the app opens none over 30 MB. The app has its own thirteen pictures already, as a
+  still (`cover.webp`, `january.webp` to `december.webp`) and as a video (`june.mp4`), so leave those out; give your own other names.
 
 When this file came in a folder, `calendars/` beside it holds a calendar for each of 28 countries, `calendars/sweden2027.calendar.md`,
 with the holidays of 2027 and their names: take the rows from there and do not guess them. `calendars/pictures/` holds the app's
@@ -61,11 +61,12 @@ picture you made above: the character walks in from the left and comes to rest w
    here: the pictures are a whole calendar without videos. Say so, and give the words of step 3 for a tool that can.
 2. Make the month's place without the character first, the same picture with nobody in it: that is the first frame. The month's
    picture is the last one.
-3. 5 seconds at 24 pictures a second, in the picture's own size and shape. Two or three steps bring them in; in 7 seconds
-   the same steps look slow. The words:
+3. 2 to 3 seconds at 24 pictures a second, in the picture's own size and shape: two or three steps bring them in, and in a longer
+   video they glide or stand about. What they hold in the picture they hold from the first moment. If the tool takes a picture for a moment
+   in between, give it, a third of a second in, the character of the still set one whole stride back. The words:
 
    > The empty place in the first frame. *The character, as in step 2 above* walks in from beyond the left edge at an easy pace, seen from
-   > the side, facing right: each foot is set down and stays on the ground while the other passes it, the arms swing a little, hair
+   > the side, facing right: each foot is set down and stays on the ground while the other passes it, the arms swing a little, *what they hold* is in their hand from the start, hair
    > and clothes move with the steps. In the last second they slow down and come to rest exactly as in the last frame. The camera
    > stands still, the background stands still, the light does not change. One person only, no words, no cut, no zoom.
 
@@ -216,7 +217,8 @@ More lines under `parts:`, one a part:
 
 - `photo cover`: the cover, the page before January, all picture with the year on it.
 - `photo 2027-06`: the background of June. `picture` is a picture or a short video in the folder `pictures` beside the calendar, or `none`. The app puts its
-  own there, `cover.webp` and `january.webp` to `december.webp`: a woman out for a walk in that season. A video plays once when its month opens and
+  own there, `cover.mp4` and `january.mp4` to `december.mp4`: a woman walks into that season. The same name with `.webp` and `still yes` after
+  it is her picture alone. A video plays once when its month opens and
   stays on its last frame. `place` is the side where the
   picture is seen alone (`top bottom left right`), `area` how much of the page that is, in per cent, `transparency` how much of it shows through
   the calendar itself and `buttons` how much through the bar's buttons, each 0 to 100: 100 shows all of the picture, which is how it is
