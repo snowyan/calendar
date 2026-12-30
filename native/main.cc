@@ -283,6 +283,24 @@ static void bindWidget(webview::webview &window) {
 	});
 }
 
+#ifdef _WIN32
+// Windows' web view refuses a page of more than 2 MB in base64, 1.5 MB as it is, and stays white without a word: it is
+// given this small one, which asks for the whole page and puts it in its own place
+static const char *FIRST_PAGE = "<!doctype html><script>readPage().then((page) => {"
+	"document.open(); document.write(page); document.close() })</script>";
+
+static void showPage(webview::webview &window) {
+	window.bind("readPage", [](const std::string &) {
+		return json_escape(std::string((const char *)PAGE, sizeof(PAGE)));
+	});
+	window.set_html(FIRST_PAGE);
+}
+#else
+static void showPage(webview::webview &window) {
+	window.set_html(std::string((const char *)PAGE, sizeof(PAGE)));
+}
+#endif
+
 int runCalendar(const std::vector<std::string> &arguments) {
 	bool isWidget = std::find(arguments.begin(), arguments.end(), "--widget") != arguments.end();
 	if (isWidget ? isWidgetRunning() : showRunningWindow()) {
@@ -302,7 +320,7 @@ int runCalendar(const std::vector<std::string> &arguments) {
 		}
 		bindFiles(window);
 		bindSystem(window, isWidget);
-		window.set_html(std::string((const char *)PAGE, sizeof(PAGE)));
+		showPage(window);
 		window.run();
 	}
 	return 0;
