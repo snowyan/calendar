@@ -95,19 +95,19 @@ pages:
     shows: sticker
     year: 2027
     parts:
-      photo cover: picture pictures/cover.webp, buttons 100
-      photo 2027-01: picture pictures/january.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-02: picture pictures/february.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-03: picture pictures/march.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-04: picture pictures/april.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-05: picture pictures/may.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-06: picture pictures/june.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-07: picture pictures/july.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-08: picture pictures/august.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-09: picture pictures/september.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-10: picture pictures/october.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-11: picture pictures/november.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-12: picture pictures/december.webp, place left, area 33, transparency 100, buttons 100
+      photo cover: picture pictures/cover.mp4, buttons 100
+      photo 2027-01: picture pictures/january.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-02: picture pictures/february.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-03: picture pictures/march.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-04: picture pictures/april.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-05: picture pictures/may.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-06: picture pictures/june.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-07: picture pictures/july.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-08: picture pictures/august.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-09: picture pictures/september.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-10: picture pictures/october.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-11: picture pictures/november.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-12: picture pictures/december.mp4, place left, area 33, transparency 100, buttons 100
 ---
 
 # Family 2027
@@ -221,7 +221,7 @@ More lines under `parts:`, one a part:
 - `photo cover`: the cover, the page before January, all picture with the year on it.
 - `photo 2027-06`: the background of June. `picture` is a picture or a short video in the folder `pictures` beside the calendar, or `none`. The app puts its
   own there, `cover.mp4` and `january.mp4` to `december.mp4`: a woman walks into that season. The same name with `.webp`
-  is her picture alone. A video plays once when its month opens and
+  and `still yes` is her picture alone (`picture pictures/june.webp, still yes`). A video plays once when its month opens and
   stays on its last frame. `place` is the side where the
   picture is seen alone (`top bottom left right`), `area` how much of the page that is, in per cent, `transparency` how much of it shows through
   the calendar itself and `buttons` how much through the bar's buttons, each 0 to 100: 100 shows all of the picture, which is how it is

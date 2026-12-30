@@ -4,7 +4,9 @@
 //   photo 2027-06: picture pictures/june.mp4, place left, area 33, transparency 100, buttons 100
 //
 // A picture may be a short video, .mp4: it plays once and stays on its last frame. They lie in the folder
-// "pictures" beside the calendars; the app puts its own there. Each of its videos has a still too: a line that names june.webp shows that.
+// "pictures" beside the calendars; the app puts its own there. Each of its videos has a still too, june.webp:
+// a line shows it when it says so, "picture pictures/june.webp, still yes". One that names june.webp alone is of a version that had no
+// videos, or of an assistant, and plays the video.
 import { monthName } from "./days.js"
 import { writtenPart } from "./parts.js"
 
@@ -25,9 +27,20 @@ export function monthPictureFile(page, isStill = false) {
 	return `pictures/${word}.${VIDEOS.includes(word) && !isStill ? "mp4" : "webp"}`
 }
 
-// what a photo's line says to show this very file; "still" is a word of older files
+// "pictures/june.webp" → "pictures/june.mp4", the app's own video of that still; "" for any other file
+function videoOfStill(picture) {
+	const word = /^pictures\/(\w+)\.webp$/.exec(picture ?? "")?.[1]
+	return VIDEOS.includes(word) ? `pictures/${word}.mp4` : ""
+}
+
+// what a photo's line says to show this very file
 export function pictureValues(picture) {
-	return { picture, still: "" }
+	return { picture, still: videoOfStill(picture) !== "" ? "yes" : "" }
+}
+
+// the file a photo's line shows
+export function shownPicture({ picture, still }) {
+	return still === "yes" ? picture : videoOfStill(picture) || picture
 }
 
 // how much of the picture shows through the calendar and through the bar's buttons, in per cent: all of it, unless the file says less
