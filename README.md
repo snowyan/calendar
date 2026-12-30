@@ -5,7 +5,7 @@ A Digital Calendar for the Mac and Windows.
 - **Get it**: the [releases](https://github.com/snowyan/calendar/releases/latest), or the [landing page](https://snowyan.github.io/calendar/)
 - **Your files**: the folder `Calendar` in your home folder, `<name>.calendar.md` and the folder `pictures`. Change one in any editor and the app follows
 - **A ready one**: [calendars/](calendars/), 28 countries; paste a file's link into the app under Settings, Calendars
-- **Backgrounds**: a line a month in the file, `photo 2027-06: picture pictures/june.webp, place left, area 33, transparency 100, buttons 100`. Put your own photo or a short video in `pictures` and
+- **Backgrounds**: a line a month in the file, `photo 2027-06: picture pictures/june.mp4, place left, area 33, transparency 100, buttons 100`. Put your own photo or a short video in `pictures` and
   name it there; a video plays once when its month opens and stays on its last frame, or open Settings (the gear) in the app. `transparency` and `buttons` say how much of it shows through the days and the buttons
 - **Quotes**: a row each for the cover and the months in the table `quotes`, none without a row. Drag one to move it; the words and the font are under
   Settings, Quotes
@@ -39,7 +39,7 @@ This is my experience with vibe coding — a mix of excitement, curiosity, frust
 ```sh
 npm install
 npm run build          # build/Calendar.app on a Mac; with zig also the Windows programs, build/windows-x64 and -arm64
-npm run pack           # dist/: the .dmg; on Windows (its SDK) Calendar-windows-x64.msix and -arm64.msix
+npm run pack           # dist/: the .dmg; on Windows (its SDK) Calendar-windows.msixbundle, for both kinds of computer, and an .msix each
 npm run dev            # the page alone, in the browser
 ```
 

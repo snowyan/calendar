@@ -1,13 +1,15 @@
 // scripts/pack.js: build/Calendar.app into dist/Calendar-mac.dmg, signed with CODESIGN_IDENTITY and notarized with
 // APPLE_API_KEY when they are there (the release workflow sets them), and build/windows-<cpu> into
-// dist/Calendar-windows-<cpu>.msix for the publisher MSIX_PUBLISHER, not signed here. After npm run build.
+// dist/Calendar-windows-<cpu>.msix for the publisher MSIX_PUBLISHER, not signed here, and the two together into
+// dist/Calendar-windows.msixbundle, of which Windows takes the one for its computer. After npm run build.
 import { execSync } from "node:child_process"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { windowsManifest } from "./facts.js"
+import { WINDOWS_VERSION, windowsManifest } from "./facts.js"
 
-// makeappx is in the Windows SDK; makemsix, Microsoft's open one, packs the same on a Mac or on Linux
+// makeappx is in the Windows SDK; makemsix, Microsoft's open one, packs the same on a Mac or on Linux, but puts no two
+// together
 const KITS = "C:/Program Files (x86)/Windows Kits/10/bin"
 const MAKEMSIX = process.env.MAKEMSIX ?? path.join(os.homedir(), "toolchains/msix-packaging/bin/makemsix")
 // the subject Windows takes for a package without a signature (Add-AppxPackage -AllowUnsigned)
@@ -57,6 +59,17 @@ function packWindows(name, packer) {
 	run(packer.replace("FOLDER", folder).replace("PACKAGE", `dist/Calendar-${name}.msix`))
 }
 
+// one file for both kinds of computer
+function bundleWindows(packer) {
+	const folder = "build/bundle"
+	fs.rmSync(folder, { recursive: true, force: true })
+	fs.mkdirSync(folder, { recursive: true })
+	for (const name of fs.readdirSync("dist").filter((each) => each.endsWith(".msix"))) {
+		fs.copyFileSync(`dist/${name}`, `${folder}/${name}`)
+	}
+	run(packer.replace(" pack ", ` bundle /bv ${WINDOWS_VERSION} `).replace("FOLDER", folder).replace("PACKAGE", "dist/Calendar-windows.msixbundle"))
+}
+
 fs.rmSync("dist", { recursive: true, force: true })
 fs.mkdirSync("dist", { recursive: true })
 if (fs.existsSync("build/Calendar.app") && process.platform === "darwin") {
@@ -71,6 +84,11 @@ for (const name of fs.readdirSync("build").filter((each) => /^windows-(x64|arm64
 	} else {
 		console.log(`  no makeappx and no makemsix here: ${name} is not packed`)
 	}
+}
+if (process.platform === "win32") {
+	bundleWindows(packer)
+} else {
+	console.log("  no makeappx here: no Calendar-windows.msixbundle")
 }
 if (fs.existsSync("build/calendar-skill.zip")) {
 	fs.copyFileSync("build/calendar-skill.zip", "dist/calendar-skill.zip")

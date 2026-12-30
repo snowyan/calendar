@@ -62,6 +62,9 @@ END
 `
 }
 
+// Windows counts in four numbers
+export const WINDOWS_VERSION = `${VERSION}.0`
+
 export function windowsManifest(architecture, publisher) {
 	const values = {
 		VERSION,
