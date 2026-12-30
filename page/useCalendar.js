@@ -40,8 +40,8 @@ async function lettersBeside(path, name) {
 	const file = pathBeside(path, name)
 	let letters = await native.readPicture(file)
 	if (letters === "" && monthPictures[name] !== undefined) {
-		letters = VIDEO_FILE.test(name) ? await native.readOwnPicture(name) : monthPictures[name].split(",")[1]
-		if (hasFolder && letters !== "") {
+		letters = monthPictures[name].split(",")[1]
+		if (hasFolder) {
 			await native.writePicture(file, letters)
 		} else {
 			// a browser has no folder

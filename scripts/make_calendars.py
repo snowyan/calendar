@@ -53,14 +53,9 @@ MONTHS = ["january", "february", "march", "april", "may", "june", "july", "augus
 FOLDER = Path(__file__).resolve().parent.parent / "calendars"
 
 
-# "june" → "june.mp4", or "june.webp" when it has no video
-def picture(word):
-	return f"{word}.mp4" if (FOLDER / "pictures" / f"{word}.mp4").exists() else f"{word}.webp"
-
-
 # the same lines as format/monthPictures.js
-PHOTOS = f"      photo cover: picture pictures/{picture('cover')}, buttons 100\n" + "\n".join(
-	f"      photo {YEAR}-{number:02}: picture pictures/{picture(month)}, place left, area 33, transparency 100, buttons 100" for number, month in enumerate(MONTHS, 1)
+PHOTOS = "      photo cover: picture pictures/cover.webp, buttons 100\n" + "\n".join(
+	f"      photo {YEAR}-{number:02}: picture pictures/{month}.webp, place left, area 33, transparency 100, buttons 100" for number, month in enumerate(MONTHS, 1)
 )
 QUOTES = [
 	(row["month"] if row["month"] == "cover" else f"{YEAR}-{row['month']}", row["quote"].replace("\n", "<br>"), row["author"])

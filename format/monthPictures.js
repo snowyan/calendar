@@ -1,11 +1,10 @@
 // format/monthPictures.js: the picture of each month, a line each in the file, so one sees them there and changes them:
 //
-//   photo cover: picture pictures/cover.mp4, buttons 100
-//   photo 2027-06: picture pictures/june.mp4, place left, area 33, transparency 100, buttons 100
+//   photo cover: picture pictures/cover.webp, buttons 100
+//   photo 2027-06: picture pictures/june.webp, place left, area 33, transparency 100, buttons 100
 //
-// A picture may be a short video, .mp4: it plays once and stays on its last frame. They lie in the folder
-// "pictures" beside the calendars; the app puts its own there. A line of an older file that names june.webp plays june.mp4 too, unless
-// it says "still yes".
+// The app puts its own into the folder "pictures" beside the calendars. A line of another version's file that names june.mp4, the app's
+// own video, shows june.webp. A picture of one's own may still be a short video: it plays once and stays on its last frame.
 import { monthName } from "./days.js"
 import { writtenPart } from "./parts.js"
 
@@ -17,24 +16,23 @@ export function pageName(page) {
 	return page === COVER ? "Cover" : monthName(page)
 }
 
-// the pages the app has a video for (calendars/pictures/*.mp4); the others have their still alone
-export const VIDEOS = ["cover", "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
+// the names of the app's own pictures
+const OWN = [COVER, "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
 
-// "2027-06" → "pictures/june.mp4", or "pictures/june.webp" when there is no video or the still is asked for
-export function monthPictureFile(page, isStill = false) {
-	const word = pageName(page).toLowerCase()
-	return `pictures/${word}.${VIDEOS.includes(word) && !isStill ? "mp4" : "webp"}`
+// "2027-06" → "pictures/june.webp"
+export function monthPictureFile(page) {
+	return `pictures/${pageName(page).toLowerCase()}.webp`
 }
 
-// the picture a photo's line shows: the app's own still is its video, unless the line says "still yes"
-export function shownPicture({ picture, still }) {
-	const word = /^pictures\/(\w+)\.webp$/.exec(picture ?? "")?.[1]
-	return VIDEOS.includes(word) && still !== "yes" ? `pictures/${word}.mp4` : picture
+// the picture a photo's line shows: for one of the app's own videos its still
+export function shownPicture({ picture }) {
+	const word = /^pictures\/(\w+)\.mp4$/.exec(picture ?? "")?.[1]
+	return OWN.includes(word) ? `pictures/${word}.webp` : picture
 }
 
-// what a photo's line says to show this very file
+// what a photo's line says to show this very file; "still" is a word of older files
 export function pictureValues(picture) {
-	return { picture, still: shownPicture({ picture }) === picture ? "" : "yes" }
+	return { picture, still: "" }
 }
 
 // how much of the picture shows through the calendar and through the bar's buttons, in per cent: all of it, unless the file says less

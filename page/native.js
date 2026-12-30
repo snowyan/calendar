@@ -2,7 +2,6 @@
 // browser, where the calendars lie in the browser's own storage: for "npm run dev", and for trying the app on the
 // web.
 import { LATE } from "../format/alarms.js"
-import { lettersOf } from "./letters.js"
 
 const KEPT = "calendar-file:"
 const PICTURE = "calendar-picture:"
@@ -35,18 +34,6 @@ function regionOfBrowser() {
 	return new Intl.Locale(navigator.language).maximize().region ?? ""
 }
 
-// a video that comes with the app lies beside the page; the page alone, opened from a disk, has none
-async function ownPicture(name) {
-	let letters = ""
-	try {
-		const response = await fetch(`${OWN_PICTURES}${name}`)
-		letters = response.ok ? lettersOf(new Uint8Array(await response.arrayBuffer())) : ""
-	} catch (error) {
-		console.warn(error)
-	}
-	return letters
-}
-
 function keptFile(path) {
 	return JSON.parse(localStorage.getItem(`${KEPT}${path}`) ?? '{"text":"","stamp":""}')
 }
@@ -74,7 +61,6 @@ const browser = {
 		return stamp
 	},
 	readPicture: async (path) => localStorage.getItem(`${PICTURE}${path}`) ?? "",
-	readOwnPicture: ownPicture,
 	writePicture: async (path, bytes) => {
 		localStorage.setItem(`${PICTURE}${path}`, bytes)
 		return true

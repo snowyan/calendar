@@ -3,7 +3,7 @@
 // "pictures" beside the calendar.
 import { useRef, useState } from "react"
 import { clearMiddle } from "../format/crop.js"
-import { COVER, monthPictureFile, monthsOf, pageName, pictureValues, VIDEOS } from "../format/monthPictures.js"
+import { COVER, monthPictureFile, monthsOf, pageName, pictureValues, shownPicture } from "../format/monthPictures.js"
 import { withPart } from "../format/parts.js"
 import { pictureWord, withoutUnusedPictures } from "../format/pictures.js"
 import { CropDialog } from "./CropDialog.jsx"
@@ -45,12 +45,12 @@ function photoLabel(name) {
 	return name.replace(/^.*\/|\.[^.]*$/g, "")
 }
 
-// a path in the folder "pictures" that holds no picture yet
+// a path in the folder "pictures" that holds no picture yet, and is not the name of one of the app's own videos
 async function freePicture(path, word, kind) {
 	const names = [word, ...Array.from({ length: 100 }, (none, index) => `${word}_${index + 2}`)]
 	let free = ""
 	for (const name of names.map((each) => `pictures/${each}.${kind}`)) {
-		if (free === "" && (await native.readPicture(pathBeside(path, name))) === "") {
+		if (free === "" && shownPicture({ picture: name }) === name && (await native.readPicture(pathBeside(path, name))) === "") {
 			free = name
 		} else {
 			// taken, or found already
@@ -79,10 +79,7 @@ function tileStyle(photo, page) {
 // own: the photos of one's own the months have, { "pictures/lake.jpg": its style }
 function PictureChoice({ year, page, picture, own, onChoose, onPicture }) {
 	const pages = [COVER, ...monthsOf(year)]
-	const isStill = pages.some((each) => monthPictureFile(each, true) === picture && monthPictureFile(each) !== picture)
-	const shown = pages.map((each) => ({ each, file: monthPictureFile(each, isStill) }))
-	const chosen = shown.find(({ file }) => file === picture)
-	const hasVideo = chosen !== undefined && monthPictureFile(chosen.each) !== monthPictureFile(chosen.each, true)
+	const shown = pages.map((each) => ({ each, file: monthPictureFile(each) }))
 	return (
 		<div className="picture_choice">
 			<div className="month_pictures">
@@ -113,17 +110,6 @@ function PictureChoice({ year, page, picture, own, onChoose, onPicture }) {
 				<button className="button" onClick={onChoose}>
 					<Icon name="image-plus" /> Photo or Video…
 				</button>
-				{VIDEOS.length > 0 ? (
-					<button
-						className="button"
-						aria-pressed={hasVideo && !isStill}
-						disabled={!hasVideo}
-						title="She walks in when the page opens, then stands still"
-						onClick={() => onPicture(monthPictureFile(chosen.each, !isStill))}
-					>
-						<Icon name="clapperboard" /> Video
-					</button>
-				) : null}
 				<button
 					className="button"
 					aria-pressed={picture === monthPictureFile(page)}

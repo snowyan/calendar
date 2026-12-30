@@ -11,7 +11,6 @@ import fs from "node:fs"
 import path from "node:path"
 import { promisify } from "node:util"
 import { buildSite } from "./buildSite.js"
-import { copyVideos } from "./copyVideos.js"
 import { packSkill } from "./packSkill.js"
 import { macInfo, windowsResources } from "./facts.js"
 
@@ -83,7 +82,6 @@ async function buildMac() {
 	fs.mkdirSync(`${app}/Contents/Resources`, { recursive: true })
 	fs.writeFileSync(`${app}/Contents/Info.plist`, macInfo())
 	fs.copyFileSync("icon/icon.icns", `${app}/Contents/Resources/icon.icns`)
-	copyVideos(`${app}/Contents/Resources/pictures`)
 	const program = `${app}/Contents/MacOS/Calendar`
 	await compile(
 		[
@@ -105,7 +103,6 @@ async function buildWindows() {
 			const folder = `build/windows-${name}`
 			fs.rmSync(folder, { recursive: true, force: true })
 			fs.mkdirSync(folder, { recursive: true })
-			copyVideos(`${folder}/pictures`)
 			const program = `${folder}/Calendar.exe`
 			const widget = `${folder}/CalendarWidget.exe`
 			const compiler = `zig c++ -target ${target} -std=c++17 -Os -s -w -I. -Inative -Inative/webview`
