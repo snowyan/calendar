@@ -1,6 +1,6 @@
 {
 	"name": "calendar",
-	"version": "0.1.4",
+	"version": "1.0.0",
 	"description": "A local calendar kept in one Markdown file a year, with holidays, a photo and a widget",
 	"license": "MIT",
 	"private": true,
