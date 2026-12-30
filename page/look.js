@@ -1,6 +1,6 @@
 // page/look.js: how a day of an open calendar is drawn: its holidays, its cards, the photo of its month.
 import { weekdayOf } from "../format/days.js"
-import { BUTTONS, monthPhoto, TRANSPARENCY } from "../format/monthPictures.js"
+import { BUTTONS, monthPhoto, shownPicture, TRANSPARENCY } from "../format/monthPictures.js"
 import { colourOf, INK, inkGlow, inkOn, paperOf } from "../format/colours.js"
 import { readPart, styleOf, valuesOn } from "../format/parts.js"
 import { withoutRepeats } from "../format/holidayNames.js"
@@ -94,7 +94,8 @@ export function dayStyle(calendar, name, options) {
 export function photoFor(calendar, day) {
 	const month = day.slice(0, 7)
 	const written = { ...readPart(calendar.parts.photo), ...readPart(calendar.parts[`photo ${month}`]) }
-	const values = written.picture ? written : { ...monthPhoto(month), ...written }
+	const line = written.picture ? written : { ...monthPhoto(month), ...written }
+	const values = { ...line, picture: shownPicture(line) }
 	const isNone = values.picture === "none"
 	const picture = calendar.pictures[values.picture] ?? monthPictures[values.picture] ?? monthPictureOf(day)
 	return {

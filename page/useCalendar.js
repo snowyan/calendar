@@ -5,6 +5,7 @@ import { alarmsOf } from "../format/alarms.js"
 import { readCalendar } from "../format/readCalendar.js"
 import { readPart } from "../format/parts.js"
 import { bytesOf } from "./letters.js"
+import { shownPicture } from "../format/monthPictures.js"
 import { monthPictures } from "./months.js"
 import { hasFolder, native } from "./native.js"
 import { lastFrame, VIDEO_FILE, videoAddress } from "./video.js"
@@ -25,7 +26,7 @@ export function pathBeside(path, name) {
 
 function namedPictures(calendar) {
 	const names = [
-		...Object.values(calendar.parts).map((line) => readPart(line).picture),
+		...Object.values(calendar.parts).map((line) => shownPicture(readPart(line))),
 		...calendar.stickers.map((sticker) => sticker.icon),
 	]
 	return [...new Set(names)].filter(

@@ -3,7 +3,7 @@
 // "pictures" beside the calendar.
 import { useRef, useState } from "react"
 import { clearMiddle } from "../format/crop.js"
-import { COVER, monthPictureFile, monthsOf, pageName } from "../format/monthPictures.js"
+import { COVER, monthPictureFile, monthsOf, pageName, pictureValues, VIDEOS } from "../format/monthPictures.js"
 import { withPart } from "../format/parts.js"
 import { pictureWord, withoutUnusedPictures } from "../format/pictures.js"
 import { CropDialog } from "./CropDialog.jsx"
@@ -78,9 +78,11 @@ function tileStyle(photo, page) {
 // what a month's picture may be: one's own photo, one of the app's, its default, none. picture: the one chosen now
 // own: the photos of one's own the months have, { "pictures/lake.jpg": its style }
 function PictureChoice({ year, page, picture, own, onChoose, onPicture }) {
-	const isVideo = picture.endsWith(".mp4") && monthPictures[picture] !== undefined
-	const shown = [COVER, ...monthsOf(year)].map((each) => ({ each, file: monthPictureFile(each, isVideo ? "mp4" : "webp") }))
+	const pages = [COVER, ...monthsOf(year)]
+	const isStill = pages.some((each) => monthPictureFile(each, true) === picture && monthPictureFile(each) !== picture)
+	const shown = pages.map((each) => ({ each, file: monthPictureFile(each, isStill) }))
 	const chosen = shown.find(({ file }) => file === picture)
+	const hasVideo = chosen !== undefined && monthPictureFile(chosen.each) !== monthPictureFile(chosen.each, true)
 	return (
 		<div className="picture_choice">
 			<div className="month_pictures">
@@ -111,13 +113,13 @@ function PictureChoice({ year, page, picture, own, onChoose, onPicture }) {
 				<button className="button" onClick={onChoose}>
 					<Icon name="image-plus" /> Photo or Video…
 				</button>
-				{HAS_VIDEOS ? (
+				{VIDEOS.length > 0 ? (
 					<button
 						className="button"
-						aria-pressed={isVideo}
-						disabled={chosen === undefined}
+						aria-pressed={hasVideo && !isStill}
+						disabled={!hasVideo}
 						title="She walks in when the page opens, then stands still"
-						onClick={() => onPicture(monthPictureFile(chosen.each, isVideo ? "webp" : "mp4"))}
+						onClick={() => onPicture(monthPictureFile(chosen.each, !isStill))}
 					>
 						<Icon name="clapperboard" /> Video
 					</button>
@@ -166,7 +168,7 @@ export function PhotoPane({ path, calendar, change, day }) {
 	function setAllDefault() {
 		change((text) => {
 			const lines = [COVER, ...everyMonth].reduce((before, page) => {
-				return withPart(before, `photo ${page}`, { ...photoFor(calendar, page).values, picture: monthPictureFile(page) })
+				return withPart(before, `photo ${page}`, { ...photoFor(calendar, page).values, ...pictureValues(monthPictureFile(page)) })
 			}, text)
 			return withoutUnusedPictures(lines)
 		})
@@ -207,7 +209,7 @@ export function PhotoPane({ path, calendar, change, day }) {
 	async function keep(name, kind, letters) {
 		const picture = await freePicture(path, pictureWord(name), kind)
 		if (await native.writePicture(pathBeside(path, picture), letters)) {
-			set({ picture }, [wanted.current])
+			set(pictureValues(picture), [wanted.current])
 		} else {
 			setProblem("This file could not be saved in the folder pictures.")
 		}
@@ -244,7 +246,7 @@ export function PhotoPane({ path, calendar, change, day }) {
 					close()
 				}}
 				onPicture={(picture) => {
-					set({ picture }, [page])
+					set(pictureValues(picture), [page])
 					close()
 				}}
 			/>
