@@ -3,6 +3,7 @@
 import fs from "node:fs"
 import { REPOSITORY, VERSION } from "./facts.js"
 import { packSkill } from "./packSkill.js"
+import { copyVideos } from "./copyVideos.js"
 
 function escaped(text) {
 	return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
@@ -29,5 +30,6 @@ export function buildSite() {
 	fs.copyFileSync("icon/icon.png", "build/site/icon.png")
 	fs.mkdirSync("build/site/app", { recursive: true })
 	fs.copyFileSync("build/calendar.html", "build/site/app/index.html")
+	copyVideos("build/site/app/pictures")
 	console.log("✓ build/site/index.html")
 }

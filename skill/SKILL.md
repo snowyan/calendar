@@ -20,8 +20,8 @@ The year is 2027. Ask what is missing: whose holidays, what to put on which day.
   ```
 
   Pictures are `.jpg`, `.webp` or `.png`, wider than high, at least 1600 wide, each under 1 MB. Short videos are `.mp4` (h264, no
-  sound), 2 to 5 seconds, each under 2 MB; the app opens none over 30 MB. The app has its own thirteen pictures already,
-  `cover.webp` and `january.webp` to `december.webp`, so leave those out; give your own other names, videos too: `june.mp4` shows `june.webp`.
+  sound), 2 to 5 seconds, each under 2 MB; the app opens none over 30 MB. The app has its own thirteen pictures already, as a
+  still (`cover.webp`, `january.webp` to `december.webp`) and as a video (`june.mp4`), so leave those out; give your own other names.
 
 When this file came in a folder, `calendars/` beside it holds a calendar for each of 28 countries, `calendars/sweden2027.calendar.md`,
 with the holidays of 2027 and their names: take the rows from there and do not guess them. `calendars/pictures/` holds the app's
@@ -217,7 +217,8 @@ More lines under `parts:`, one a part:
 
 - `photo cover`: the cover, the page before January, all picture with the year on it.
 - `photo 2027-06`: the background of June. `picture` is a picture or a short video in the folder `pictures` beside the calendar, or `none`. The app puts its
-  own there, `cover.webp` and `january.webp` to `december.webp`: a woman out for a walk in that season. A video of the person's own plays once when its month opens and
+  own there, `cover.mp4` and `january.mp4` to `december.mp4`: a woman walks into that season. The same name with `.webp`
+  is her picture alone. A video plays once when its month opens and
   stays on its last frame. `place` is the side where the
   picture is seen alone (`top bottom left right`), `area` how much of the page that is, in per cent, `transparency` how much of it shows through
   the calendar itself and `buttons` how much through the bar's buttons, each 0 to 100: 100 shows all of the picture, which is how it is

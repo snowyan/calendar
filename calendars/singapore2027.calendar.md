@@ -13,19 +13,19 @@ pages:
     shows: sticker
     year: 2027
     parts:
-      photo cover: picture pictures/cover.webp, buttons 100
-      photo 2027-01: picture pictures/january.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-02: picture pictures/february.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-03: picture pictures/march.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-04: picture pictures/april.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-05: picture pictures/may.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-06: picture pictures/june.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-07: picture pictures/july.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-08: picture pictures/august.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-09: picture pictures/september.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-10: picture pictures/october.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-11: picture pictures/november.webp, place left, area 33, transparency 100, buttons 100
-      photo 2027-12: picture pictures/december.webp, place left, area 33, transparency 100, buttons 100
+      photo cover: picture pictures/cover.mp4, buttons 100
+      photo 2027-01: picture pictures/january.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-02: picture pictures/february.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-03: picture pictures/march.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-04: picture pictures/april.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-05: picture pictures/may.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-06: picture pictures/june.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-07: picture pictures/july.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-08: picture pictures/august.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-09: picture pictures/september.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-10: picture pictures/october.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-11: picture pictures/november.mp4, place left, area 33, transparency 100, buttons 100
+      photo 2027-12: picture pictures/december.mp4, place left, area 33, transparency 100, buttons 100
 ---
 
 # Singapore 2027

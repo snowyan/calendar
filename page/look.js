@@ -1,6 +1,6 @@
 // page/look.js: how a day of an open calendar is drawn: its holidays, its cards, the photo of its month.
 import { weekdayOf } from "../format/days.js"
-import { BUTTONS, monthPhoto, shownPicture, TRANSPARENCY } from "../format/monthPictures.js"
+import { BUTTONS, monthPhoto, TRANSPARENCY } from "../format/monthPictures.js"
 import { colourOf, INK, inkGlow, inkOn, paperOf } from "../format/colours.js"
 import { readPart, styleOf, valuesOn } from "../format/parts.js"
 import { withoutRepeats } from "../format/holidayNames.js"
@@ -87,15 +87,18 @@ export function dayStyle(calendar, name, options) {
 	return styleOf(valuesOn(calendar.parts, name, moment), calendar.pictures)
 }
 
+// what the file says of the photo of a page ("cover", "2027-06"), and the app's own picture where it names none
+export function photoValues(calendar, page) {
+	const written = { ...readPart(calendar.parts.photo), ...readPart(calendar.parts[`photo ${page}`]) }
+	return written.picture ? written : { ...monthPhoto(page), ...written }
+}
+
 // the background of a day's month, or of the cover ("cover"), by its own line in the file, else the line for every month, else the month's own picture:
 // the picture (a video's last frame), the video's address, "" for none and undefined while it
 // is being read, the side it has to itself, how much of the page that is, and how transparent the calendar on it and the bar's buttons
 // are, in per cent
 export function photoFor(calendar, day) {
-	const month = day.slice(0, 7)
-	const written = { ...readPart(calendar.parts.photo), ...readPart(calendar.parts[`photo ${month}`]) }
-	const line = written.picture ? written : { ...monthPhoto(month), ...written }
-	const values = { ...line, picture: shownPicture(line) }
+	const values = photoValues(calendar, day.slice(0, 7))
 	const isNone = values.picture === "none"
 	const picture = calendar.pictures[values.picture] ?? monthPictures[values.picture] ?? monthPictureOf(day)
 	return {

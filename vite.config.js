@@ -2,11 +2,13 @@
 import { defineConfig } from "vite"
 import { REPOSITORY } from "./scripts/facts.js"
 
-export default defineConfig(() => ({
+export default defineConfig(({ command }) => ({
 	root: "page",
 	base: "./",
 	define: {
 		REPOSITORY: JSON.stringify(REPOSITORY),
+		// where "pictures/june.mp4" lies as seen from the page: beside it, or in this folder while one works on it
+		OWN_PICTURES: JSON.stringify(command === "serve" ? `/@fs${import.meta.dirname}/calendars/` : ""),
 	},
 	server: { fs: { allow: [".."] } },
 	build: {

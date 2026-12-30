@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react"
 import { alarmsOf } from "../format/alarms.js"
 import { readCalendar } from "../format/readCalendar.js"
 import { readPart } from "../format/parts.js"
+import { COVER, monthsOf } from "../format/monthPictures.js"
 import { bytesOf } from "./letters.js"
-import { shownPicture } from "../format/monthPictures.js"
+import { photoValues } from "./look.js"
 import { monthPictures } from "./months.js"
 import { hasFolder, native } from "./native.js"
 import { lastFrame, VIDEO_FILE, videoAddress } from "./video.js"
@@ -26,7 +27,8 @@ export function pathBeside(path, name) {
 
 function namedPictures(calendar) {
 	const names = [
-		...Object.values(calendar.parts).map((line) => shownPicture(readPart(line))),
+		...[COVER, ...monthsOf(calendar.year)].map((page) => photoValues(calendar, page).picture),
+		...Object.values(calendar.parts).map((line) => readPart(line).picture),
 		...calendar.stickers.map((sticker) => sticker.icon),
 	]
 	return [...new Set(names)].filter(
@@ -40,8 +42,8 @@ async function lettersBeside(path, name) {
 	const file = pathBeside(path, name)
 	let letters = await native.readPicture(file)
 	if (letters === "" && monthPictures[name] !== undefined) {
-		letters = monthPictures[name].split(",")[1]
-		if (hasFolder) {
+		letters = VIDEO_FILE.test(name) ? await native.readOwnPicture(name) : monthPictures[name].split(",")[1]
+		if (hasFolder && letters !== "") {
 			await native.writePicture(file, letters)
 		} else {
 			// a browser has no folder
