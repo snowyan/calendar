@@ -6,8 +6,10 @@ widget on the desktop, the holidays of any countries, each in its colour. No acc
 - **Get it**: the [releases](https://github.com/snowyan/calendar/releases/latest), or the [landing page](https://snowyan.github.io/calendar/)
 - **Your files**: the folder `Calendar` in your home folder, `<name>.calendar.md` and the folder `pictures`. Change one in any editor and the app follows
 - **A ready one**: [calendars/](calendars/), 28 countries; paste a file's link into the app under Settings, Calendars
-- **Backgrounds**: a line a month in the file, `photo 2027-06: picture pictures/june.webp, place left, area 33, transparency 100, buttons 100`. Put your own photo in `pictures` and
-  name it there, or open Settings (the gear) in the app. `transparency` and `buttons` say how much of it shows through the days and the buttons
+- **Backgrounds**: a line a month in the file, `photo 2027-06: picture pictures/june.webp, place left, area 33, transparency 100, buttons 100`. Put your own photo or a short video in `pictures` and
+  name it there; a video plays once when its month opens and stays on its last frame, or open Settings (the gear) in the app. `transparency` and `buttons` say how much of it shows through the days and the buttons
+- **Quotes**: a row each for the cover and the months in the table `quotes`, none without a row. Drag one to move it; the words and the font are under
+  Settings, Quotes
 - **Written by AI**: [skill/SKILL.md](skill/SKILL.md), for any AI assistant; it also describes the format. `calendar-skill.zip` in the releases is the same as a folder,
   with every country and the pictures. The app imports what the assistant makes, as text or as a zip
 

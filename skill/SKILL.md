@@ -1,6 +1,6 @@
 ---
 name: calendar
-description: Write or change a calendar for the Calendar app: one Markdown file for 2027, <name>.calendar.md, with holidays by country, sticker kinds and dated cards. Can also make a zip of it with pictures of the person's own, or with cartoon pictures of them drawn after a photo they give. Use when somebody wants a calendar, a year plan, holidays, birthdays or a schedule as such a file.
+description: Write or change a calendar for the Calendar app: one Markdown file for 2027, <name>.calendar.md, with holidays by country, sticker kinds, dated cards and a quote for the cover and each month. Can also make a zip of it with pictures or short videos of the person's own, or with cartoon ones of them made after a photo they give: they walk in from the left when the month opens and come to rest. Use when somebody wants a calendar, a year plan, holidays, birthdays or a schedule as such a file.
 ---
 
 # A calendar is one Markdown file
@@ -19,14 +19,15 @@ The year is 2027. Ask what is missing: whose holidays, what to put on which day.
       lake.jpg
   ```
 
-  Pictures are `.jpg`, `.webp` or `.png`, wider than high, at least 1600 wide, each under 1 MB. The app has its own thirteen already
+  Pictures are `.jpg`, `.webp` or `.png`, wider than high, at least 1600 wide, each under 1 MB. Short videos are `.mp4` (h264, no
+  sound), 5 seconds, each under 2 MB; the app opens none over 30 MB. The app has its own thirteen pictures already
   (`cover.webp`, `january.webp` to `december.webp`), so leave those out; give your own other names.
 
 When this file came in a folder, `calendars/` beside it holds a calendar for each of 28 countries, `calendars/sweden2027.calendar.md`,
 with the holidays of 2027 and their names: take the rows from there and do not guess them. `calendars/pictures/` holds the app's
 own pictures: look at them before you make or choose others that should go with them.
 
-## Pictures from a photo the person gives
+## Pictures and short videos from a photo the person gives
 
 A photo of themselves, their child, their dog or a place, given for the calendar, is a reference: make **cartoon pictures after it**, in the
 style of the app's own, not the photo itself. Put the photo in as it is only when they ask for that.
@@ -50,6 +51,30 @@ style of the app's own, not the photo itself. Put the photo in as it is only whe
    month, `pictures/my_june.jpg`, and name them in the file with the same places as the app's own:
    `photo 2027-06: picture pictures/my_june.jpg, place left, area 33, transparency 100, buttons 100`.
 6. A picture shows no one worse than the photo does, and the photo itself does not go into the zip.
+
+### Then a short video of each
+
+The app plays a month's video once, without sound, when the month opens, and stays on its last frame. So each video ends in the very
+picture you made above: the character walks in from the left and comes to rest where the picture has them.
+
+1. **You need to be able to make a video that ends in a given picture** (a last frame, or a first and a last one). If you cannot, stop
+   here: the pictures are a whole calendar without videos. Say so, and give the words of step 3 for a tool that can.
+2. Make the month's place without the character first, the same picture with nobody in it: that is the first frame. The month's
+   picture is the last one.
+3. 5 seconds at 24 pictures a second, in the picture's own size and shape. Two or three steps bring them in; in 7 seconds
+   the same steps look slow. The words:
+
+   > The empty place in the first frame. *The character, as in step 2 above* walks in from beyond the left edge at an easy pace, seen from
+   > the side, facing right: each foot is set down and stays on the ground while the other passes it, the arms swing a little, hair
+   > and clothes move with the steps. In the last second they slow down and come to rest exactly as in the last frame. The camera
+   > stands still, the background stands still, the light does not change. One person only, no words, no cut, no zoom.
+
+   A character who looks to the left in the picture walks in from the right: they never walk backwards.
+4. Make one, and look at twelve of its frames side by side before you make more: two legs and two feet in each, no foot sliding,
+   the face the same throughout, no second person, the background still, the last frame the picture itself. Make it again
+   when one of these is wrong; keep the still for a month that never comes out right.
+5. Save it as `.mp4` (h264, `yuv420p`, no sound, under 2 MB) and name it in the month's line in place of the picture:
+   `photo 2027-06: picture pictures/my_june.mp4, place left, area 33, transparency 100, buttons 100`.
 
 ## The whole file
 
@@ -114,6 +139,14 @@ pages:
 |------------|----------|--------|-----------------|------|
 | 2027-06-12 | birthday | Elsa 7 | Cake at three   |      |
 | 2027-06-19 | trip     | Ferry  | Leaves at 09:40 |      |
+
+## quotes
+
+| page    | quote                                                         | author              |
+|---------|---------------------------------------------------------------|---------------------|
+| cover   | Only thoughts we have walked to are worth anything.           | Friedrich Nietzsche |
+| 2027-01 | Amor fati: let that henceforth be my love!                    | Friedrich Nietzsche |
+| 2027-10 | Season of mists and mellow fruitfulness,<br>Close bosom-friend of the maturing sun. | John Keats |
 ````
 
 ## Rules
@@ -148,6 +181,23 @@ pages:
   stethoscope syringe scissors graduation-cap church flag flame users user video laptop receipt landmark key bell map-pin trophy
   footprints palmtree. An icon may also be one letter or character.
 
+## Quotes
+
+A quote stands on the cover and on each month, a row each in `quotes`, its page `cover` or `2027-06`. They are optional: a page without
+a row, or a file without the table, shows none. Write them when the person wants them; when they say nothing of it, take the thirteen
+from any file in `calendars/`, or leave the table out if you do not have that folder.
+
+- **The person's own words** come first: a line they like, a family saying, a verse of a child's. Write it as given, with the author they
+  name or an empty `author`.
+- **Chosen ones** go by the person's taste (ask for an author or two they love) and by the month: its weather, its light, a beginning in
+  January, a harvest in autumn. The app's own go round Nietzsche, with Shelley, Whitman, Emerson, Laozi, Keats and Thoreau between.
+- **Only real ones.** Take a quote from the work itself, not from a page of quotes, and keep the work, the chapter and where you read it, to
+  tell the person. Many a famous line is in no book. If you cannot check one, leave it out: a month without a quote is fine.
+- Choose authors who died more than 70 years ago, and a translation as old, or translate it yourself and say so.
+- One or two sentences, at most about 100 letters: it stands on a picture, in drawn letters. A new line in a verse is `<br>`.
+- Quotes you **write** for the person carry no author, and you say that they are yours. Never put a name under words that person did not say.
+- They may be in any language, Chinese too.
+
 ## How it looks
 
 More lines under `parts:`, one a part:
@@ -155,6 +205,8 @@ More lines under `parts:`, one a part:
 ```yaml
       photo 2027-06: picture pictures/lake.jpg, place top, area 35, transparency 30, buttons 50
       photo 2027-08: picture none
+      quote: font chancery, across 0, down 12
+      quote cover: across 100, down 60
       day: background cream, corner 8
       day holiday: background pink
       day 2027-12-24: background green
@@ -163,11 +215,16 @@ More lines under `parts:`, one a part:
 ```
 
 - `photo cover`: the cover, the page before January, all picture with the year on it.
-- `photo 2027-06`: the background of June. `picture` is a file in the folder `pictures` beside the calendar, or `none`. The app puts its
-  own there, `cover.webp` and `january.webp` to `december.webp`: a woman out for a walk in that season. `place` is the side where the
+- `photo 2027-06`: the background of June. `picture` is a picture or a short video in the folder `pictures` beside the calendar, or `none`. The app puts its
+  own there, `cover.webp` and `january.webp` to `december.webp`: a woman out for a walk in that season. A video plays once when its month opens and
+  stays on its last frame. `place` is the side where the
   picture is seen alone (`top bottom left right`), `area` how much of the page that is, in per cent, `transparency` how much of it shows through
   the calendar itself and `buttons` how much through the bar's buttons, each 0 to 100: 100 shows all of the picture, which is how it is
   unless given; with a busy photo, `transparency 40` makes the days easier to read. The app picks light or dark words by the picture.
+- `quote`: how the quotes look, one for all: `font flowing` (as it is unless given), `chancery`, `brush` or `pen`, each drawn in the nearest letters
+  the computer has, or the name of any font the person's computer has, `font Hoefler Text`; `weight thin`, `normal` or `bold`; `size small`, `medium` or `large`. `across` and `down` are where the quote stands on every month, in per cent of the room there is: 0 and 0
+  the upper left corner, 100 and 100 the lower right one. `quote cover` is the cover's own place. Leave both lines out unless asked: the
+  person moves a quote by dragging it, and picks the font, the weight and the size in Settings, Quotes.
 - `number` with a `colour` is the colour of the normal days, `number holiday` that of the red ones, Sundays too; the names of the holidays
   keep their country's colour when there are several countries.
 - A part may be set for `weekend`, `holiday`, `today` or one date alone, as `day holiday` above.

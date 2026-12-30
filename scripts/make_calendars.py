@@ -50,11 +50,16 @@ pages:
 """
 YEAR = 2027
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"]
-# the same lines as format/monthPictures.js
-PHOTOS = "      photo cover: picture pictures/cover.webp, buttons 100\n" + "\n".join(
-	f"      photo {YEAR}-{number:02}: picture pictures/{month}.webp, place left, area 33, transparency 100, buttons 100" for number, month in enumerate(MONTHS, 1)
+# the same lines as format/monthPictures.js; webp, the picture, or mp4, the video that rests on it
+PICTURE = "webp"
+PHOTOS = f"      photo cover: picture pictures/cover.{PICTURE}, buttons 100\n" + "\n".join(
+	f"      photo {YEAR}-{number:02}: picture pictures/{month}.{PICTURE}, place left, area 33, transparency 100, buttons 100" for number, month in enumerate(MONTHS, 1)
 )
 FOLDER = Path(__file__).resolve().parent.parent / "calendars"
+QUOTES = [
+	(row["month"] if row["month"] == "cover" else f"{YEAR}-{row['month']}", row["quote"].replace("\n", "<br>"), row["author"])
+	for row in json.loads((FOLDER / "quotes.json").read_text(encoding="utf-8"))
+]
 
 
 # a holiday's words for a small cell; China's rest day "moved from another date" is named by the usual word for it
@@ -91,6 +96,7 @@ def calendar_of(country, year):
 		"## holidays", "", table(["day", "title", "country"], rows), "",
 		"## stickers", "", table(["sticker", "icon", "colour"], STICKERS), "",
 		"## cards", "", table(["day", "sticker", "title", "description", "done"], []), "",
+		"## quotes", "", table(["page", "quote", "author"], QUOTES), "",
 	])
 
 
