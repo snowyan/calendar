@@ -3,6 +3,7 @@
 import { readPart } from "../format/parts.js"
 import { readCalendar } from "../format/readCalendar.js"
 import { calendarText } from "./fetchCalendar.js"
+import { lettersOf } from "./letters.js"
 import { native } from "./native.js"
 import { readZip } from "./readZip.js"
 import { openPicture, wholePicture } from "./takePicture.js"
@@ -10,17 +11,9 @@ import { pathBeside } from "./useCalendar.js"
 
 const ENDING = ".calendar.md"
 // what is kept as it is; any other picture is made a JPEG
-const KEPT_KINDS = /\.(jpg|webp)$/i
+const KEPT_KINDS = /\.(jpg|webp|mp4|mov|webm)$/i
 // the Mac's own notes beside each file
 const OWN_NOTES = /(^|\/)(__MACOSX\/|\._)/
-
-function lettersOf(bytes) {
-	const pieces = []
-	for (let at = 0; at < bytes.length; at += 0x8000) {
-		pieces.push(String.fromCharCode(...bytes.subarray(at, at + 0x8000)))
-	}
-	return btoa(pieces.join(""))
-}
 
 // "a/b/../c.jpg" → "a/c.jpg"
 function plainPath(path) {
@@ -39,7 +32,7 @@ function pictureNames(text) {
 		...Object.values(calendar.parts).map((line) => readPart(line).picture),
 		...calendar.stickers.map((sticker) => sticker.icon),
 	]
-	return [...new Set(names)].filter((name) => /\.(png|jpe?g|gif|webp)$/i.test(name ?? ""))
+	return [...new Set(names)].filter((name) => /\.(png|jpe?g|gif|webp|mp4|mov|webm)$/i.test(name ?? ""))
 }
 
 async function lettersOfPicture(file) {

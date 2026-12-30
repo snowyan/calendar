@@ -1,12 +1,13 @@
 // page/PhotoPane.jsx: the photo behind each month, and how the calendar lies on them, one for all; each change shows at once and is a line a month in
-// the file. Every month stands there with its picture, to change it in place. A photo of one's own goes into the folder "pictures" beside
-// the calendar.
+// the file. Every month stands there with its picture, to change it in place. A photo or a short video of one's own goes into the folder
+// "pictures" beside the calendar.
 import { useRef, useState } from "react"
 import { clearMiddle } from "../format/crop.js"
 import { COVER, monthPictureFile, monthsOf, pageName } from "../format/monthPictures.js"
 import { withPart } from "../format/parts.js"
 import { pictureWord, withoutUnusedPictures } from "../format/pictures.js"
 import { CropDialog } from "./CropDialog.jsx"
+import { lettersOf } from "./letters.js"
 import { Icon } from "./Icon.jsx"
 import { PopupButton } from "./Popup.jsx"
 import { photoFor } from "./look.js"
@@ -14,6 +15,7 @@ import { monthPictures } from "./months.js"
 import { native } from "./native.js"
 import { croppedPicture, openPicture } from "./takePicture.js"
 import { pathBeside } from "./useCalendar.js"
+import { lastFrame, MOST_VIDEO_BYTES, VIDEO_FILE, videoAddress } from "./video.js"
 
 const PLACES = [
 	["top", "Top"],
@@ -34,7 +36,7 @@ function Slider({ label, value, least = 0, most, onValue }) {
 
 // "pictures/june.webp" → "June"
 function labelOf(name) {
-	const word = name.replace(/^pictures\/|\.webp$/g, "")
+	const word = name.replace(/^pictures\/|\.[^.]*$/g, "")
 	return `${word[0].toUpperCase()}${word.slice(1)}`
 }
 
@@ -44,10 +46,10 @@ function photoLabel(name) {
 }
 
 // a path in the folder "pictures" that holds no picture yet
-async function freePicture(path, word) {
+async function freePicture(path, word, kind) {
 	const names = [word, ...Array.from({ length: 100 }, (none, index) => `${word}_${index + 2}`)]
 	let free = ""
-	for (const name of names.map((each) => `pictures/${each}.jpg`)) {
+	for (const name of names.map((each) => `pictures/${each}.${kind}`)) {
 		if (free === "" && (await native.readPicture(pathBeside(path, name))) === "") {
 			free = name
 		} else {
@@ -76,18 +78,21 @@ function tileStyle(photo, page) {
 // what a month's picture may be: one's own photo, one of the app's, its default, none. picture: the one chosen now
 // own: the photos of one's own the months have, { "pictures/lake.jpg": its style }
 function PictureChoice({ year, page, picture, own, onChoose, onPicture }) {
+	const isVideo = picture.endsWith(".mp4") && monthPictures[picture] !== undefined
+	const shown = [COVER, ...monthsOf(year)].map((each) => ({ each, file: monthPictureFile(each, isVideo ? "mp4" : "webp") }))
+	const chosen = shown.find(({ file }) => file === picture)
 	return (
 		<div className="picture_choice">
 			<div className="month_pictures">
-				{[COVER, ...monthsOf(year)].map((each) => (
+				{shown.map(({ each, file }) => (
 					<button
 						key={each}
-						aria-label={labelOf(monthPictureFile(each))}
-						aria-pressed={picture === monthPictureFile(each)}
+						aria-label={labelOf(file)}
+						aria-pressed={picture === file}
 						className="month_picture"
-						style={pictureStyle(`url("${monthPictures[monthPictureFile(each)]}")`, each)}
-						title={labelOf(monthPictureFile(each))}
-						onClick={() => onPicture(monthPictureFile(each))}
+						style={pictureStyle(`url("${monthPictures[file]}")`, each)}
+						title={labelOf(file)}
+						onClick={() => onPicture(file)}
 					/>
 				))}
 				{Object.entries(own).map(([name, style]) => (
@@ -104,8 +109,19 @@ function PictureChoice({ year, page, picture, own, onChoose, onPicture }) {
 			</div>
 			<div className="group">
 				<button className="button" onClick={onChoose}>
-					<Icon name="image-plus" /> Choose Photo…
+					<Icon name="image-plus" /> Photo or Video…
 				</button>
+				{HAS_VIDEOS ? (
+					<button
+						className="button"
+						aria-pressed={isVideo}
+						disabled={chosen === undefined}
+						title="She walks in when the page opens, then stands still"
+						onClick={() => onPicture(monthPictureFile(chosen.each, isVideo ? "webp" : "mp4"))}
+					>
+						<Icon name="clapperboard" /> Video
+					</button>
+				) : null}
 				<button
 					className="button"
 					aria-pressed={picture === monthPictureFile(page)}
@@ -175,22 +191,44 @@ export function PhotoPane({ path, calendar, change, day }) {
 	async function onFile(event) {
 		try {
 			const [file] = event.target.files
-			setCropped({ photo: await openPicture(file), name: file.name })
 			setProblem("")
+			if (VIDEO_FILE.test(file.name)) {
+				await keepVideo(file)
+			} else {
+				setCropped({ photo: await openPicture(file), name: file.name })
+			}
 		} catch (error) {
 			console.warn(error)
-			setProblem("This picture could not be opened.")
+			setProblem("This file could not be opened.")
 		}
 		event.target.value = ""
 	}
 
-	async function onCrop(crop) {
-		const picture = await freePicture(path, pictureWord(cropped.name))
-		setCropped(undefined)
-		if (await native.writePicture(pathBeside(path, picture), croppedPicture(cropped.photo, crop))) {
+	async function keep(name, kind, letters) {
+		const picture = await freePicture(path, pictureWord(name), kind)
+		if (await native.writePicture(pathBeside(path, picture), letters)) {
 			set({ picture }, [wanted.current])
 		} else {
-			setProblem("This picture could not be saved in the folder pictures.")
+			setProblem("This file could not be saved in the folder pictures.")
+		}
+	}
+
+	async function onCrop(crop) {
+		const { photo: whole, name } = cropped
+		setCropped(undefined)
+		await keep(name, "jpg", croppedPicture(whole, crop))
+	}
+
+	// whole as it is, once this web view has drawn its last frame
+	async function keepVideo(file) {
+		if (file.size <= MOST_VIDEO_BYTES) {
+			const bytes = new Uint8Array(await file.arrayBuffer())
+			const address = videoAddress(bytes, file.name)
+			await lastFrame(address)
+			URL.revokeObjectURL(address)
+			await keep(file.name, file.name.split(".").pop().toLowerCase(), lettersOf(bytes))
+		} else {
+			setProblem("This video is larger than 30 MB. A few seconds are enough: it plays once.")
 		}
 	}
 
@@ -215,7 +253,7 @@ export function PhotoPane({ path, calendar, change, day }) {
 
 	return (
 		<>
-			<input ref={$file} type="file" accept="image/*" hidden onChange={onFile} />
+			<input ref={$file} type="file" accept="image/*,.mp4,.mov,.webm" hidden onChange={onFile} />
 			<div className="month_tiles">
 				{[COVER, ...monthsOf(calendar.year)].map((page) => (
 					<PopupButton

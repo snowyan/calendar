@@ -12,6 +12,7 @@
 #include <algorithm>
 #include <filesystem>
 #include <fstream>
+#include <set>
 #include <sstream>
 
 namespace files = std::filesystem;
@@ -19,6 +20,7 @@ using webview::detail::json_escape;
 using webview::detail::json_parse;
 
 static const std::string ENDING = ".calendar.md";
+static const std::set<std::string> PICTURE_KINDS = {".jpg", ".webp", ".mp4", ".mov", ".webm"};
 
 static files::path pathOf(const std::string &text) {
 	return files::u8path(text);
@@ -128,10 +130,10 @@ static std::string bytesOf(const std::string &text) {
 	return bytes;
 }
 
-// a picture in a folder "pictures": the only other files the page may write
+// a picture or a short video in a folder "pictures": the only other files the page may write
 static bool isPicture(const files::path &path) {
 	std::string kind = textOf(path.extension());
-	return textOf(path.parent_path().filename()) == "pictures" && (kind == ".jpg" || kind == ".webp");
+	return textOf(path.parent_path().filename()) == "pictures" && PICTURE_KINDS.count(kind) > 0;
 }
 
 // what one word names in what the app remembers: "window", "widget"
@@ -164,6 +166,10 @@ static void bindFiles(webview::webview &window) {
 	window.bind("readPicture", [](const std::string &given) {
 		return json_escape(base64(readAll(pathOf(json_parse(given, "", 0)))));
 	});
+	// readOwnPicture("pictures/june.mp4"): one that came with the program, as base64
+	window.bind("readOwnPicture", [](const std::string &given) {
+		return json_escape(base64(readAll(pathOf(programFolder()) / pathOf(json_parse(given, "", 0)))));
+	});
 	// writePicture(path, base64): a picture into the folder "pictures"
 	window.bind("writePicture", [](const std::string &given) {
 		files::path path = pathOf(json_parse(given, "", 0));
@@ -195,6 +201,14 @@ static void bindSystem(webview::webview &window, bool isWidget) {
 		return "{\"isWidget\":" + yesOrNo(isWidget) + ",\"region\":" + json_escape(systemRegion()) +
 			",\"folder\":" + json_escape(calendarFolder()) + ",\"startsWithSystem\":" + yesOrNo(startsWithSystem()) +
 			",\"titleHeight\":" + std::to_string(titleHeight()) + ",\"hasOwnFrame\":" + yesOrNo(hasOwnFrame()) + "}";
+	});
+	// systemFonts(): ["Hoefler Text", …]
+	window.bind("systemFonts", [](const std::string &) {
+		std::string list;
+		for (const std::string &name : systemFonts()) {
+			list += (list.empty() ? "" : ",") + json_escape(name);
+		}
+		return "[" + list + "]";
 	});
 	window.bind("windowCommand", [handle](const std::string &given) {
 		windowCommand(handle, json_parse(given, "", 0));

@@ -3,7 +3,8 @@
 //   photo cover: picture pictures/cover.webp, buttons 100
 //   photo 2027-06: picture pictures/june.webp, place left, area 33, transparency 100, buttons 100
 //
-// The pictures lie in the folder "pictures" beside the calendars; the app puts its own twelve there.
+// A picture may be a short video, .mp4: it plays once and stays on its last frame. They lie in the folder
+// "pictures" beside the calendars; the app puts its own there.
 import { monthName } from "./days.js"
 import { writtenPart } from "./parts.js"
 
@@ -15,9 +16,12 @@ export function pageName(page) {
 	return page === COVER ? "Cover" : monthName(page)
 }
 
+// "webp", the picture, or "mp4", the video that rests on it: what a new calendar gets (also PICTURE in scripts/make_calendars.py)
+const USUAL = "webp"
+
 // "2027-06" → "pictures/june.webp"
-export function monthPictureFile(page) {
-	return `pictures/${pageName(page).toLowerCase()}.webp`
+export function monthPictureFile(page, kind = USUAL) {
+	return `pictures/${pageName(page).toLowerCase()}.${kind}`
 }
 
 // how much of the picture shows through the calendar and through the bar's buttons, in per cent: all of it, unless the file says less

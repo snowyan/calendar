@@ -34,6 +34,18 @@ std::string settingsFolder() {
 		: [NSHomeDirectory() stringByAppendingPathComponent:@"Library/Application Support/Calendar"].UTF8String;
 }
 
+std::string programFolder() {
+	return NSBundle.mainBundle.resourcePath.UTF8String;
+}
+
+std::vector<std::string> systemFonts() {
+	std::vector<std::string> names;
+	for (NSString *family in NSFontManager.sharedFontManager.availableFontFamilies) {
+		names.push_back(family.UTF8String);
+	}
+	return names;
+}
+
 std::string systemRegion() {
 	NSString *region = NSLocale.currentLocale.countryCode;
 	return region ? region.UTF8String : "";

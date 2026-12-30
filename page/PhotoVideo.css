@@ -1,0 +1,20 @@
+/* page/PhotoVideo.css: the video lies where the picture lies (CalendarView.css .stage), under everything on the page */
+.photo_video {
+	height: 100%;
+	inset: 0;
+	object-fit: cover;
+	object-position: center;
+	pointer-events: none;
+	position: absolute;
+	width: 100%;
+	z-index: -1;
+}
+
+/* as the month's own picture: the side she walks on is never cut away */
+.of_month > .photo_video {
+	object-position: left center;
+}
+
+.photo_video.coming_in {
+	opacity: 0;
+}

@@ -20,6 +20,10 @@ struct Place {
 // the folder the calendars lie in, and the one for what the app remembers
 std::string calendarFolder();
 std::string settingsFolder();
+// where the files that come with the program lie, the folder pictures among them
+std::string programFolder();
+// the names of the fonts the system has
+std::vector<std::string> systemFonts();
 // the country the system is set to: "SE"
 std::string systemRegion();
 

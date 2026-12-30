@@ -4,10 +4,12 @@
 #include <commctrl.h>
 #include <commdlg.h>
 #include <dwmapi.h>
+#include <dwrite.h>
 #include <shellapi.h>
 #include <shlobj.h>
 #include <algorithm>
 #include <chrono>
+#include <filesystem>
 #include <map>
 
 int runCalendar(const std::vector<std::string> &arguments);
@@ -67,6 +69,48 @@ std::string calendarFolder() {
 std::string settingsFolder() {
 	std::string given = environment(L"CALENDAR_SETTINGS");
 	return given.empty() ? knownFolder(FOLDERID_RoamingAppData) + "\\Calendar" : given;
+}
+
+std::string programFolder() {
+	return narrow(std::filesystem::path(ownPath()).parent_path().wstring());
+}
+
+std::vector<std::string> systemFonts() {
+	std::vector<std::string> found;
+	IDWriteFactory *factory = nullptr;
+	IDWriteFontCollection *fonts = nullptr;
+	DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED, __uuidof(IDWriteFactory), (IUnknown **)&factory);
+	if (factory && SUCCEEDED(factory->GetSystemFontCollection(&fonts, FALSE))) {
+		for (UINT32 index = 0; index < fonts->GetFontFamilyCount(); index += 1) {
+			IDWriteFontFamily *family = nullptr;
+			IDWriteLocalizedStrings *names = nullptr;
+			if (SUCCEEDED(fonts->GetFontFamily(index, &family)) && SUCCEEDED(family->GetFamilyNames(&names))) {
+				UINT32 english = 0;
+				BOOL known = FALSE;
+				wchar_t name[256] = L"";
+				names->FindLocaleName(L"en-us", &english, &known);
+				names->GetString(known ? english : 0, name, 256);
+				found.push_back(narrow(name));
+				names->Release();
+			} else {
+				// not to be read
+			}
+			if (family) {
+				family->Release();
+			} else {
+				// none came
+			}
+		}
+		fonts->Release();
+	} else {
+		// no font service
+	}
+	if (factory) {
+		factory->Release();
+	} else {
+		// none came
+	}
+	return found;
 }
 
 std::string systemRegion() {
