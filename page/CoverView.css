@@ -3,12 +3,29 @@
 	padding: 12px 30px 0;
 }
 
-.cover_title {
-	align-items: flex-start;
+/* all of the picture beside what lies on it; the bar and the year let a click through to it */
+.cover_open {
 	background: none;
 	border: 0;
-	color: #fff;
 	cursor: pointer;
+	inset: 0;
+	position: absolute;
+}
+
+.stage.cover .bar,
+.cover_title {
+	pointer-events: none;
+	position: relative;
+}
+
+.stage.cover .toolbar,
+.cover_title .period_stickers {
+	pointer-events: auto;
+}
+
+.cover_title {
+	align-items: flex-start;
+	color: #fff;
 	display: flex;
 	flex: 1 1 0;
 	flex-direction: column;
@@ -16,6 +33,7 @@
 	font-size: clamp(18px, 2.6vw, 34px);
 	gap: 6px;
 	justify-content: flex-end;
+	min-height: 0;
 	padding: 4vh 3vw;
 	text-shadow:
 		0 0 3px #2a1420a0,
@@ -33,4 +51,10 @@
 .plain_cover .cover_title {
 	color: var(--accent);
 	text-shadow: none;
+}
+
+/* the year's stickers over the year, in the letters of every sticker */
+.cover_title .period_stickers {
+	font-family: system-ui, sans-serif;
+	margin-bottom: 10px;
 }

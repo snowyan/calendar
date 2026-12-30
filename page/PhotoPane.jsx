@@ -3,7 +3,7 @@
 // "pictures" beside the calendar.
 import { useRef, useState } from "react"
 import { clearMiddle } from "../format/crop.js"
-import { COVER, monthPictureFile, monthsOf, pageName, pictureValues, VIDEOS } from "../format/monthPictures.js"
+import { COVER, monthPhoto, monthPictureFile, monthsOf, pageName, pictureValues, VIDEOS } from "../format/monthPictures.js"
 import { withPart } from "../format/parts.js"
 import { pictureWord, withoutUnusedPictures } from "../format/pictures.js"
 import { CropDialog } from "./CropDialog.jsx"
@@ -57,6 +57,12 @@ async function freePicture(path, word, kind) {
 		}
 	}
 	return free
+}
+
+// the picture of a page and where it lies, as in a new calendar
+function defaultValues(page) {
+	const { place, area } = monthPhoto(page)
+	return { ...pictureValues(monthPictureFile(page)), ...(page === COVER ? {} : { place, area }) }
 }
 
 // one of the app's own pictures, the first showing the woman, the cover its middle
@@ -162,13 +168,17 @@ export function PhotoPane({ path, calendar, change, day }) {
 		})
 	}
 
-	const isAllDefault = [COVER, ...everyMonth].every((page) => photoFor(calendar, page).values.picture === monthPictureFile(page))
+	const isAllDefault = [COVER, ...everyMonth].every((page) => {
+		const { values, place, area } = photoFor(calendar, page)
+		const usual = monthPhoto(page)
+		return values.picture === usual.picture && (page === COVER || (place === usual.place && area === usual.area))
+	})
 
-	// the pictures alone: how the calendar lies on them stays
+	// the picture at the left, the calendar at its right; how much of it shows through stays
 	function setAllDefault() {
 		change((text) => {
 			const lines = [COVER, ...everyMonth].reduce((before, page) => {
-				return withPart(before, `photo ${page}`, { ...photoFor(calendar, page).values, ...pictureValues(monthPictureFile(page)) })
+				return withPart(before, `photo ${page}`, { ...photoFor(calendar, page).values, ...defaultValues(page) })
 			}, text)
 			return withoutUnusedPictures(lines)
 		})
@@ -272,7 +282,7 @@ export function PhotoPane({ path, calendar, change, day }) {
 				))}
 				<button
 					className="month_tile"
-					title="Every month and the cover with the app's own picture"
+					title="Every month and the cover with the app's own picture, the calendar at its right"
 					aria-pressed={isAllDefault}
 					onClick={setAllDefault}
 				>

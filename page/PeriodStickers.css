@@ -1,0 +1,62 @@
+/* page/PeriodStickers.css: the stickers of a year, a month or a week on the picture, and the picture while one is held over it */
+.period_stickers {
+	display: flex;
+	flex: 0 1 auto;
+	flex-direction: column;
+	gap: 5px;
+	margin: -4px;
+	max-height: 45%;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 4px;
+	width: min(250px, 100%);
+}
+
+.period_stickers .note {
+	box-shadow: 0 2px 8px #2a142050;
+	font-size: 13.5px;
+	padding: 4px 9px;
+}
+
+/* over or under the calendar the side is wide and low: beside the month's name, one after the other */
+.at_top .photo_area .period_stickers,
+.at_bottom .photo_area .period_stickers {
+	align-content: flex-end;
+	flex: 1 1 200px;
+	flex-flow: row wrap;
+	max-height: 100%;
+}
+
+.at_top .period_stickers .note,
+.at_bottom .period_stickers .note {
+	max-width: 250px;
+}
+
+/* no side to itself: over the days */
+.paper > .period_stickers {
+	flex: none;
+	flex-flow: row wrap;
+	max-height: 25%;
+	width: auto;
+}
+
+/* a sticker is held over it */
+.drop.under::after {
+	background: #fff2;
+	border: 2px dashed #fffc;
+	border-radius: 10px;
+	content: "";
+	inset: 6px;
+	pointer-events: none;
+	position: absolute;
+}
+
+.photo_area.drop,
+.named.drop {
+	position: relative;
+}
+
+.bar .named.drop.under::after {
+	border-color: var(--accent);
+	inset: -4px;
+}

@@ -1,7 +1,7 @@
 // page/WidgetView.jsx: the widget: today on the photo, the month, what comes next. Held it moves, clicked it opens
 // the calendar, the other button of the mouse shows its sizes.
 import { useEffect, useRef, useState } from "react"
-import { daysAfter, daysBetween, monthName, WEEKDAYS, weekdayOf } from "../format/days.js"
+import { daysAfter, daysBetween, isDay, monthName, WEEKDAYS, weekdayOf } from "../format/days.js"
 import { Icon, StickerIcon } from "./Icon.jsx"
 import { holidaysOn, isClear, numberColour, photoFor, photoStyle, stickerOf, titleOf } from "./look.js"
 import { monthPictureOf } from "./months.js"
@@ -35,7 +35,7 @@ function awayWords(today, day) {
 // the next stickers not done, and the next holidays, in the order of their days
 function comingUp(calendar, today) {
 	const cards = calendar.cards
-		.filter((card) => !card.isDone && card.day >= today)
+		.filter((card) => !card.isDone && isDay(card.day) && card.day >= today)
 		.map((card) => {
 			const { icon, paper, ink } = stickerOf(calendar, card)
 			return { day: card.day, title: titleOf(card), icon, paper, ink }

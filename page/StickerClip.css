@@ -57,7 +57,8 @@
 	width: min(500px, 100cqw - 36px);
 }
 
-/* at a side of the window: at its top left, under the window's own buttons, the stickers in one column at its right */
+/* on the cover and at a side of the window: at its top left, under the window's own buttons, the stickers in one column at its right */
+.cover > .clip,
 .at_left .photo_area .clip,
 .at_right .photo_area .clip {
 	left: 14px;
@@ -65,6 +66,7 @@
 	top: calc(12px + var(--title));
 }
 
+.cover > .clip .kinds,
 .at_left .photo_area .clip .kinds,
 .at_right .photo_area .clip .kinds {
 	--laid-from: translateX(-14px);

@@ -1,5 +1,5 @@
 // format/alarms.js: a sticker's time, "14:30", its two alarms, "10 minutes" before it, and when each of them rings.
-import { dayWords } from "./days.js"
+import { dayWords, isDay } from "./days.js"
 
 const MINUTE = 60000
 const MINUTES_IN = { minute: 1, hour: 60, day: 1440 }
@@ -34,7 +34,7 @@ function minutesBefore(words) {
 // every alarm still to ring at the moment now: [{ at, id, title, words }]; a finished sticker has none
 export function alarmsOf(calendar, now) {
 	return calendar.cards
-		.filter((card) => card.time !== "" && !card.isDone)
+		.filter((card) => card.time !== "" && !card.isDone && isDay(card.day))
 		.flatMap((card) => {
 			const title = card.title !== "" ? card.title : card.sticker
 			const words = `${card.time}, ${dayWords(card.day)}`

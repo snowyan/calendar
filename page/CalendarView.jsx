@@ -5,6 +5,7 @@ import { withCardAdded } from "../format/cards.js"
 import { dayWords, monthName, today } from "../format/days.js"
 import { COVER } from "../format/monthPictures.js"
 import { pageAfter } from "../format/pages.js"
+import { periodWords, weekPeriod } from "../format/periods.js"
 import { firstDay } from "./App.jsx"
 import { CoverView } from "./CoverView.jsx"
 import { CountsDialog } from "./CountsDialog.jsx"
@@ -13,6 +14,7 @@ import { KindDialog } from "./KindDialog.jsx"
 import { cardsOn, holidaysOn, isClear, photoFor, photoStyle, titleStyle, titleWithout } from "./look.js"
 import { MonthView } from "./MonthView.jsx"
 import { native } from "./native.js"
+import { PeriodStickers } from "./PeriodStickers.jsx"
 import { PhotoVideo, usePictureBehind } from "./PhotoVideo.jsx"
 import { QuoteView } from "./QuoteView.jsx"
 import { SettingsDialog } from "./SettingsDialog.jsx"
@@ -73,6 +75,9 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 	const behind = { ...photo, picture: usePictureBehind(photo) }
 	const View = VIEWS[view]
 	const weekStart = firstWeekday(facts.region)
+	// whose stickers the picture holds: on the cover the year's, beside the days the month's or the week's
+	const pagePeriods = { month: day.slice(0, 7), week: weekPeriod(day, weekStart), year: undefined }
+	const period = isCover ? calendar.year : pagePeriods[view]
 
 	// the calendar goes to that day's page; it holds its own year alone
 	function showDay(next) {
@@ -197,19 +202,32 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 			onClose={facts.hasOwnFrame ? native.closeWindow : undefined}
 		/>
 	)
+	// where a click on a kind puts it
+	const clicked = isCover ? period : openDay || day
+	const clip = period ? (
+		<StickerClip
+			calendar={calendar}
+			day={isCover ? period : dayWords(clicked)}
+			period={periodWords(period)}
+			isOpen={isClipOpen}
+			onOpen={setIsClipOpen}
+			onAdd={(kind, on) => addSticker(on ?? clicked, kind, on === undefined)}
+			onNewKind={() => setIsNewKind(true)}
+		/>
+	) : null
+	const stickers = period ? (
+		<PeriodStickers
+			calendar={calendar}
+			period={period}
+			change={change}
+			onSticker={(on, place) => setOpenSticker({ day: on, place })}
+		/>
+	) : null
+	// without a side for the picture the month's name takes the stickers let go on it
 	const heading = (
-		<div className="named">
+		<div className={`named ${isNamed || !period ? "" : "drop"}`} data-day={isNamed ? undefined : period}>
 			<Heading calendar={calendar} day={day} view={view} />
-			{view === "year" ? null : (
-				<StickerClip
-					calendar={calendar}
-					day={dayWords(openDay || day)}
-					isOpen={isClipOpen}
-					onOpen={setIsClipOpen}
-					onAdd={(kind, on) => addSticker(on ?? (openDay || day), kind, on === undefined)}
-					onNewKind={() => setIsNewKind(true)}
-				/>
-			)}
+			{clip}
 		</div>
 	)
 	const card = openSticker ? cardsOn(calendar, openSticker.day)[openSticker.place] : undefined
@@ -269,10 +287,12 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 			photo={behind}
 			problem={problem || calendar.error}
 			toolbar={toolbar}
+			stickers={stickers}
 			onOpen={() => move(1)}
 		>
 			<PhotoVideo photo={photo} />
 			<QuoteView key={COVER} calendar={calendar} page={COVER} photo={photo} change={change} />
+			{clip}
 			{dialogs}
 		</CoverView>
 	) : (
@@ -284,8 +304,9 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 			}}
 		>
 			<PhotoVideo photo={photo} />
-			<div className="photo_area" hidden={photo.area === 0} style={{ flexBasis: `${photo.area}%` }}>
+			<div className="photo_area drop" data-day={period} hidden={photo.area === 0} style={{ flexBasis: `${photo.area}%` }}>
 				{isNamed ? heading : null}
+				{isNamed ? stickers : null}
 				{onPhoto ? toolbar : null}
 			</div>
 			<section className={`paper ${view === "year" ? "soft" : ""} ${isClear(photo.transparency) ? words : ""}`}>
@@ -300,6 +321,7 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 						{problem || calendar.error}
 					</p>
 				) : null}
+				{isNamed ? null : stickers}
 				<div className="on_paper">
 					<View
 						file={file}

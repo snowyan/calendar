@@ -8,7 +8,7 @@ import { colourOfDay } from "../format/readCalendar.js"
 import { monthPictureOf, monthPictures } from "./months.js"
 import { VIDEO_FILE } from "./video.js"
 
-const PHOTO_AREA = 40
+const PHOTO_AREA = 33
 
 export function holidaysOn(calendar, day) {
 	return withoutRepeats(calendar.holidays.days[day] ?? [])
@@ -106,7 +106,7 @@ export function photoFor(calendar, day) {
 		picture: isNone ? "none" : `url("${picture}")`,
 		video: VIDEO_FILE.test(values.picture) ? calendar.videos[values.picture] : "",
 		isOwn: monthPictures[values.picture] === undefined,
-		place: values.place ?? "top",
+		place: values.place ?? "left",
 		area: isNone ? 0 : Number(values.area ?? PHOTO_AREA),
 		transparency: Number(values.transparency ?? TRANSPARENCY),
 		buttons: Number(values.buttons ?? BUTTONS),

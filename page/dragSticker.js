@@ -1,10 +1,17 @@
-// page/dragSticker.js: a sticker held with the mouse goes along with it, lifted off the paper, until it is let go over a day;
-// let go elsewhere, or on Escape, it goes back where it was. A press without a move stays a click.
+// page/dragSticker.js: a sticker held with the mouse goes along with it, lifted off the paper, until it is let go over a day,
+// or over the side the picture has to itself, which is the month's, the week's or on the cover the year's; let go elsewhere, or on Escape, it goes back where it was. A press without a move stays a click.
 const LEAST_MOVE = 4
 const BACK = 180
 
-function dayAt(x, y) {
-	return document.elementFromPoint(x, y)?.closest(".day[data-day]") ?? undefined
+const PLACES = ".day[data-day], .drop[data-day]"
+// what lies over the picture and is no place for a sticker
+const NO_PLACE = ".kinds, .toolbar, .over"
+
+// a quote lies over the picture and takes nothing itself: what is under it does
+function placeAt(x, y) {
+	const $top = document.elementFromPoint(x, y)
+	const $under = $top?.closest(".quote") ? document.elementsFromPoint(x, y).find(($each) => $each.matches(PLACES)) : undefined
+	return $top?.closest(NO_PLACE) ? undefined : ($under ?? $top?.closest(PLACES) ?? undefined)
 }
 
 // a picture of it on top of everything, as wide as it is and with its words broken as they are
@@ -19,7 +26,7 @@ function liftedFrom($sticker, box) {
 	return $lifted
 }
 
-// on a sticker's onPointerDown; onDay(day): it was let go over that day
+// on a sticker's onPointerDown; onDay(day): it was let go over that day, or that year, month or week (format/periods.js)
 export function dragSticker(event, onDay) {
 	const $sticker = event.currentTarget
 	const from = { x: event.clientX, y: event.clientY }
@@ -45,7 +52,7 @@ export function dragSticker(event, onDay) {
 		}
 		if ($lifted) {
 			$lifted.style.translate = `${x}px ${y}px`
-			under(dayAt(moved.clientX, moved.clientY))
+			under(placeAt(moved.clientX, moved.clientY))
 		} else {
 			// still a press
 		}

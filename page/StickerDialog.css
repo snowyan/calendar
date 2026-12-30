@@ -142,6 +142,13 @@
 	flex: none;
 }
 
+/* in place of the day: the year, the month or the week it is for */
+.kind_and_day .period {
+	flex: none;
+	line-height: 30px;
+	padding-right: 5px;
+}
+
 /* the mark that opens the calendar, where an engine draws one, ends where WebKit's date does */
 .kind_and_day ::-webkit-calendar-picker-indicator {
 	margin-right: 1.5px;

@@ -2,6 +2,7 @@
 // And the kinds of stickers, dragged onto a day or clicked to make a new one.
 import { withCardChanged } from "../format/cards.js"
 import { inkOn, paperOf } from "../format/colours.js"
+import { isDay } from "../format/days.js"
 import { dragSticker } from "./dragSticker.js"
 import { Icon, StickerIcon } from "./Icon.jsx"
 import { partStyle, stickerOf, titleOf } from "./look.js"
@@ -9,6 +10,7 @@ import "./Note.css"
 
 export function Note({ calendar, card, change, isWhole, tabIndex, onOpen }) {
 	const sticker = stickerOf(calendar, card)
+	const time = isDay(card.day) ? card.time : ""
 
 	function tick() {
 		change((text) => withCardChanged(text, card, { done: card.isDone ? "" : "yes" }))
@@ -37,7 +39,7 @@ export function Note({ calendar, card, change, isWhole, tabIndex, onOpen }) {
 			className={`note${card.isDone ? " done" : ""}`}
 			role="button"
 			tabIndex={tabIndex ?? -1}
-			title={`${card.time} ${titleOf(card)}`.trim() + "\nClick to edit, drag to another day"}
+			title={`${time} ${titleOf(card)}`.trim() + "\nClick to edit, drag to another day or onto the picture"}
 			onPointerDown={(event) => dragSticker(event, onDay)}
 			onClick={(event) => {
 				event.stopPropagation()
@@ -71,7 +73,7 @@ export function Note({ calendar, card, change, isWhole, tabIndex, onOpen }) {
 				)}
 			</button>
 			<span className="note_title">
-				{card.time !== "" ? <span className="note_time">{card.time} </span> : null}
+				{time !== "" ? <span className="note_time">{time} </span> : null}
 				{titleOf(card)}
 			</span>
 			{isWhole && card.description !== "" ? <span className="note_words">{card.description}</span> : null}
@@ -79,9 +81,9 @@ export function Note({ calendar, card, change, isWhole, tabIndex, onOpen }) {
 	)
 }
 
-// every kind, all of one width. day: where a click puts a new one, in words; onAdd(kind, day): a new one, on that day when it was
+// every kind, all of one width. day: where a click puts a new one, in words; period: whose the picture is, in words; onAdd(kind, day): a new one, on that day when it was
 // dragged there; onNewKind: a plus after them makes a kind
-export function Kinds({ calendar, day, onAdd, onNewKind }) {
+export function Kinds({ calendar, day, period, onAdd, onNewKind }) {
 	function onKeyDown(event, sticker) {
 		if (["Enter", " "].includes(event.key)) {
 			event.preventDefault()
@@ -99,7 +101,7 @@ export function Kinds({ calendar, day, onAdd, onNewKind }) {
 					role="button"
 					tabIndex={0}
 					style={{ backgroundColor: paperOf(sticker.colour), color: inkOn(paperOf(sticker.colour)) }}
-					title={`Drag onto a day, or click for ${day}`}
+					title={day === period ? `Drag onto the picture, or click, for ${period}` : `Drag onto a day, or onto the picture for ${period}, or click for ${day}`}
 					onPointerDown={(event) => dragSticker(event, (on) => onAdd(sticker.name, on))}
 					onClick={() => onAdd(sticker.name)}
 					onKeyDown={(event) => onKeyDown(event, sticker)}

@@ -9,6 +9,12 @@
 	z-index: 1;
 }
 
+/* under the clip, which stands below the window's own buttons */
+.cover .quote_ground,
+.at_left .quote_ground {
+	top: calc(52px + var(--title));
+}
+
 .quote {
 	color: #fff;
 	cursor: move;

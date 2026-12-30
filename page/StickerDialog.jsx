@@ -1,9 +1,11 @@
 // page/StickerDialog.jsx: one sticker in a box of its own: the sticker itself to write on, all of it in its
-// colour: the title, the note as wide as the box, its kind, its time and its day, and with a time an alarm, then a second.
+// colour: the title, the note as wide as the box, its kind, its time and its day, and with a time an alarm, then a second;
+// one of a year, a month or a week says which.
 import { ALARM_CHOICES } from "../format/alarms.js"
 import { withCardChanged, withoutCard } from "../format/cards.js"
 import { INK, inkOn } from "../format/colours.js"
 import { isDay } from "../format/days.js"
+import { periodWords } from "../format/periods.js"
 import { Dialog } from "./Dialog.jsx"
 import { EditedText } from "./EditedText.jsx"
 import { Icon } from "./Icon.jsx"
@@ -35,6 +37,8 @@ function AlarmChoice({ label, value, onAlarm }) {
 export function StickerDialog({ calendar, card, change, isFresh, onMoved, onClose }) {
 	const kinds = calendar.stickers.map((sticker) => sticker.name)
 	const { paper } = stickerOf(calendar, card)
+	const isOfDay = isDay(card.day)
+	const isTimed = isOfDay && card.time !== ""
 	const write = (changes) => change((text) => withCardChanged(text, card, changes))
 
 	function onDay(event) {
@@ -87,7 +91,7 @@ export function StickerDialog({ calendar, card, change, isFresh, onMoved, onClos
 	return (
 		<Dialog
 			title="Activity"
-			className={`sticker_dialog ${inkOn(paper) === INK ? "" : "dark_sticker"} ${card.time !== "" ? "timed" : ""}`}
+			className={`sticker_dialog ${inkOn(paper) === INK ? "" : "dark_sticker"} ${isTimed ? "timed" : ""}`}
 			paper={paper}
 			ink={inkOn(paper)}
 			head={head}
@@ -100,7 +104,7 @@ export function StickerDialog({ calendar, card, change, isFresh, onMoved, onClos
 				onEnter={onClose}
 				onText={(description) => write({ description })}
 			/>
-			{card.time !== "" ? (
+			{isTimed ? (
 				<div className="alarms">
 					<AlarmChoice label="1st Alarm" value={card.alarm} onAlarm={onFirstAlarm} />
 					{card.alarm !== "" || card.secondAlarm !== "" ? (
@@ -114,14 +118,20 @@ export function StickerDialog({ calendar, card, change, isFresh, onMoved, onClos
 						<option key={name}>{name}</option>
 					))}
 				</select>
-				<TimeChoice time={card.time} onTime={onTime} />
-				<input
-					type="date"
-					aria-label="Day"
-					value={card.day}
-					onChange={onDay}
-					onKeyDown={(event) => (event.key === "Enter" ? onClose() : undefined)}
-				/>
+				{isOfDay ? (
+					<>
+						<TimeChoice time={card.time} onTime={onTime} />
+						<input
+							type="date"
+							aria-label="Day"
+							value={card.day}
+							onChange={onDay}
+							onKeyDown={(event) => (event.key === "Enter" ? onClose() : undefined)}
+						/>
+					</>
+				) : (
+					<span className="period">{periodWords(card.day)}</span>
+				)}
 			</div>
 		</Dialog>
 	)

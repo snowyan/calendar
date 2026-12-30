@@ -1,5 +1,5 @@
 // format/activity.js: the stickers of a year, a month or a week, laid out over its time: a bar a month, or a bar a day.
-import { daysAfter, daysBetween, edgesOf, monthName, monthsAfter, WEEKDAYS, weekdayOf, weekOf } from "./days.js"
+import { daysAfter, daysBetween, edgesOf, isDay, monthName, monthsAfter, WEEKDAYS, weekdayOf, weekOf } from "./days.js"
 import { monthsOf } from "./monthPictures.js"
 
 function daysFrom(first, last) {
@@ -28,7 +28,7 @@ function barsOf({ year, day, view, weekStart }) {
 export function activityOf(calendar, where) {
 	const bars = barsOf({ ...where, year: calendar.year }).map((bar) => ({
 		...bar,
-		cards: calendar.cards.filter((card) => card.day >= bar.first && card.day <= bar.last),
+		cards: calendar.cards.filter((card) => isDay(card.day) && card.day >= bar.first && card.day <= bar.last),
 	}))
 	return { first: bars[0].first, last: bars.at(-1).last, bars, cards: bars.flatMap((bar) => bar.cards) }
 }
@@ -36,7 +36,7 @@ export function activityOf(calendar, where) {
 // the names of the kinds on all the days the calendar shows, those beside its year too; the most in the year first
 export function kindsOfYear(calendar) {
 	const { first, last } = edgesOf(calendar.year)
-	const seen = calendar.cards.filter((card) => card.day >= first && card.day <= last)
+	const seen = calendar.cards.filter((card) => isDay(card.day) && card.day >= first && card.day <= last)
 	const count = (name) => seen.filter((card) => card.sticker === name && card.day.startsWith(calendar.year)).length
 	return [...new Set(seen.map((card) => card.sticker))].toSorted((one, other) => count(other) - count(one))
 }

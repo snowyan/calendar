@@ -72,6 +72,19 @@
 	font-size: min(46px, 100cqw / 4.9);
 }
 
+/* at a side of the window: the month's or the week's stickers stand over the month's name */
+.at_left .photo_area,
+.at_right .photo_area {
+	align-items: flex-start;
+	flex-flow: column nowrap;
+	justify-content: flex-end;
+}
+
+.at_left .photo_area .period_stickers,
+.at_right .photo_area .period_stickers {
+	order: -1;
+}
+
 /* a month's own picture: she walks at its left side, which is never cut away */
 .stage.of_month {
 	background-position: left center;
