@@ -1,0 +1,49 @@
+/* page/QuoteView.css: a quote on the picture, in drawn letters. Its place is a share of the room left, so it is whole in any window */
+.quote_ground {
+	bottom: 16px;
+	left: 24px;
+	pointer-events: none;
+	position: absolute;
+	right: 24px;
+	top: 52px;
+	z-index: 1;
+}
+
+.quote {
+	color: #fff;
+	cursor: move;
+	--letters: calc(var(--scale) * var(--fit, 1));
+	font-size: calc(clamp(16px, 1.9vw, 28px) * var(--letters));
+	font-size-adjust: 0.42;
+	left: calc(var(--across) * 1%);
+	line-height: 1.15;
+	margin: 0;
+	max-width: min(100%, 18% * var(--letters));
+	pointer-events: auto;
+	position: absolute;
+	text-shadow:
+		0 0 2px #2a1420c0,
+		0 0 6px #2a1420c0,
+		0 0 12px #2a1420a0,
+		0 1px 22px #2a1420c0;
+	text-wrap: balance;
+	top: calc(var(--down) * 1%);
+	touch-action: none;
+	transform: translate(calc(var(--across) * -1%), calc(var(--down) * -1%));
+	white-space: pre-line;
+	width: max-content;
+}
+
+.quote blockquote {
+	margin: 0;
+}
+
+.quote figcaption {
+	font-size: 0.8em;
+	margin-top: 4px;
+}
+
+.cover .quote {
+	font-size: calc(clamp(22px, 3.2vw, 48px) * var(--letters));
+	max-width: min(100%, 40% * var(--letters));
+}

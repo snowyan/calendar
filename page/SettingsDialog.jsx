@@ -1,4 +1,4 @@
-// page/SettingsDialog.jsx: everything that is set, in one box, its parts named down its side: the pictures, the colours, the countries,
+// page/SettingsDialog.jsx: everything that is set, in one box, its parts named down its side: the pictures, the quotes, the colours, the countries,
 // the widget, the calendars; and the file's own text, which takes the whole box.
 import { useState } from "react"
 import { CalendarsPane } from "./CalendarsDialog.jsx"
@@ -6,12 +6,14 @@ import { ColoursPane } from "./ColoursPane.jsx"
 import { CountriesPane } from "./CountriesPane.jsx"
 import { Dialog } from "./Dialog.jsx"
 import { PhotoPane } from "./PhotoPane.jsx"
+import { QuotesPane } from "./QuotesPane.jsx"
 import { Icon } from "./Icon.jsx"
 import { TextDialog } from "./TextDialog.jsx"
 import { WidgetPane } from "./WidgetPane.jsx"
 
 const PANES = {
 	Background: { icon: "image", Pane: PhotoPane },
+	Quotes: { icon: "quote", Pane: QuotesPane },
 	Colours: { icon: "palette", Pane: ColoursPane },
 	Countries: { icon: "flag", Pane: CountriesPane },
 	Widget: { icon: "layout-grid", Pane: WidgetPane },

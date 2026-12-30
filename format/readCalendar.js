@@ -5,6 +5,7 @@ import { timeOf } from "./alarms.js"
 import { colourOf } from "./colours.js"
 import { WEEKDAYS } from "./days.js"
 import { readPictures } from "./pictures.js"
+import { readQuotes } from "./quotes.js"
 import { readTables } from "./tables.js"
 
 const DONE = ["yes", "true", "x", "done"]
@@ -111,6 +112,7 @@ export function readCalendar(text) {
 			colour: row.colour ?? "",
 		})),
 		cards,
+		quotes: readQuotes(tables),
 		pictures: readPictures(text),
 	}
 }

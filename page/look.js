@@ -6,6 +6,7 @@ import { readPart, styleOf, valuesOn } from "../format/parts.js"
 import { withoutRepeats } from "../format/holidayNames.js"
 import { colourOfDay } from "../format/readCalendar.js"
 import { monthPictureOf, monthPictures } from "./months.js"
+import { VIDEO_FILE } from "./video.js"
 
 const PHOTO_AREA = 40
 
@@ -87,7 +88,8 @@ export function dayStyle(calendar, name, options) {
 }
 
 // the background of a day's month, or of the cover ("cover"), by its own line in the file, else the line for every month, else the month's own picture:
-// the picture, the side it has to itself, how much of the page that is, and how transparent the calendar on it and the bar's buttons
+// the picture (a video's last frame), the video's address, "" for none and undefined while it
+// is being read, the side it has to itself, how much of the page that is, and how transparent the calendar on it and the bar's buttons
 // are, in per cent
 export function photoFor(calendar, day) {
 	const month = day.slice(0, 7)
@@ -98,6 +100,7 @@ export function photoFor(calendar, day) {
 	return {
 		values,
 		picture: isNone ? "none" : `url("${picture}")`,
+		video: VIDEO_FILE.test(values.picture) ? calendar.videos[values.picture] : "",
 		isOwn: monthPictures[values.picture] === undefined,
 		place: values.place ?? "top",
 		area: isNone ? 0 : Number(values.area ?? PHOTO_AREA),

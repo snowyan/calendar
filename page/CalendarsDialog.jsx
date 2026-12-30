@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { calendarName, composeCalendar } from "../format/composeCalendar.js"
 import { withStickersOf } from "../format/keepStickers.js"
 import skill from "../skill/SKILL.md?raw"
-import { BUNDLED, YEAR } from "./bundled.js"
+import { BUNDLED, QUOTES, YEAR } from "./bundled.js"
 import { CountryChoice } from "./CountryChoice.jsx"
 import { Dialog } from "./Dialog.jsx"
 import { fetchCalendar, nameOfText } from "./fetchCalendar.js"
@@ -37,7 +37,7 @@ function regionCountry(region) {
 // names: the countries it begins with
 function newCalendar(names) {
 	const countries = names.map((name) => BUNDLED.find((country) => country.name === name))
-	return { name: calendarName(countries, YEAR), text: composeCalendar({ year: YEAR, countries }) }
+	return { name: calendarName(countries, YEAR), text: composeCalendar({ year: YEAR, countries, quotes: QUOTES }) }
 }
 
 function FirstCalendar({ facts, onTexts }) {

@@ -10,10 +10,11 @@
 //         photo: picture lake, place top, area 40, transparency 35, buttons 50
 //         photo 2027-06: picture pictures/june.webp, place left, area 33     that month alone, a file in the folder beside
 //         photo 2027-08: picture none                                        or none
+//         quote: font flowing, across 0, down 12                             quotes.js
 import { colourOf } from "./colours.js"
 import { weekdayOf } from "./days.js"
 
-const FONTS = {
+export const FONTS = {
 	hand: '"Segoe Print", "Chalkboard SE", cursive',
 	marker: '"Comic Sans MS", "Chalkboard SE", cursive',
 	sans: "Helvetica, Arial, sans-serif",
@@ -22,6 +23,11 @@ const FONTS = {
 	rounded: 'ui-rounded, Nunito, "Segoe UI", system-ui, sans-serif',
 	times: '"Times New Roman", Times, serif',
 	courier: '"Courier New", Courier, monospace',
+	// drawn ones, for a quote, by what the system has: the Mac's, Windows', Linux's, then the same three for Chinese
+	flowing: '"Snell Roundhand", "Segoe Script", Z003, "Xingkai SC", STXingkai, "Kaiti SC", KaiTi, "AR PL UKai CN", cursive',
+	chancery: '"Apple Chancery", Gabriola, Z003, "Kaiti SC", KaiTi, "AR PL UKai CN", cursive',
+	brush: '"Brush Script MT", "Segoe Print", Z003, "Weibei SC", STXinwei, "Kaiti SC", KaiTi, "AR PL UKai CN", cursive',
+	pen: '"Bradley Hand", "Ink Free", Z003, "HanziPen SC", "Kaiti SC", KaiTi, "AR PL UKai CN", cursive',
 }
 
 // "picture lake, room 40" → { picture: "lake", room: "40" }

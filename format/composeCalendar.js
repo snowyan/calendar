@@ -1,8 +1,9 @@
 // format/composeCalendar.js: a new calendar's text: a year, the countries whose holidays stand in it, and the
-// sticker kinds. A country: { name: "Sweden", file: "sweden", region: "SE", holidays: [{ day, title }] }.
+// sticker kinds, and quotes when some are given. A country: { name: "Sweden", file: "sweden", region: "SE", holidays: [{ day, title }] }.
 import { colourOf } from "./colours.js"
 import { edgesOf } from "./days.js"
 import { monthLines } from "./monthPictures.js"
+import { withQuotes } from "./quotes.js"
 import { readTables, withTable, writtenTable } from "./tables.js"
 
 // the first in red, as an almanac has it; the others told from it on white and on black
@@ -32,13 +33,13 @@ export function calendarName(countries, year) {
 }
 
 export function composeCalendar(options) {
-	const { year, countries } = options
+	const { year, countries, quotes = [] } = options
 	const title = countries.length === 1 ? `${countries[0].name} ${year}` : String(year)
 	const colours = countries.map((country, index) => ({
 		country: country.name,
 		colour: COUNTRY_COLOURS[index % COUNTRY_COLOURS.length],
 	}))
-	return `---
+	const text = `---
 stack: ${calendarName(countries, year)}
 title: ${title}
 background:
@@ -74,6 +75,7 @@ ${writtenTable(["sticker", "icon", "colour"], STICKERS)}
 
 ${writtenTable(CARD_NAMES, [])}
 `
+	return quotes.length > 0 ? withQuotes(text, quotes) : text
 }
 
 // the countries changed: one that stays keeps its rows as they are, with whatever the person wrote there, and its

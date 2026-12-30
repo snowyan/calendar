@@ -21,7 +21,7 @@ const FOR_PAGE = import.meta.glob(
 		"../node_modules/lucide-static/icons/{image,image-plus,layout-grid,calendar,calendar-days,calendar-range}.svg",
 		"../node_modules/lucide-static/icons/{calendar-plus,rotate-ccw,ban,panel-top,panel-bottom,panel-left}.svg",
 		"../node_modules/lucide-static/icons/{panel-right,download,file-archive,import,folder-open,save,undo-2}.svg",
-		"../node_modules/lucide-static/icons/{rectangle-horizontal,pipette,chart-column}.svg",
+		"../node_modules/lucide-static/icons/{rectangle-horizontal,pipette,chart-column,clapperboard,quote}.svg",
 	],
 	{ query: "?raw", import: "default", eager: true, exhaustive: true },
 )

@@ -1,0 +1,67 @@
+/* page/QuotesPane.css: a row a page: its name, its words, who said them */
+.dialog .button.quote_font {
+	font-size: 16px;
+	font-size-adjust: 0.45;
+	justify-content: center;
+}
+
+.dialog .button.quote_select {
+	min-width: 0;
+	text-overflow: ellipsis;
+}
+
+.dialog .button.quote_select.chosen {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+.quote_choice {
+	align-items: center;
+	display: grid;
+	gap: 6px;
+	grid-template-columns: 84px 1fr;
+}
+
+.cut_short {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.quote_rows {
+	display: grid;
+	gap: 6px;
+}
+
+.quote_row {
+	align-items: baseline;
+	display: grid;
+	gap: 6px;
+	grid-template-columns: 84px minmax(0, 1fr) 150px;
+}
+
+.quote_row b {
+	font-weight: 500;
+}
+
+.quote_row input,
+.quote_row textarea {
+	-webkit-user-select: text;
+	background: var(--field);
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	min-height: 28px;
+	min-width: 0;
+	padding: 3px 9px;
+	user-select: text;
+}
+
+.quote_row textarea {
+	field-sizing: content;
+	resize: none;
+}
+
+.quote_row input:focus-visible {
+	border-color: var(--accent);
+	outline: 0;
+}

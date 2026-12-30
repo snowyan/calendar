@@ -13,6 +13,8 @@ import { KindDialog } from "./KindDialog.jsx"
 import { cardsOn, holidaysOn, isClear, photoFor, photoStyle, titleStyle, titleWithout } from "./look.js"
 import { MonthView } from "./MonthView.jsx"
 import { native } from "./native.js"
+import { PhotoVideo, usePictureBehind } from "./PhotoVideo.jsx"
+import { QuoteView } from "./QuoteView.jsx"
 import { SettingsDialog } from "./SettingsDialog.jsx"
 import { StickerClip } from "./StickerClip.jsx"
 import { StickerDialog } from "./StickerDialog.jsx"
@@ -68,6 +70,7 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 	const isNamed = photo.area >= LEAST_AREA
 	const onPhoto = isNamed && photo.place === "top"
 	const words = useWordsOn(photo)
+	const behind = { ...photo, picture: usePictureBehind(photo) }
 	const View = VIEWS[view]
 	const weekStart = firstWeekday(facts.region)
 
@@ -263,20 +266,24 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 	return isCover ? (
 		<CoverView
 			calendar={calendar}
+			photo={behind}
 			problem={problem || calendar.error}
 			toolbar={toolbar}
 			onOpen={() => move(1)}
 		>
+			<PhotoVideo photo={photo} />
+			<QuoteView key={COVER} calendar={calendar} page={COVER} photo={photo} change={change} />
 			{dialogs}
 		</CoverView>
 	) : (
 		<main
 			className={`stage at_${photo.place} ${photo.area === 0 ? "whole" : ""} ${photo.isOwn ? "" : "of_month"}`}
 			style={{
-				...photoStyle(photo),
+				...photoStyle(behind),
 				"--area": photo.area,
 			}}
 		>
+			<PhotoVideo photo={photo} />
 			<div className="photo_area" hidden={photo.area === 0} style={{ flexBasis: `${photo.area}%` }}>
 				{isNamed ? heading : null}
 				{onPhoto ? toolbar : null}
@@ -306,6 +313,7 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 					/>
 				</div>
 			</section>
+			{view === "year" ? null : <QuoteView key={day.slice(0, 7)} calendar={calendar} page={day} photo={photo} change={change} />}
 			{dialogs}
 		</main>
 	)
