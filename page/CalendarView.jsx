@@ -42,12 +42,21 @@ function isTyping(event) {
 	return event.target.closest("input, textarea, select") !== null
 }
 
-function Heading({ calendar, day, view }) {
+function Heading({ calendar, day, view, onCover }) {
 	const year = day.slice(0, 4)
 	return (
 		<h1 className="heading" style={titleStyle(calendar)}>
-			{view === "year" ? year : monthName(day)}
-			<small>{view === "year" ? titleWithout(calendar, year) : year}</small>
+			{view === "year" ? (
+				<button className="heading_open" title="Open the cover" onClick={onCover}>
+					{year}
+					<small>{titleWithout(calendar, year)}</small>
+				</button>
+			) : (
+				<>
+					{monthName(day)}
+					<small>{year}</small>
+				</>
+			)}
 		</h1>
 	)
 }
@@ -143,12 +152,16 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 		return next
 	}
 
+	function showCover() {
+		setOpenDay("")
+		setIsCover(true)
+	}
+
 	// count 0: today
 	function move(count) {
 		const next = count === 0 ? now : pageAt(count)
 		if (next === COVER) {
-			setOpenDay("")
-			setIsCover(true)
+			showCover()
 		} else {
 			showDay(next)
 		}
@@ -226,7 +239,7 @@ export function CalendarView({ path, file, facts, firstView, onPath, onView }) {
 	// without a side for the picture the month's name takes the stickers let go on it
 	const heading = (
 		<div className={`named ${isNamed || !period ? "" : "drop"}`} data-day={isNamed ? undefined : period}>
-			<Heading calendar={calendar} day={day} view={view} />
+			<Heading calendar={calendar} day={day} view={view} onCover={showCover} />
 			{clip}
 		</div>
 	)

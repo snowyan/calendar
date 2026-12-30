@@ -67,6 +67,18 @@
 	letter-spacing: 0;
 }
 
+/* the year and the calendar's own title: a click goes to the cover */
+.heading_open {
+	align-items: baseline;
+	color: inherit;
+	column-gap: inherit;
+	cursor: pointer;
+	display: flex;
+	flex-wrap: wrap;
+	font: inherit;
+	letter-spacing: inherit;
+}
+
 /* so small that the longest, September, stands whole on the picture's side */
 .photo_area .heading {
 	font-size: min(46px, 100cqw / 4.9);
